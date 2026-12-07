@@ -41,7 +41,7 @@ async function init(){
  if(!slug)return fail('This event link is incomplete. Please return to SWAN TICKETS and choose an event.');
  try{
   let query=client.from('events').select('id,title,slug,category,description,venue,city,starts_at,image_url,gallery_images,status,ticket_types(id,name,description,price,currency,total_quantity,reserved_quantity,sold_quantity,is_active)').eq('status','published');
-  query=slug.includes('-')&&slug.length>30?query.eq('id',slug):query.eq('slug',slug);
+  query=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(slug)?query.eq('id',slug):query.eq('slug',slug);
   const {data:e,error}=await query.maybeSingle();
   if(error)throw error;if(!e)return fail('This event may have ended or is no longer published.');
   const tickets=(e.ticket_types||[]).filter(t=>t.is_active);
