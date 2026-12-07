@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-KE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17120d">
+<title>Event details | SWAN TICKETS Kenya</title>
+<meta name="description" content="Discover events and book tickets across Kenya with SWAN TICKETS.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.swantickets.site/event.html">
+<link rel="icon" href="/870092544_1795728860364990.jpg" type="image/jpeg">
+<meta property="og:site_name" content="SWAN TICKETS">
+<meta property="og:type" content="event">
+<meta property="og:title" content="Event details | SWAN TICKETS Kenya">
+<meta property="og:description" content="Discover events and book tickets across Kenya with SWAN TICKETS.">
+<meta property="og:url" content="https://www.swantickets.site/event.html">
+<style>
+:root{color-scheme:dark;--bg:#171912;--panel:#20251e;--gold:#e9c879;--muted:#b8b9ad;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#343022 0,#171912 55%);color:#fffaf0;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+a{color:inherit}.wrap{width:min(900px,calc(100% - 32px));margin:0 auto;padding:24px 0 60px}.top{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:22px;padding:12px 16px;background:#171912d9;position:sticky;top:10px;z-index:2;backdrop-filter:blur(16px)}.brand{font-weight:800;letter-spacing:3px;color:var(--gold);text-decoration:none}.back{color:var(--gold);text-decoration:none}.panel{margin-top:24px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#20251e}.poster{width:100%;aspect-ratio:16/9;object-fit:cover;background:#303328;display:block}.content{padding:clamp(18px,4vw,34px)}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.muted{color:var(--muted)}h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:10px 0 16px}.meta{display:flex;flex-wrap:wrap;gap:12px;color:#e3dfd2}.desc{white-space:pre-wrap;margin:24px 0}.ticket{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:10px}.price{font-weight:800;color:var(--gold)}.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;padding:13px 20px;background:linear-gradient(120deg,#f7e1a4,#c69a43);color:#17130c;font-weight:800;text-decoration:none;margin-top:20px}.error{padding:40px 22px;text-align:center}.hidden{display:none}@media(max-width:560px){.wrap{width:calc(100% - 20px);padding-top:10px}.top{top:6px}.ticket{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a class="brand" href="/">SWAN TICKETS</a><a class="back" href="/">← All events</a></nav>
+<section class="panel" id="eventPanel"><div class="error" id="loading">Loading event details…</div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://bgbekdxelajmwggvlvpf.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJnYmVrZHhlbGFqbXdnZ3ZsdnBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzMDM5OTksImV4cCI6MjEwODg3OTk5OX0.4U22VYwailjrl9d-D4IFBlR3V6Sg_5LzYC10_fVUOSA';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const slug=new URLSearchParams(location.search).get('slug');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'KES '+Number(n||0).toLocaleString('en-KE');
+const date=v=>v?new Date(v).toLocaleString('en-KE',{dateStyle:'full',timeStyle:'short',timeZone:'Africa/Nairobi'}):'Date to be announced';
+function setMeta(name,content){let el=document.querySelector('meta[name="'+name+'"]');if(el)el.content=content}
+function setProperty(name,content){let el=document.querySelector('meta[property="'+name+'"]');if(el)el.content=content}
+function fail(message){document.title='Event unavailable | SWAN TICKETS';document.getElementById('eventPanel').innerHTML='<div class="error"><h1>Event unavailable</h1><p class="muted">'+esc(message)+'</p><a class="btn" href="/">Explore all events</a></div>'}
+async function init(){
+ if(!slug)return fail('This event link is incomplete. Please return to SWAN TICKETS and choose an event.');
+ try{
+  let query=client.from('events').select('id,title,slug,category,description,venue,city,starts_at,image_url,gallery_images,status,ticket_types(id,name,description,price,currency,total_quantity,reserved_quantity,sold_quantity,is_active)').eq('status','published');
+  query=slug.includes('-')&&slug.length>30?query.eq('id',slug):query.eq('slug',slug);
+  const {data:e,error}=await query.maybeSingle();
+  if(error)throw error;if(!e)return fail('This event may have ended or is no longer published.');
+  const tickets=(e.ticket_types||[]).filter(t=>t.is_active);
+  const title=e.title+' | SWAN TICKETS Kenya';
+  const description=(e.description||('Book tickets for '+e.title+' in '+(e.venue||e.city||'Kenya')+' with SWAN TICKETS.')).slice(0,250);
+  const canonical='https://www.swantickets.site/event.html?slug='+encodeURIComponent(e.slug||e.id);
+  document.title=title;setMeta('description',description);setProperty('og:title',title);setProperty('og:description',description);setProperty('og:url',canonical);
+  if(e.image_url)setProperty('og:image',e.image_url);
+  let schema={'@context':'https://schema.org','@type':'Event','name':e.title,'description':description,'startDate':e.starts_at,'eventStatus':'https://schema.org/EventScheduled','eventAttendanceMode':'https://schema.org/OfflineEventAttendanceMode','url':canonical,'image':e.image_url?[e.image_url]:undefined,'location':{'@type':'Place','name':e.venue||e.city||'Kenya','address':{'@type':'PostalAddress','addressLocality':e.city||e.venue||'Kenya','addressCountry':'KE'}},'organizer':{'@type':'Organization','name':'SWAN TICKETS','url':'https://www.swantickets.site/'}};
+  if(tickets.length)schema.offers=tickets.map(t=>({'@type':'Offer','name':t.name,'price':Number(t.price),'priceCurrency':t.currency||'KES','availability':Number(t.total_quantity)-Number(t.sold_quantity)-Number(t.reserved_quantity)>0?'https://schema.org/InStock':'https://schema.org/SoldOut','url':canonical}));
+  const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify(schema);document.head.appendChild(ld);
+  const img=e.image_url?'<img class="poster" src="'+esc(e.image_url)+'" alt="'+esc(e.title)+' event poster">':'';
+  document.getElementById('eventPanel').innerHTML=img+'<div class="content"><div class="eyebrow">'+esc(e.category||'Event')+' · Kenya</div><h1>'+esc(e.title)+'</h1><div class="meta"><span>◷ '+esc(date(e.starts_at))+'</span><span>⌖ '+esc(e.venue||e.city||'Venue to be announced')+'</span></div><p class="desc">'+esc(e.description||'Event details will be announced soon.')+'</p><h2>Tickets</h2>'+(tickets.length?tickets.map(t=>'<div class="ticket"><div><strong>'+esc(t.name)+'</strong><div class="muted">'+Math.max(0,Number(t.total_quantity)-Number(t.sold_quantity)-Number(t.reserved_quantity))+' remaining</div></div><strong class="price">'+money(t.price)+'</strong></div>').join(''):'<p class="muted">Ticket information is not available yet.</p>')+'<a class="btn" href="/?event='+encodeURIComponent(e.slug||e.id)+'">Book tickets on SWAN TICKETS →</a></div>';
+ }catch(err){console.error(err);fail('We could not load this event right now. Please try again later.')}
+}
+init();
+</script>
+</body></html>
