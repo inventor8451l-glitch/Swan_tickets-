@@ -1489,6 +1489,7 @@ async function sendTestTicketEmail(){
  const sampleEvent=s.events.find(e=>e.id===document.getElementById('testTicketEvent')?.value)||null;
  if(!recipient||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient))return toast('Enter a valid recipient email address');
  if(!category||category.length>60)return toast('Choose a valid ticket category');
+ if(!sampleEvent)return toast('Choose an event so the test ticket uses its real poster and details');
  if(button.disabled)return;
  button.disabled=true;button.textContent='Preparing exact ticket design…';status.textContent='Generating the selected SWAN ticket template…';
  const sampleId='email-test-'+Date.now();
