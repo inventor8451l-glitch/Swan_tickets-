@@ -12,57 +12,75 @@ async function makeTicketPdf(rows: any[], order: any) {
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const serif = await pdf.embedFont(StandardFonts.TimesRomanBold);
   const palettes: Record<string, any> = {
-    vvip:{bg:"#101010",ink:"#ffffff",muted:"#c9c9c9",accent:"#e2b84d",edge:"#8c6c2d",badge:"#e2b84d",badgeInk:"#17120a",panel:"#1b1b1b"},
-    vip:{bg:"#101820",ink:"#ffffff",muted:"#c4d2dc",accent:"#48d8ff",edge:"#247c91",badge:"#48d8ff",badgeInk:"#08151b",panel:"#172630"},
-    early:{bg:"#21121b",ink:"#ffffff",muted:"#e4bdcc",accent:"#ff78ad",edge:"#9b4268",badge:"#ff78ad",badgeInk:"#24101a",panel:"#301927"},
-    regular:{bg:"#ffffff",ink:"#111111",muted:"#555555",accent:"#111111",edge:"#c9c9c9",badge:"#111111",badgeInk:"#ffffff",panel:"#f1f1f1"}
+    vvip:{bg:"#101010",ink:"#ffffff",muted:"#c9c9c9",accent:"#e2b84d",edge:"#8c6c2d",badge:"#e2b84d",badgeInk:"#17120a"},
+    vip:{bg:"#101820",ink:"#ffffff",muted:"#c4d2dc",accent:"#48d8ff",edge:"#247c91",badge:"#48d8ff",badgeInk:"#08151b"},
+    early:{bg:"#21121b",ink:"#ffffff",muted:"#e4bdcc",accent:"#ff78ad",edge:"#9b4268",badge:"#ff78ad",badgeInk:"#24101a"},
+    regular:{bg:"#11120f",ink:"#f6f1e7",muted:"#b9b1a2",accent:"#d8b66a",edge:"#806a3f",badge:"#d8b66a",badgeInk:"#211d13"}
   };
-  const fit=(page:any,value:any,x:number,y:number,maxWidth:number,size:number,font:any,color:any,min=6)=>{
+  const fit=(page:any,value:any,x:number,y:number,maxWidth:number,size:number,font:any,color:any,min=7)=>{
     const str=String(value??"");let z=size;while(z>min&&font.widthOfTextAtSize(str,z)>maxWidth)z-=0.5;
     page.drawText(str,{x,y,size:z,font,color});
   };
   const wrap=(value:string,font:any,size:number,maxWidth:number)=>{
-    const words=String(value||"").split(/\s+/);const lines:string[]=[];let line="";
+    const words=String(value||"").split(/\\s+/);const lines:string[]=[];let line="";
     for(const word of words){const test=line?line+" "+word:word;if(font.widthOfTextAtSize(test,size)>maxWidth&&line){lines.push(line);line=word}else line=test}
     if(line)lines.push(line);return lines.slice(0,2);
   };
   for(const t of rows){
     const raw=String(t.ticket_type_name||"Regular").toLowerCase();
     const variant=raw.includes("vvip")?"vvip":raw.includes("vip")?"vip":raw.includes("early")?"early":"regular";
-    const p=palettes[variant],col=(h:string)=>c(h),page=pdf.addPage([420,640]);
+    const p=palettes[variant],page=pdf.addPage([420,760]),col=(h:string)=>c(h);
     const rect=(x:number,y:number,w:number,h:number,color:string)=>page.drawRectangle({x,y,width:w,height:h,color:col(color)});
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,width=0.8)=>page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:width,color:col(color)});
-    const label=(v:string,x:number,y:number)=>page.drawText(v,{x,y,size:8,font:bold,color:col(p.muted),characterSpacing:1});
-    rect(0,0,420,640,p.bg);
-    rect(14,14,392,612,p.bg);
-    page.drawRectangle({x:14,y:14,width:392,height:612,borderColor:col(p.edge),borderWidth:1});
-    rect(15,500,390,125,p.panel);
-    page.drawText("SWAN TICKETS",{x:76,y:566,size:26,font:serif,color:col(p.ink),characterSpacing:1.5});
-    page.drawText("•  MOBILE TICKET  •",{x:79,y:542,size:9,font:bold,color:col(p.accent),characterSpacing:2});
-    line(38,524,382,524,p.accent,1);
-    const eventLines=wrap(String(t.event_title||"Event admission"),serif,27,340);
-    eventLines.forEach((v,i)=>page.drawText(v,{x:38,y:475-i*31,size:27,font:serif,color:col(p.ink)}));
-    line(38,410,382,410,p.edge,0.8);
+    const label=(v:string,x:number,y:number)=>page.drawText(v,{x,y,size:8,font:bold,color:col(p.accent),characterSpacing:1});
+    rect(0,0,420,760,p.bg);
+    page.drawRectangle({x:13,y:13,width:394,height:734,borderColor:col(p.edge),borderWidth:1.2});
+    page.drawText("SWAN TICKETS",{x:30,y:710,size:27,font:serif,color:col(p.ink),characterSpacing:1.2});
+    page.drawText("OFFICIAL EVENT PASS",{x:32,y:690,size:9,font:bold,color:col(p.accent),characterSpacing:2});
+    line(30,675,390,675,p.edge,1);
+    rect(24,500,372,160,"#25251f");
+    let artwork:any=null;
+    if(t.image_url){
+      try{
+        const response=await fetch(String(t.image_url));
+        if(response.ok){
+          const bytes=new Uint8Array(await response.arrayBuffer());
+          const type=(response.headers.get("content-type")||"").toLowerCase();
+          if(type.includes("png"))artwork=await pdf.embedPng(bytes);
+          else if(type.includes("jpeg")||type.includes("jpg"))artwork=await pdf.embedJpg(bytes);
+        }
+      }catch(error){console.warn("Ticket event artwork could not be embedded",error)}
+    }
+    if(artwork){
+      const fitted=artwork.scaleToFit(356,144);
+      page.drawImage(artwork,{x:32+(356-fitted.width)/2,y:508+(144-fitted.height)/2,width:fitted.width,height:fitted.height});
+    }else{
+      page.drawText("SWAN TICKETS",{x:142,y:575,size:22,font:serif,color:col(p.accent)});
+      page.drawText("EVENT ADMISSION",{x:150,y:550,size:9,font:bold,color:col(p.muted),characterSpacing:1.5});
+    }
+    const titleLines=wrap(String(t.event_title||"Event admission"),serif,24,356);
+    titleLines.forEach((v,i)=>page.drawText(v,{x:30,y:472-i*27,size:24,font:serif,color:col(p.ink)}));
+    line(30,414,390,414,p.edge,0.8);
     const category=String(t.ticket_type_name||"Regular").toUpperCase();
-    const badgeW=Math.min(220,Math.max(110,bold.widthOfTextAtSize(category,10)+28));
-    rect(38,378,badgeW,23,p.badge);
-    page.drawText(category,{x:52,y:385,size:10,font:bold,color:col(p.badgeInk),characterSpacing:1});
-    label("ADMITS",300,392);fit(page,"1 PERSON",300,376,80,12,bold,col(p.ink),8);
-    line(38,354,382,354,p.edge,0.8);
-    label("ISSUED TO",38,329);
-    fit(page,t.attendee_name||order.customer_name||"Guest",38,305,340,19,bold,col(p.ink),10);
-    line(38,286,382,286,p.edge,0.8);
-    label("BOOKING ID",38,262);fit(page,order.booking_reference||"—",38,243,150,11,regular,col(p.ink),7);
-    label("TICKET ID",220,262);fit(page,t.ticket_number||"—",220,243,160,11,bold,col(p.ink),7);
-    line(38,224,382,224,p.edge,0.8);
-    const when=t.starts_at?new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Nairobi",dateStyle:"medium",timeStyle:"short"}).format(new Date(t.starts_at)):"See event details";
-    label("DATE & TIME",38,202);fit(page,when,38,184,340,10,regular,col(p.ink),7);
-    label("VENUE",38,161);fit(page,t.venue||"Venue to be confirmed",38,143,340,10,regular,col(p.ink),7);
-    const data=await QRCode.toDataURL("SWT1:"+String(t.qr_token),{errorCorrectionLevel:"H",margin:1,width:360});
-    const png=Uint8Array.from(atob(data.split(",")[1]),z=>z.charCodeAt(0)),image=await pdf.embedPng(png);
-    page.drawRectangle({x:145,y:39,width:130,height:92,color:col("#ffffff"),borderColor:col(p.accent),borderWidth:1});
-    page.drawImage(image,{x:166,y:47,width:88,height:76});
-    page.drawText("VALID FOR ONE-TIME ENTRY",{x:106,y:24,size:7,font:bold,color:col(p.muted),characterSpacing:0.8});
+    const badgeW=Math.min(240,Math.max(112,bold.widthOfTextAtSize(category,10)+28));
+    rect(30,382,badgeW,23,p.badge);
+    page.drawText(category,{x:43,y:389,size:10,font:bold,color:col(p.badgeInk),characterSpacing:1});
+    label("ADMISSION",300,393);fit(page,"1 PERSON",300,377,88,11,bold,col(p.ink),8);
+    line(30,360,390,360,p.edge,0.8);
+    label("ISSUED TO",30,338);
+    fit(page,t.attendee_name||order.customer_name||"Guest",30,314,360,18,bold,col(p.ink),10);
+    line(30,294,390,294,p.edge,0.8);
+    label("BOOKING REFERENCE",30,270);fit(page,order.booking_reference||"—",30,250,165,11,regular,col(p.ink),7);
+    label("TICKET NUMBER",220,270);fit(page,t.ticket_number||"—",220,250,170,11,bold,col(p.ink),7);
+    line(30,230,390,230,p.edge,0.8);
+    const when=t.starts_at?new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Nairobi",dateStyle:"medium",timeStyle:"short"}).format(new Date(t.starts_at))+" EAT":"See event details";
+    label("DATE & TIME",30,207);fit(page,when,30,188,360,10,regular,col(p.ink),7);
+    label("VENUE",30,163);fit(page,t.venue||"Venue to be confirmed",30,144,360,10,regular,col(p.ink),7);
+    const data=await QRCode.toDataURL("SWT1:"+String(t.qr_token),{errorCorrectionLevel:"H",margin:2,width:420});
+    const png=Uint8Array.from(atob(data.split(",")[1]),z=>z.charCodeAt(0)),qr=await pdf.embedPng(png);
+    rect(139,34,142,100,"#ffffff");
+    page.drawImage(qr,{x:157,y:43,width:106,height:82});
+    page.drawText("SCAN FOR ONE-TIME ENTRY",{x:129,y:21,size:7,font:bold,color:col(p.muted),characterSpacing:0.8});
   }
   return await pdf.save();
 }
@@ -89,7 +107,7 @@ async function sendPaidOrderEmail(db: any, orderId: string) {
     const {data:types,error:typesErr} = await db.from("ticket_types").select("id,name,event_id").in("id",typeIds);
     if (typesErr) throw new Error("Ticket types query failed: "+typesErr.message);
     const eventIds = [...new Set((types||[]).map((x:any)=>x.event_id).filter(Boolean))];
-    const {data:events,error:eventsErr} = await db.from("events").select("id,title,venue,starts_at").in("id",eventIds);
+    const {data:events,error:eventsErr} = await db.from("events").select("id,title,venue,starts_at,image_url").in("id",eventIds);
     if (eventsErr) throw new Error("Events query failed: "+eventsErr.message);
     const typeById = new Map((types||[]).map((x:any)=>[x.id,x]));
     const eventById = new Map((events||[]).map((x:any)=>[x.id,x]));
@@ -103,7 +121,7 @@ async function sendPaidOrderEmail(db: any, orderId: string) {
       const item:any = itemById.get(t.order_item_id);
       const type:any = typeById.get(item?.ticket_type_id);
       const event:any = eventById.get(type?.event_id);
-      return {...t,ticket_type_name:type?.name||"Regular",event_title:event?.title||"SWAN TICKETS EVENT",venue:event?.venue||"",starts_at:event?.starts_at||null};
+      return {...t,ticket_type_name:type?.name||"Regular",event_title:event?.title||"SWAN TICKETS EVENT",venue:event?.venue||"",starts_at:event?.starts_at||null,image_url:event?.image_url||null};
     });
     const bytes = await makeTicketPdf(rows,order);
     let binary = "";
