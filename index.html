@@ -277,6 +277,57 @@ body{background:radial-gradient(ellipse at 15% 0,#15134a 0,transparent 34%),radi
 .swan-ticket.swan-regular .swan-ticket-qr-frame{border-color:#222!important;background:#fff!important}
 .swan-ticket.swan-regular .swan-qr{background:#fff!important}
 .swan-ticket.swan-regular .swan-ticket-footer{background:#f3f3f3!important;border-top-color:#d4d4d4!important}
+
+/* SWAN TICKETS — event-poster edition */
+.swan-ticket{aspect-ratio:auto;min-height:0;padding:22px 24px 0;border-radius:26px;gap:0}
+.swan-ticket-header{min-height:64px;justify-content:flex-start;gap:14px;margin-bottom:16px}
+.swan-ticket-logo{width:58px;min-width:58px;max-width:58px}
+.swan-ticket-brand-name{font-size:clamp(23px,5vw,34px);letter-spacing:.08em}
+.swan-ticket-brand-sub{font-size:9px;letter-spacing:.22em;margin-top:7px}
+.swan-ticket-artwork{position:relative;width:100%;height:clamp(132px,30vw,205px);overflow:hidden;border-radius:17px;background:#292923;margin:0 0 18px;flex:none}
+.swan-ticket-artwork img{display:block;width:100%;height:100%;object-fit:cover}
+.swan-ticket-artwork:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.5));pointer-events:none}
+.swan-ticket-artwork-fallback{height:100%;display:grid;place-items:center;color:#d8b66a;font:700 12px Arial;letter-spacing:.2em}
+.swan-ticket-event-heading{text-align:left;font-size:clamp(25px,6vw,43px);line-height:1.08;margin:0 0 17px;max-height:2.2em}
+.swan-ticket-divider{margin-bottom:18px}
+.swan-ticket-admission-grid{padding:0 0 16px}
+.swan-ticket-admission-grid>div{gap:7px}
+.swan-ticket-issued{padding:17px 0}
+.swan-ticket-identifiers{padding:15px 0}
+.swan-ticket-qr-frame{width:clamp(142px,38%,190px);margin:18px auto 10px;border-radius:19px;padding:9px;background:#fff}
+.swan-ticket-event-meta{font-size:12px;line-height:1.55;padding:10px 0 18px}
+.swan-ticket-footer{margin:0 -24px 0;padding:17px 24px 18px;grid-template-columns:48px 1fr;gap:8px 13px}
+.swan-ticket-security{width:44px;height:52px;font-size:31px}
+.swan-ticket-terms{font-size:10px;line-height:1.5}
+.swan-ticket-thanks{font-size:9px;letter-spacing:.14em;white-space:normal}
+.swan-ticket-actions{top:13px;right:14px}
+.swan-ticket-test-ribbon{position:absolute;top:14px;right:14px;z-index:6;padding:7px 10px;border-radius:999px;background:#f5bd45;color:#21180a;font:900 9px Arial;letter-spacing:.1em}
+@media(max-width:480px){
+ .swan-ticket{padding:17px 16px 0;border-radius:21px}
+ .swan-ticket-header{min-height:52px;margin-bottom:12px}
+ .swan-ticket-logo{width:45px;min-width:45px}
+ .swan-ticket-brand-name{font-size:23px}
+ .swan-ticket-artwork{height:clamp(118px,42vw,170px);border-radius:14px;margin-bottom:14px}
+ .swan-ticket-event-heading{font-size:clamp(23px,7vw,32px);margin-bottom:14px}
+ .swan-ticket-admission-grid{grid-template-columns:1.2fr .7fr 1fr}
+ .swan-ticket-admission-grid>div{padding:0 4px}
+ .swan-ticket-admission-grid b{font-size:13px}
+ .swan-ticket-issued{padding:13px 0}
+ .swan-ticket-issued b{font-size:20px}
+ .swan-ticket-identifiers{padding:12px 0}
+ .swan-ticket-identifiers>div{gap:6px}
+ .swan-ticket-identifiers b{font-size:10px}
+ .swan-ticket-qr-frame{width:150px;margin:14px auto 8px}
+ .swan-ticket-event-meta{font-size:10px;padding:8px 0 14px}
+ .swan-ticket-footer{margin:0 -16px;padding:14px 16px 15px;grid-template-columns:38px 1fr;gap:7px 9px}
+ .swan-ticket-security{width:36px;height:44px;font-size:25px}
+ .swan-ticket-terms{font-size:8px}
+ .swan-ticket-thanks{font-size:8px}
+ .swan-ticket-actions{top:8px;right:8px}
+ .swan-ticket-actions .btn{font-size:7px;padding:5px 6px}
+}
+@media(min-width:700px){.swan-ticket-list{max-width:620px}}
+
 </style>
 <style id="swan-premium-responsive-theme">
 /* SWAN TICKETS — champagne, ivory and charcoal theme; responsive desktop system */
@@ -1061,6 +1112,7 @@ button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
 <div class="glass adminitem">
  <p class="muted">Send a sample using the exact SWAN ticket artwork. This creates no payment, order or real ticket.</p>
  <div class="field"><label for="testTicketRecipient">Recipient email address</label><input id="testTicketRecipient" type="email" inputmode="email" autocomplete="email" placeholder="Enter the email address" required></div>
+ <div class="field"><label for="testTicketEvent">Event artwork to use</label><select id="testTicketEvent" onfocus="populateTestEventOptions()" onchange="populateTestTicketCategories()"><option value="">Choose an event (optional)</option></select></div>
  <div class="field"><label for="testTicketCategory">Ticket design to test</label><select id="testTicketCategory"><option value="VVIP">VVIP</option><option value="VIP">VIP</option><option value="Early Bird">Early Bird</option><option value="Regular" selected>Regular</option></select></div>
  <button class="btn full" id="testTicketEmailBtn" onclick="sendTestTicketEmail()">Send test ticket email</button>
  <p class="muted" id="testTicketEmailStatus" aria-live="polite">Enter a recipient and choose the ticket design to test.</p>
@@ -1131,18 +1183,18 @@ function watchPaymentStatus(orderId,email){
  check();
 }
 function submitPayment(){let code=document.getElementById('txcode').value.trim().toUpperCase();if(code.length<6)return toast('Enter your M-Pesa transaction code');let o=s.orders.find(x=>x.id===s.active);if(!o)return toast('Order not found');o.tx=code;o.status='Pending verification';save();document.getElementById('txcode').value='';toast('Submitted for manual verification');go('orders')}async function ensureQrLibrary(){if(window.QRCode)return;await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';script.onload=resolve;script.onerror=()=>reject(new Error('QR generator could not be loaded. Check your connection and try again.'));document.head.appendChild(script)});if(!window.QRCode)throw new Error('QR generator is unavailable')}
-async function renderOrders(){const el=document.getElementById('ordersbody');el.innerHTML='<div class="glass empty"><p class="muted">Loading your orders…</p></div>';try{const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();if(sessionError)throw sessionError;let session=sessionData.session;if(!session){const {data,error}=await supabaseClient.auth.signInAnonymously();if(error)throw error;session=data.session}if(!session){el.innerHTML='<div class="glass empty"><h3>Session unavailable</h3><p class="muted">Please refresh and try again.</p></div>';return}const {data:rows,error}=await supabaseClient.from('orders').select('id,booking_reference,total_amount,currency,status,created_at,order_items(quantity,unit_price,ticket_type_id)').eq('user_id',session.user.id).order('created_at',{ascending:false});if(error)throw error;const {data:ticketRows,error:ticketError}=await supabaseClient.from('tickets').select('id,event_id,ticket_type_id,attendee_name,ticket_number,qr_token,status,scanned_at,events(title,starts_at,venue,city),ticket_types(name,price,currency),order_items!inner(order_id,orders!inner(id,user_id,booking_reference,status,customer_name))').eq('order_items.orders.user_id',session.user.id).eq('order_items.orders.status','paid').order('created_at',{ascending:false});if(ticketError)throw ticketError;const ticketsByOrder={};(ticketRows||[]).forEach(t=>{const item=Array.isArray(t.order_items)?t.order_items[0]:t.order_items;const order=Array.isArray(item?.orders)?item.orders[0]:item?.orders;if(!order?.id)return;(ticketsByOrder[order.id] ||= []).push({...t,orderName:order.customer_name||'',bookingReference:order.booking_reference||''})});s.orders=(rows||[]).map(o=>({id:o.booking_reference||o.id,dbid:o.id,total:Number(o.total_amount||0),status:String(o.status||'pending'),created:o.created_at,items:(o.order_items||[]).map(i=>({qty:Number(i.quantity||0),price:Number(i.unit_price||0),ticketTypeId:i.ticket_type_id})),tickets:ticketsByOrder[o.id]||[],tx:''}));if(!s.orders.length){el.innerHTML='<div class="glass empty"><h3>No orders yet</h3><p class="muted">Your orders and confirmed tickets will appear here.</p><button class="btn" onclick="go(\'events\')">Find an event</button></div>';return}el.innerHTML=s.orders.map((o,i)=>'<div class="glass adminitem"><div class="row"><b>'+esc(o.id)+'</b><span class="status">'+esc(o.status)+'</span></div><p class="muted">'+esc(o.items.map(c=>'Ticket × '+c.qty).join(', '))+'</p><div class="row"><b class="price">'+money(o.total)+'</b><span class="muted">'+o.tickets.length+' issued ticket(s)</span><button class="btn small" onclick="openOrder('+i+')">View order</button></div></div>').join('')}catch(err){console.error('Could not load customer tickets:',err);el.innerHTML='<div class="glass empty"><h3>Could not load tickets</h3><p class="muted">'+esc(err.message||'Please check your connection and try again.')+'</p><button class="btn" onclick="renderOrders()">Retry</button></div>'}}
+async function renderOrders(){const el=document.getElementById('ordersbody');el.innerHTML='<div class="glass empty"><p class="muted">Loading your orders…</p></div>';try{const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();if(sessionError)throw sessionError;let session=sessionData.session;if(!session){const {data,error}=await supabaseClient.auth.signInAnonymously();if(error)throw error;session=data.session}if(!session){el.innerHTML='<div class="glass empty"><h3>Session unavailable</h3><p class="muted">Please refresh and try again.</p></div>';return}const {data:rows,error}=await supabaseClient.from('orders').select('id,booking_reference,total_amount,currency,status,created_at,order_items(quantity,unit_price,ticket_type_id)').eq('user_id',session.user.id).order('created_at',{ascending:false});if(error)throw error;const {data:ticketRows,error:ticketError}=await supabaseClient.from('tickets').select('id,event_id,ticket_type_id,attendee_name,ticket_number,qr_token,status,scanned_at,events(title,starts_at,venue,city,image_url),ticket_types(name,price,currency),order_items!inner(order_id,orders!inner(id,user_id,booking_reference,status,customer_name))').eq('order_items.orders.user_id',session.user.id).eq('order_items.orders.status','paid').order('created_at',{ascending:false});if(ticketError)throw ticketError;const ticketsByOrder={};(ticketRows||[]).forEach(t=>{const item=Array.isArray(t.order_items)?t.order_items[0]:t.order_items;const order=Array.isArray(item?.orders)?item.orders[0]:item?.orders;if(!order?.id)return;(ticketsByOrder[order.id] ||= []).push({...t,orderName:order.customer_name||'',bookingReference:order.booking_reference||''})});s.orders=(rows||[]).map(o=>({id:o.booking_reference||o.id,dbid:o.id,total:Number(o.total_amount||0),status:String(o.status||'pending'),created:o.created_at,items:(o.order_items||[]).map(i=>({qty:Number(i.quantity||0),price:Number(i.unit_price||0),ticketTypeId:i.ticket_type_id})),tickets:ticketsByOrder[o.id]||[],tx:''}));if(!s.orders.length){el.innerHTML='<div class="glass empty"><h3>No orders yet</h3><p class="muted">Your orders and confirmed tickets will appear here.</p><button class="btn" onclick="go(\'events\')">Find an event</button></div>';return}el.innerHTML=s.orders.map((o,i)=>'<div class="glass adminitem"><div class="row"><b>'+esc(o.id)+'</b><span class="status">'+esc(o.status)+'</span></div><p class="muted">'+esc(o.items.map(c=>'Ticket × '+c.qty).join(', '))+'</p><div class="row"><b class="price">'+money(o.total)+'</b><span class="muted">'+o.tickets.length+' issued ticket(s)</span><button class="btn small" onclick="openOrder('+i+')">View order</button></div></div>').join('')}catch(err){console.error('Could not load customer tickets:',err);el.innerHTML='<div class="glass empty"><h3>Could not load tickets</h3><p class="muted">'+esc(err.message||'Please check your connection and try again.')+'</p><button class="btn" onclick="renderOrders()">Retry</button></div>'}}
 function ticketCardMarkup(t){
  const type=String(t.ticket_types?.name||'Regular').trim(),vvip=/\bvvip\b/i.test(type),vip=!vvip&&/\bvip\b/i.test(type),early=!vvip&&!vip&&/early\s*bird/i.test(type);
  const variant=vvip?'swan-vvip':vip?'swan-vip':early?'swan-earlybird':'swan-regular',event=t.events||{};
  const dateText=event.starts_at?new Date(event.starts_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Africa/Nairobi'}):'DATE TBA';
  const timeText=event.starts_at?new Date(event.starts_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+' EAT':'TIME TBA';
  const attendee=t.attendee_name||t.orderName||'Ticket holder',ticketNo=t.ticket_number||'Pending',booking=t.bookingReference||'—';
- const eventTitle=event.title||'Event admission',venue=event.venue||event.city||'Venue to be announced',categoryLabel=type.toUpperCase();
+ const eventTitle=event.title||'Event admission',venue=event.venue||event.city||'Venue to be announced',categoryLabel=type.toUpperCase(),eventImage=event.image_url||event.image||'';
  const swan='<svg viewBox="0 0 120 120" role="img" aria-label="Swan Tickets logo" xmlns="http://www.w3.org/2000/svg"><path d="M20 91c18 9 41 12 62 3 12-5 19-14 21-26-11 9-23 11-34 5-8-4-12-11-12-20 0-13 10-21 10-32 0-9-6-15-14-15-8 0-14 7-14 15 0 6 4 11 9 15-5 13-14 25-28 33 13-4 24-12 32-22 2 12-1 24-9 33-7 8-15 11-23 11Z" fill="currentColor"/><path d="M51 18c-4-8-1-14 5-16 8-2 14 4 13 12-1 5-5 8-10 9M67 15l9 4-8 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 91c20 9 42 12 64 3M28 79c11 10 23 14 36 15M34 66c8 9 17 14 28 16M39 53c7 9 14 14 23 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg>';
  return '<article class="swan-ticket '+variant+'" id="swan-ticket-'+esc(t.id)+'">'+
  '<header class="swan-ticket-header"><div class="swan-ticket-logo">'+swan+'</div><div class="swan-ticket-brand"><div class="swan-ticket-brand-name">SWAN TICKETS</div><div class="swan-ticket-brand-sub"><span></span>MOBILE TICKET<i></i></div></div></header>'+
- '<div class="swan-ticket-event-heading">'+esc(eventTitle)+'</div><div class="swan-ticket-divider"><span></span></div>'+
+ '<div class="swan-ticket-artwork">'+(eventImage?'<img src="'+esc(eventImage)+'" alt="'+esc(eventTitle)+' event artwork" crossorigin="anonymous">':'<div class="swan-ticket-artwork-fallback">SWAN TICKETS · EVENT PASS</div>')+'</div>'+(t.status==='TEST ONLY'?'<div class="swan-ticket-test-ribbon">TEST COPY · NOT VALID</div>':'')+'<div class="swan-ticket-event-heading">'+esc(eventTitle)+'</div><div class="swan-ticket-divider"><span></span></div>'+
  '<section class="swan-ticket-admission-grid"><div><small>TICKET TYPE</small><b>'+esc(type)+'</b><em>'+esc(categoryLabel)+'</em></div><div><small>ADMITS</small><b>1</b><span>Person</span></div><div><small>ENTRY</small><b>GENERAL</b><span>Admission</span></div></section>'+
  '<div class="swan-ticket-rule"></div><section class="swan-ticket-issued"><div class="swan-ticket-symbol">♙</div><div><small>ISSUED TO</small><b>'+esc(attendee)+'</b></div></section><div class="swan-ticket-rule"></div>'+
  '<section class="swan-ticket-identifiers"><div><span class="swan-ticket-symbol">▦</span><div><small>BOOKING ID</small><b>'+esc(booking)+'</b></div></div><div><span class="swan-ticket-symbol">▤</span><div><small>TICKET ID</small><b class="swan-ticket-number-value">'+esc(ticketNo)+'</b></div></div></section>'+
@@ -1427,19 +1479,22 @@ function renderAdminOrders(){
  }).join('');
 }
 
+function populateTestEventOptions(){const select=document.getElementById('testTicketEvent');if(!select)return;const current=select.value;select.innerHTML='<option value="">Choose an event (optional)</option>'+s.events.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('');if(current&&s.events.some(e=>e.id===current))select.value=current;}
+function populateTestTicketCategories(){const event=s.events.find(e=>e.id===document.getElementById('testTicketEvent')?.value),select=document.getElementById('testTicketCategory');if(!select||!event)return;const current=select.value;const supported=event.tickets.map(t=>t.name).filter((v,i,a)=>a.findIndex(x=>x.toLowerCase()===v.toLowerCase())===i);select.innerHTML=supported.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(supported.some(v=>v.toLowerCase()===current.toLowerCase()))select.value=supported.find(v=>v.toLowerCase()===current.toLowerCase());}
 async function sendTestTicketEmail(){
  if(!s.admin)return toast('Sign in as an administrator first');
  const button=document.getElementById('testTicketEmailBtn'),status=document.getElementById('testTicketEmailStatus');
  const recipient=(document.getElementById('testTicketRecipient')?.value||'').trim();
  const category=(document.getElementById('testTicketCategory')?.value||'Regular').trim();
+ const sampleEvent=s.events.find(e=>e.id===document.getElementById('testTicketEvent')?.value)||null;
  if(!recipient||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient))return toast('Enter a valid recipient email address');
- if(!['VVIP','VIP','Early Bird','Regular'].includes(category))return toast('Choose a supported ticket category');
+ if(!category||category.length>60)return toast('Choose a valid ticket category');
  if(button.disabled)return;
  button.disabled=true;button.textContent='Preparing exact ticket design…';status.textContent='Generating the selected SWAN ticket template…';
  const sampleId='email-test-'+Date.now();
  const holder=document.createElement('div');holder.id='swan-email-test-holder';holder.style.cssText='position:fixed;left:-10000px;top:0;width:1080px;display:block;z-index:-1;opacity:1;visibility:visible;pointer-events:none';
  const now=new Date();
- const testTicket={id:sampleId,ticket_types:{name:category},events:{title:'SWAN TICKETS SAMPLE EVENT',starts_at:now.toISOString(),venue:'Sample venue'},attendee_name:'TEST ATTENDEE',ticket_number:'TEST-ONLY',bookingReference:'TEST-NOT-VALID',status:'TEST ONLY'};
+ const testTicket={id:sampleId,ticket_types:{name:category},events:{title:sampleEvent?.title||'SWAN TICKETS SAMPLE EVENT',starts_at:sampleEvent?.startsAt?new Date(sampleEvent.startsAt).toISOString():now.toISOString(),venue:sampleEvent?.venue||'Sample venue',image_url:sampleEvent?.image||''},attendee_name:'TEST ATTENDEE',ticket_number:'TEST-ONLY',bookingReference:'TEST-NOT-VALID',status:'TEST ONLY'};
  holder.innerHTML='<div class="swan-ticket-list">'+ticketCardMarkup(testTicket)+'</div>';
  document.body.appendChild(holder);
  try{
