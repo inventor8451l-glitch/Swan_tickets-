@@ -172,3 +172,16 @@ Each milestone must include a working demonstration, exact test steps, automated
 - Backups and restoration must be tested before launch.
 - Privacy notice, host terms, buyer terms, cancellation/refund policy, and subscription terms must be published before accepting live customers.
 - Production launch requires explicit owner approval after end-to-end acceptance tests.
+
+
+## 11. Versioning, domain routing and reversible launch
+
+- SWAN TICKETS 1.0 and 2.0 are separate releases. Do not overwrite or delete the 1.0 source, deployment, database records, or recovery materials during the V2 build.
+- Keep the existing V1 deployment available as a legacy/rollback release. Prefer assigning it a dedicated address such as `legacy.swantickets.site` (or another owner-approved subdomain) and protect it from public customer access if it contains client-specific material or private data. If access protection cannot be configured safely, keep it on its existing deployment URL with access restricted rather than exposing it on a public legacy subdomain.
+- Build and test V2 on its own branch and preview deployment. The existing V1 production deployment must remain unchanged throughout development.
+- The canonical public address after V2 passes acceptance testing will be `https://swantickets.site` (and `www.swantickets.site` should redirect consistently to the chosen canonical host).
+- Do not change apex/www DNS records or assign the production domain to V2 until the owner explicitly approves the cutover after reviewing the V2 production candidate.
+- Before cutover: capture a V1 recovery point, verify the V1 deployment URL still works, confirm the V2 deployment and environment variables, test auth/checkout/admin flows, and record the current DNS/domain assignments.
+- Cutover must be reversible: move the apex domain to the approved V2 deployment while retaining the V1 deployment and its separate URL. If a critical regression occurs, reassign the apex domain to the preserved V1 deployment and investigate V2 on its preview URL.
+- Do not point both releases at the same mutable application/database configuration by accident. Keep V2 schema changes additive and isolated until migration and rollback implications are understood. Never run destructive V2 migrations against V1 data.
+- Preserve any legitimate V1 records needed for legal, accounting, support, or contractual reasons. Do not republish client-specific branding, private customer data, or assets without permission. V1 preservation is for recovery and legitimate historical access, not a public re-release of disputed client material.
