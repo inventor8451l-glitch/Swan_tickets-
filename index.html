@@ -1267,7 +1267,7 @@ body.admin-mode .top{width:100%;max-width:1320px}
   </div>
  </div>
 </div>
-<button class="btn ghost full" onclick="logout()">Lock admin portal</button></div>
+</div>
 <div id="adminOrdersView" class="admin-orders-view" style="display:none">
  <div class="analytics-heading"><div><div class="eyebrow">Payment operations</div><h2>Orders to review</h2><p class="muted">Review customer orders and payment status without scrolling through event management.</p></div><button class="btn ghost small" onclick="loadAdminOrders().then(renderAdminOrders).catch(e=>toast(e.message))">Refresh orders</button></div>
  <div class="orders-toolbar"><span id="adminOrdersSummary">Loading orders…</span><button class="link" onclick="exportCSV()">Export PDF</button></div>
@@ -1738,7 +1738,6 @@ function showAdminView(view){
  document.getElementById('adminAnalyticsView').style.display='none';
  document.getElementById('adminHostsView').style.display='block';
  const tab=document.getElementById('adminHostsTab');if(tab)tab.classList.add('active');
- if(view==='hosts')loadHostManagement().catch(e=>toast('Could not load hosts: '+e.message));
 }
 function renderAdminAnalytics(){
  if(!s.admin)return;
