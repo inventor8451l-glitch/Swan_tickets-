@@ -2710,9 +2710,9 @@ async function hostUpdateProfile(){
  if(!hostProfile)return toast('Host sign-in required');
  const name=document.getElementById('hostProfileName').value.trim(),phone=document.getElementById('hostProfilePhone').value.trim(),mpesa=document.getElementById('hostProfileMpesa').value.trim(),file=document.getElementById('hostProfileAvatarFile')?.files?.[0];
  if(!name||!phone||!mpesa)return toast('Complete all profile fields.');
- let uploadedPath=null;
+ let uploadedPath=null;const previousAvatarUrl=hostProfile.avatar_url||null;
  try{
-  let avatarUrl=hostProfile.avatar_url||null;
+  let avatarUrl=previousAvatarUrl;
   if(file){
    if(!['image/jpeg','image/png'].includes(file.type))throw new Error('Choose a JPG or PNG image.');
    if(file.size>3*1024*1024)throw new Error('Profile photos must be 3 MB or smaller.');
@@ -2724,6 +2724,10 @@ async function hostUpdateProfile(){
   }
   const {error}=await supabaseClient.rpc('host_update_profile',{p_contact_name:name,p_contact_phone:phone,p_mpesa_phone:mpesa,p_avatar_url:avatarUrl});
   if(error)throw error;
+  if(file&&previousAvatarUrl&&previousAvatarUrl!==avatarUrl){
+   const marker='/storage/v1/object/public/event-posters/',oldPath=previousAvatarUrl.split(marker)[1];
+   if(oldPath&&oldPath.startsWith('hosts/'+hostProfile.id+'/profile/')){const {error:removeError}=await supabaseClient.storage.from('event-posters').remove([oldPath]);if(removeError)console.warn('Old profile photo cleanup failed:',removeError.message)}
+  }
   await loadHostDashboard();showHostView('profile');toast('Host profile updated.');
  }catch(e){
   if(uploadedPath)await supabaseClient.storage.from('event-posters').remove([uploadedPath]);
