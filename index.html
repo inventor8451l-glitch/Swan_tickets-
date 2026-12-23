@@ -412,32 +412,49 @@ body{background:radial-gradient(ellipse at 15% 0,#15134a 0,transparent 34%),radi
  #admin #dashboard .admin-welcome{padding:18px!important}
  #hostWorkspace .host-dashboard-head{padding:18px}
 }
-/* SWAN ADMIN — dark purple dashboard with slide-out mobile navigation */
-#admin #dashboard{display:grid!important;grid-template-columns:250px minmax(0,1fr);gap:16px;background:#080711;color:#f2efff;padding:14px;border:1px solid #251d3a;border-radius:22px;min-height:90vh}
-#admin #dashboard .admin-view-switch{grid-column:1;grid-row:1 / span 2;position:sticky;top:14px;height:calc(100vh - 58px);min-height:520px;display:flex;flex-direction:column;gap:7px;padding:15px 12px;background:#05050b!important;border:1px solid #28203d!important;border-radius:18px!important}
-#admin #dashboard .admin-sidebar-brand{display:flex;align-items:center;gap:10px;padding:5px 7px 18px;border-bottom:1px solid #29213c;margin-bottom:8px;color:#fff}
-#admin #dashboard .admin-brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#8b5cf6,#5b21b6);font:900 21px Georgia;color:#fff}
-#admin #dashboard .admin-sidebar-brand b{display:block;font-size:12px;letter-spacing:.13em}#admin #dashboard .admin-sidebar-brand small{display:block;font-size:9px;color:#958ba9;letter-spacing:.15em;margin-top:4px}
-#admin #dashboard .admin-sidebar-close{display:none;margin-left:auto;background:transparent;border:0;color:#fff;font-size:27px}
-#admin #dashboard .admin-nav-label{color:#8e84a4;font-size:9px;font-weight:900;letter-spacing:.19em;padding:12px 10px 5px}
-#admin #dashboard .admin-view-tab{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:11px 12px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#c9c3d6!important;font-size:13px}
-#admin #dashboard .admin-view-tab.active{background:linear-gradient(100deg,#7544d8,#6535bd)!important;color:#fff!important}
-#admin #dashboard .admin-tab-count{margin-left:auto;background:#f1eaff;color:#5424a2;border-radius:99px;padding:2px 8px;font-size:10px}
-#admin #dashboard .admin-sidebar-foot{margin-top:auto;padding:15px 8px 5px;border-top:1px solid #29213c;color:#9c94ac;font-size:10px}
-#admin #dashboard .admin-welcome{grid-column:2;grid-row:1;background:#100b1e!important;border:1px solid #302348!important;border-radius:17px!important;padding:20px!important;color:#fff!important}
-#admin #dashboard .admin-welcome h2,#admin #dashboard .admin-welcome p{color:#fff!important}#admin #dashboard .admin-kicker{color:#ad8cf5!important}
+/* SWAN ADMIN WORKSPACE — retain the existing forest-green and muted-gold brand */
+#admin #dashboard{grid-template-columns:248px minmax(0,1fr);gap:16px;background:#0b1711;color:#f4f3e9;padding:16px;border:1px solid #294434;border-radius:22px;min-height:88vh}
+#admin #dashboard .admin-view-switch{grid-column:1;grid-row:1 / span 3;position:sticky;top:18px;height:calc(100vh - 70px);min-height:500px;display:flex;flex-direction:column;gap:7px;padding:15px 12px;background:#10251b;border:1px solid #31523d;border-radius:18px}
+#admin #dashboard .admin-sidebar-brand{display:flex;align-items:center;gap:10px;padding:5px 7px 18px;border-bottom:1px solid #31513c;margin-bottom:8px;color:#f8f4e8}
+#admin #dashboard .admin-brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#d9b96f;color:#203526;font:900 21px Georgia}
+#admin #dashboard .admin-sidebar-brand b{display:block;font-size:12px;letter-spacing:.13em}
+#admin #dashboard .admin-sidebar-brand small{display:block;font-size:9px;color:#b9c8ba;letter-spacing:.15em;margin-top:4px}
+#admin #dashboard .admin-sidebar-close{display:none;margin-left:auto;background:transparent;border:0;color:#f8f4e8;font-size:27px}
+#admin #dashboard .admin-nav-label{color:#c3b17e;font-size:9px;font-weight:900;letter-spacing:.19em;padding:12px 10px 5px}
+#admin #dashboard .admin-view-tab{width:100%;min-height:46px;display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#e0e7dc;font-size:13px}
+#admin #dashboard .admin-view-tab.active{background:#dfc47f;color:#1b3022;box-shadow:0 5px 15px #0003}
+#admin #dashboard .admin-tab-count{margin-left:auto;background:#f8f3e4;color:#243a29;border-radius:99px;padding:2px 8px;font-size:10px}
+#admin #dashboard .admin-sidebar-foot{margin-top:auto;padding:15px 8px 5px;border-top:1px solid #31513c;color:#c0cbbf;font-size:10px}
+#admin #dashboard .admin-welcome{grid-column:2;grid-row:1;background:#10251b;border:1px solid #315b43;border-radius:18px;padding:22px;color:#f7f4e9}
+#admin #dashboard .admin-welcome h2,#admin #dashboard .admin-welcome p{color:#f7f4e9}
+#admin #dashboard .admin-kicker{color:#cbb477}
 #admin #dashboard #adminHostsView{grid-column:2;grid-row:2;min-width:0}
-#admin #dashboard .admin-summary-card{background:#1c1230!important;border:1px solid #382650!important;border-radius:13px!important;box-shadow:none}
-#admin #dashboard .admin-summary-card span{color:#bcb1d1!important}#admin #dashboard .admin-summary-card strong{color:#fff!important}
-#admin #dashboard .admin-section,#admin #dashboard .admin-settings{background:#120d20!important;border:1px solid #302342!important;border-radius:15px!important;color:#eee8fa!important}
-#admin #dashboard .admin-section-head h3,#admin #dashboard .admin-settings summary,#admin #dashboard .admin-settings p{color:#f4efff!important}
-#admin #dashboard .admin-section-note,#admin #dashboard .muted{color:#b9b0c8!important}
-#admin #dashboard .admin-settings .field label{color:#d7cdea!important}#admin #dashboard .admin-settings .field input{background:#090711!important;color:#fff!important;border:1px solid #48365e!important}
-#admin #dashboard .host-application-card,#admin #dashboard .host-directory-card{background:#1a1230!important;border:1px solid #3b2a55!important;color:#f5f0ff!important}
-#admin #dashboard .host-application-card h3,#admin #dashboard .host-directory-card b{color:#fff!important}
-#admin #dashboard .admin-empty-state{background:#171026!important;border:1px dashed #55416f!important;color:#e9e1f6!important}
+#admin #dashboard .admin-summary-card{background:#f7f7f1;border:1px solid #e3e9e2;border-radius:16px;color:#183b2a;box-shadow:0 7px 22px #152a1b08}
+#admin #dashboard .admin-summary-card span{color:#66746a}
+#admin #dashboard .admin-summary-card strong{color:#183b2a}
+#admin #dashboard .admin-section,#admin #dashboard .admin-settings{background:#fff;border:1px solid #e3e9e2;border-radius:17px;color:#26382b}
+#admin #dashboard .admin-section-head h3,#admin #dashboard .admin-settings summary,#admin #dashboard .admin-settings p{color:#203b2a}
+#admin #dashboard .admin-section-note,#admin #dashboard .muted{color:#66746a}
+#admin #dashboard .admin-settings .field label{color:#304a37}
+#admin #dashboard .admin-settings .field input{background:#fff;color:#183b2a;border:1px solid #cbd8cd}
+#admin #dashboard .host-application-card,#admin #dashboard .host-directory-card{background:#f8f9f5;border:1px solid #dce6dc;color:#26382b}
+#admin #dashboard .host-application-card h3,#admin #dashboard .host-directory-card b{color:#183b2a}
+#admin #dashboard .admin-empty-state{background:#f7f8f4;border:1px dashed #b9c9ba;color:#405446}
 #admin #dashboard .admin-mobile-menu,#admin #dashboard .admin-sidebar-backdrop{display:none}
-@media(max-width:899px){#admin #dashboard{display:block!important;padding:12px;margin:0;border-radius:0;min-height:100vh}#admin #dashboard .admin-mobile-menu{display:grid;place-items:center;position:fixed;left:13px;top:13px;z-index:1002;width:44px;height:44px;border-radius:12px;background:#6f42c1;color:#fff;border:1px solid #a889e5;font-size:21px;box-shadow:0 8px 24px #0008}#admin #dashboard .admin-view-switch{position:fixed!important;left:0;top:0;bottom:0;width:min(82vw,310px);height:100dvh;min-height:0;z-index:1003;border-radius:0 19px 19px 0!important;transform:translateX(-110%);transition:transform .25s ease;box-shadow:18px 0 55px #0009;padding:17px 13px!important}#admin #dashboard .admin-view-switch.is-open{transform:translateX(0)}#admin #dashboard .admin-sidebar-close{display:block}#admin #dashboard .admin-sidebar-backdrop{display:block;position:fixed;inset:0;background:#0009;backdrop-filter:blur(3px);z-index:1002;opacity:0;pointer-events:none;transition:opacity .2s}#admin #dashboard .admin-sidebar-backdrop.is-visible{opacity:1;pointer-events:auto}#admin #dashboard .admin-welcome{margin:0 0 14px;padding:17px 14px 17px 65px!important;min-height:105px}#admin #dashboard #adminHostsView{margin-top:12px}#admin #dashboard .admin-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){
+ #admin #dashboard{display:block;min-height:0;padding:12px;margin:0;border-radius:0}
+ #admin #dashboard .admin-mobile-menu{display:grid;place-items:center;position:sticky;top:10px;margin:0 0 10px 0;z-index:1002;width:46px;height:46px;border-radius:12px;background:#173b29;color:#f8f4e8;border:1px solid #b49a5f;font-size:21px;box-shadow:0 5px 18px #0003}
+ #admin #dashboard .admin-view-switch{position:fixed;left:0;top:0;bottom:0;width:min(82vw,310px);height:100dvh;min-height:0;z-index:1003;border-radius:0 18px 18px 0;transform:translateX(-110%);transition:transform .24s ease;box-shadow:18px 0 55px #0007;padding:17px 13px}
+ #admin #dashboard .admin-view-switch.is-open{transform:translateX(0)}
+ #admin #dashboard .admin-sidebar-close{display:block}
+ #admin #dashboard .admin-sidebar-backdrop{display:block;position:fixed;inset:0;background:#0009;backdrop-filter:blur(2px);z-index:1002;opacity:0;pointer-events:none;transition:opacity .2s}
+ #admin #dashboard .admin-sidebar-backdrop.is-visible{opacity:1;pointer-events:auto}
+ #admin #dashboard .admin-welcome{margin:0 0 14px;padding:18px!important;min-height:0}
+ #admin #dashboard #adminHostsView{margin-top:12px}
+ #admin #dashboard .admin-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Keep the admin workspace hidden until the verified login flow opens it. */
+#admin #dashboard[style*="display:none"],#admin #dashboard[style*="display: none"]{display:none!important}
 </style>
 <style id="swan-premium-responsive-theme">
 /* SWAN TICKETS — champagne, ivory and charcoal theme; responsive desktop system */
@@ -1858,7 +1875,7 @@ async function runManualMaintenance(){
 }
 async function adminLogin(){const email=document.getElementById('adminemail').value.trim(),password=document.getElementById('adminpass').value,button=document.getElementById('adminSignInBtn');if(!email||!password)return toast('Enter your admin email and password');if(button){button.disabled=true;button.textContent='Checking credentials…'}try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;const {data:admin,error:checkError}=await supabaseClient.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();if(checkError)throw checkError;if(!admin){await supabaseClient.auth.signOut();throw new Error('This account is not authorised as a SWAN TICKETS admin.')}document.getElementById('adminCredentials').style.display='none';document.getElementById('adminEmailCodeStep').style.display='block';await sendAdminEmailCode(false)}catch(e){toast(e.message||'Sign-in failed')}finally{if(button){button.disabled=false;button.textContent='Continue securely'}}}
 async function sendAdminEmailCode(isResend){const status=document.getElementById('adminEmailCodeStatus'),button=document.getElementById('adminResendCodeBtn');if(status)status.textContent=isResend?'Sending a new code…':'Sending your verification code…';if(button)button.disabled=true;try{const {data,error}=await supabaseClient.functions.invoke('admin-email-mfa',{body:{action:'send'}});if(error)throw error;if(data?.error)throw new Error(data.error);if(status)status.textContent='Code sent to swanticketss@gmail.com. Check your inbox and spam folder.';toast('Verification code sent')}catch(e){let message=e.message||'Could not send the verification code.';try{const response=e.context;if(response&&typeof response.clone==='function'){const body=await response.clone().json();if(body?.error)message=body.error}}catch{}if(status)status.textContent=message;if(button&&/too many|wait ten minutes/i.test(message)){button.disabled=true;button.textContent='Wait 10 minutes';setTimeout(()=>{button.disabled=false;button.textContent='Resend code'},600000)}toast(message)}finally{if(button&&!/too many|wait ten minutes/i.test(status?.textContent||''))button.disabled=false}}
-async function verifyAdminEmailCode(){const input=document.getElementById('adminEmailCode'),button=document.getElementById('adminVerifyCodeBtn'),code=(input?.value||'').trim();if(!/^[0-9]{6}$/.test(code))return toast('Enter the six-digit verification code');if(button){button.disabled=true;button.textContent='Verifying…'}try{const {data,error}=await supabaseClient.functions.invoke('admin-email-mfa',{body:{action:'verify',code}});if(error)throw error;if(data?.error||data?.verified!==true)throw new Error(data?.error||'Verification failed');const {data:isAdmin,error:adminError}=await supabaseClient.rpc('is_admin');if(adminError)throw adminError;if(isAdmin!==true)throw new Error('Admin verification did not complete. Please sign in again.');s.admin=true;document.getElementById('adminlogin').style.display='none';document.getElementById('dashboard').style.display='block';await renderAdmin();showAdminView('hosts');toast('Admin sign-in verified')}catch(e){if(input&&/incorrect|expired/i.test(e.message||''))input.value='';toast(e.message||'Verification failed')}finally{if(button){button.disabled=false;button.textContent='Verify and open admin'}}}
+async function verifyAdminEmailCode(){const input=document.getElementById('adminEmailCode'),button=document.getElementById('adminVerifyCodeBtn'),code=(input?.value||'').trim();if(!/^[0-9]{6}$/.test(code))return toast('Enter the six-digit verification code');if(button){button.disabled=true;button.textContent='Verifying…'}try{const {data,error}=await supabaseClient.functions.invoke('admin-email-mfa',{body:{action:'verify',code}});if(error)throw error;if(data?.error||data?.verified!==true)throw new Error(data?.error||'Verification failed');const {data:isAdmin,error:adminError}=await supabaseClient.rpc('is_admin');if(adminError)throw adminError;if(isAdmin!==true)throw new Error('Admin verification did not complete. Please sign in again.');s.admin=true;document.getElementById('adminlogin').style.display='none';document.getElementById('dashboard').style.display='grid';await renderAdmin();showAdminView('overview');toast('Admin sign-in verified')}catch(e){if(input&&/incorrect|expired/i.test(e.message||''))input.value='';toast(e.message||'Verification failed')}finally{if(button){button.disabled=false;button.textContent='Verify and open admin'}}}
 async function revokeAdminEmailSession(){const {data,error}=await supabaseClient.functions.invoke('admin-email-mfa',{body:{action:'revoke'}});if(error)throw error;if(data?.error||data?.revoked!==true)throw new Error(data?.error||'Admin session revocation failed')}
 async function cancelAdminEmailVerification(){try{await revokeAdminEmailSession()}catch(e){console.warn('Could not revoke pending admin session:',e)}await supabaseClient.auth.signOut();s.admin=false;document.getElementById('adminCredentials').style.display='block';document.getElementById('adminEmailCodeStep').style.display='none';document.getElementById('adminpass').value='';document.getElementById('adminEmailCode').value='';}
 async function logout(){await stopTicketScanner();let revokeFailed=false;try{await revokeAdminEmailSession()}catch(e){revokeFailed=true;console.error('Admin session revocation failed:',e)}await supabaseClient.auth.signOut();s.admin=false;document.getElementById('adminlogin').style.display='block';document.getElementById('dashboard').style.display='none';document.getElementById('adminCredentials').style.display='block';document.getElementById('adminEmailCodeStep').style.display='none';document.getElementById('adminpass').value='';document.getElementById('adminEmailCode').value='';if(revokeFailed)toast('Signed out, but server session revocation failed. It will expire automatically within two hours.');}
