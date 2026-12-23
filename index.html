@@ -2381,10 +2381,11 @@ async function loadHostManagement(){
 async function approveHostApplication(id){
  const input=document.getElementById('hostFee_'+id),fee=Number(input?.value);
  if(!input||input.value===''||!Number.isFinite(fee)||fee<1)return toast('Set a subscription fee of at least KES 1.');
- const platformNumber=document.getElementById('platformMpesaNumber')?.value.trim();
- if(!platformNumber){showAdminView('settings');toast('Set the SWAN TICKETS M-Pesa number in Platform settings before approving a host.');return}
  if(!confirm('Approve this organiser and set the fee to '+money(fee)+'?'))return;
  try{
+  const {data:settings,error:settingsError}=await supabaseClient.from('platform_settings').select('mpesa_number').eq('id',1).maybeSingle();
+  if(settingsError)throw settingsError;
+  if(!settings?.mpesa_number?.trim()){showAdminView('settings');toast('Save the SWAN TICKETS M-Pesa number in Platform settings before approving a host.');return}
   const {error}=await supabaseClient.rpc('admin_approve_host_application',{p_application_id:id,p_subscription_fee:fee});if(error)throw error;
   const {data:mailData,error:emailError}=await supabaseClient.functions.invoke('notify-host-application',{body:{action:'approved',application_id:id}});
   await loadHostManagement();
