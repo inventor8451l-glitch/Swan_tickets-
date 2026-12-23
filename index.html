@@ -1150,7 +1150,124 @@ body.admin-mode .top{width:100%;max-width:1320px}
  <p>If any provision is found invalid or unenforceable, the remaining provisions continue to apply to the extent they can operate lawfully. A failure to enforce a provision immediately does not mean it has been permanently waived.</p></div></details>
  <details style="border-top:1px solid var(--line);padding:13px 0"><summary>15. Contact and operator details</summary><div class="terms-copy">
  <p>For booking and Platform questions, use the official contact channels published in the Help Centre. The operator should publish its full legal name, business or registration status where applicable, service address and working phone/email contact before accepting public transactions. Until those details are added, this contact section is incomplete and must be finalised before launch.</p></div></details>
- <style>.terms-copy{font-size:12px;line-height:1.8;color:#e8dfd1}.terms-copy p{margin:10px 0}.terms-copy b{color:#ffe2a0}#termsAndConditions summary{list-style:none;font-weight:800;color:var(--gold);cursor:pointer}#termsAndConditions summary::-webkit-details-marker{display:none}#termsAndConditions summary:after{content:'＋';float:right;color:var(--gold)}#termsAndConditions details[open] summary:after{content:'−'}</style>
+ <style>.terms-copy{font-size:12px;line-height:1.8;color:#e8dfd1}.terms-copy p{margin:10px 0}.terms-copy b{color:#ffe2a0}#termsAndConditions summary{list-style:none;font-weight:800;color:var(--gold);cursor:pointer}#termsAndConditions summary::-webkit-details-marker{display:none}#termsAndConditions summary:after{content:'＋';float:right;color:var(--gold)}#termsAndConditions details[open] summary:after{content:'−'}/* SWAN private workspace refresh — clean, restrained, mobile-first */
+body.admin-mode{background:#f3f2ec;color:#18251e;letter-spacing:0}
+body.admin-mode .app{max-width:1180px;background:#f3f2ec;border:0;box-shadow:none}
+body.admin-mode .top,body.admin-mode .bottom-nav,body.admin-mode .floating-cart{display:none!important}
+body.admin-mode .screen#admin,body.admin-mode .screen#hostApply,body.admin-mode .screen#hostWorkspace{padding:clamp(16px,3vw,34px);min-height:100vh;color:#18251e}
+body.admin-mode .screen#admin .eyebrow,body.admin-mode .screen#hostApply .eyebrow,body.admin-mode .screen#hostWorkspace .eyebrow{color:#9b7a43}
+body.admin-mode .screen#admin .muted,body.admin-mode .screen#hostApply .muted,body.admin-mode .screen#hostWorkspace .muted{color:#69766e}
+body.admin-mode .screen#admin .glass,body.admin-mode .screen#hostApply .glass,body.admin-mode .screen#hostWorkspace .glass{background:#fff;border:1px solid #e3e5dc;box-shadow:0 12px 35px rgba(27,43,33,.055);backdrop-filter:none;color:#18251e}
+body.admin-mode .screen#admin .btn,body.admin-mode .screen#hostApply .btn,body.admin-mode .screen#hostWorkspace .btn{border-radius:12px;background:#1e3a2d;color:#fff;box-shadow:none;padding:12px 16px}
+body.admin-mode .screen#admin .btn.ghost,body.admin-mode .screen#hostApply .btn.ghost,body.admin-mode .screen#hostWorkspace .btn.ghost{background:#fff;color:#254333;border:1px solid #d7ded6}
+body.admin-mode .screen#admin .field label,body.admin-mode .screen#hostApply .field label,body.admin-mode .screen#hostWorkspace .field label{color:#4f5f55;font-size:12px;font-weight:650}
+body.admin-mode .screen#admin .field input,body.admin-mode .screen#hostApply .field input,body.admin-mode .screen#hostWorkspace .field input,body.admin-mode .screen#admin .field select,body.admin-mode .screen#hostWorkspace .field select,body.admin-mode .screen#hostWorkspace .field textarea{background:#fbfcf9;color:#17271d;border:1px solid #dce2da;border-radius:11px;min-height:46px}
+body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApply .field input:focus,body.admin-mode .screen#hostWorkspace .field input:focus{outline:0;border-color:#8caa94;box-shadow:0 0 0 3px #dce9dd}
+#admin .admin-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 0 24px;border-bottom:1px solid #dfe4dc;margin-bottom:22px}
+#admin .admin-welcome h2{font:600 clamp(27px,4vw,38px)/1.05 system-ui;color:#1b3024;letter-spacing:-.04em;margin:8px 0}
+#admin .admin-welcome p,#admin .admin-page-title p{color:#6a766e;font-size:13px;margin:0;line-height:1.6}
+#admin .admin-kicker{font-size:9px;letter-spacing:.17em;font-weight:800;color:#8e754a}
+#admin .admin-view-switch{display:flex;max-width:100%;padding:4px;background:#e8ebe4;border:1px solid #dce2d8;border-radius:13px;margin:0 0 22px;backdrop-filter:none}
+#admin .admin-view-tab{flex:0 0 auto;min-height:42px;padding:0 17px;border-radius:10px;color:#43564a;font-size:12px}
+#admin .admin-view-tab.active{background:#1e3a2d;color:#fff;box-shadow:none}
+#admin .admin-tab-count{background:#d7e5d8;color:#244332;border-radius:99px;padding:3px 7px;margin-left:7px}
+#admin .admin-hosts-view{max-width:1000px}
+#admin .admin-page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 18px}
+#admin .admin-page-title h2{font:600 29px system-ui;color:#1d3427;letter-spacing:-.04em;margin:5px 0}
+#admin .admin-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px}
+#admin .admin-summary-card{background:#fff;border:1px solid #e2e6df;border-radius:15px;padding:17px;box-shadow:0 5px 20px #26392b08}
+#admin .admin-summary-card span{display:block;color:#69766e;font-size:11px;font-weight:600}
+#admin .admin-summary-card strong{display:block;color:#1d3b2b;font-size:27px;line-height:1.2;margin-top:9px;font-weight:650}
+#admin .admin-section{margin:24px 0}
+#admin .admin-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}
+#admin .admin-section-head h3{font:650 20px system-ui;color:#20372a;margin:5px 0 0;letter-spacing:-.025em}
+#admin .admin-section-note{font-size:11px;color:#77837a}
+#admin .host-application-card,#admin .host-directory-card{background:#fff;border:1px solid #e2e6df;border-radius:15px;box-shadow:0 5px 20px #26392b08;padding:18px;margin:10px 0;color:#203329}
+#admin .host-application-card h3,#admin .host-directory-card h3{font:650 17px system-ui;color:#1d3427;margin:10px 0}
+#admin .host-application-meta{font-size:12px;line-height:1.8;color:#637167}
+#admin .host-status{background:#f5f1e6;color:#80632f;border:1px solid #e9dfc7;border-radius:99px;font-size:10px}
+#admin .host-fee-input{max-width:220px;background:#fbfcf9!important;color:#18251e!important;border:1px solid #dce2da!important}
+#admin .host-action-row{gap:9px}
+#admin .admin-settings{background:#fff;border:1px solid #e2e6df;border-radius:15px;padding:0 17px;margin:30px 0;box-shadow:0 5px 20px #26392b08}
+#admin .admin-settings summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;cursor:pointer}
+#admin .admin-settings summary::-webkit-details-marker{display:none}
+#admin .admin-settings summary b{display:block;color:#20372a;font-size:14px;margin-top:5px}
+#admin .settings-chevron{color:#6a786e;font-size:22px}
+#admin .admin-settings-body{border-top:1px solid #edf0ea;padding:10px 0 18px}
+#admin .admin-settings-body p{font-size:12px;color:#6a766e;line-height:1.6}
+#admin #adminlogin{max-width:440px;margin:9vh auto 0;padding:28px!important;background:#fff;border:1px solid #e2e6df;border-radius:20px;box-shadow:0 18px 55px #26392b0d}
+#admin #adminlogin h3{color:#1e382a;font:650 22px system-ui}
+#admin #adminlogin p{color:#68756c}
+#admin #adminlogin .field input{background:#fbfcf9;color:#17271d;border-color:#dce2da}
+#hostApply .auth-shell{max-width:460px;margin:0 auto;padding:4vh 0}
+#hostApply .auth-back{display:inline-block;color:#66756b;text-decoration:none;font-size:12px;margin:0 0 28px}
+#hostApply .auth-brand{display:flex;align-items:center;gap:11px;margin-bottom:25px;color:#1d3427}
+#hostApply .auth-brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1e3a2d;color:#f0dba7;font:25px Georgia}
+#hostApply .auth-brand b{display:block;letter-spacing:.16em;font-size:12px}
+#hostApply .auth-brand small{display:block;font-size:8px;letter-spacing:.19em;color:#8e754a;margin-top:4px}
+#hostApply .auth-card{background:#fff;border:1px solid #e2e6df;border-radius:20px;padding:clamp(20px,5vw,30px);box-shadow:0 18px 55px #26392b0d}
+#hostApply .auth-kicker{color:#927648;font-size:9px;font-weight:800;letter-spacing:.18em}
+#hostApply .auth-card h1{font:650 clamp(27px,7vw,34px)/1.08 system-ui;color:#1c3426;letter-spacing:-.045em;margin:10px 0}
+#hostApply .auth-intro{font-size:13px;color:#6b776e;line-height:1.6;margin:0 0 22px}
+#hostApply .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#edf0ea;border-radius:12px;margin:0 0 21px}
+#hostApply .auth-tab{border:0;border-radius:9px;background:transparent;color:#617066;padding:11px;font-size:12px;font-weight:700}
+#hostApply .auth-tab.active{background:#fff;color:#1f3b2b;box-shadow:0 2px 8px #20372a12}
+#hostApply .auth-form .field{margin:13px 0}
+#hostApply .auth-form .field input{background:#fbfcf9;color:#1b2b21;border:1px solid #dce2da;border-radius:11px;min-height:46px}
+#hostApply .auth-submit{width:100%;margin-top:9px}
+#hostApply .auth-footnote,#hostApply .auth-legal{font-size:11px;line-height:1.6;color:#778279;text-align:center}
+#hostApply .auth-switch{display:block;width:100%;border:0;background:none;color:#436c52;font-size:12px;font-weight:700;padding:16px 5px 0}
+#hostApply .auth-status{margin-top:15px;padding:12px 13px;border-radius:12px;background:#edf4ed;border:1px solid #d7e5d8;color:#31543b;font-size:12px;line-height:1.6}
+#hostWorkspace .host-dashboard-head{padding:10px 0 20px;border-bottom:1px solid #dfe4dc}
+#hostWorkspace #hostWelcomeTitle{font:650 clamp(26px,4vw,36px)/1.1 system-ui!important;color:#1d3427;letter-spacing:-.04em}
+#hostWorkspace .host-panel,#hostWorkspace .host-event-card{background:#fff;border:1px solid #e2e6df;border-radius:16px;box-shadow:0 5px 20px #26392b08;color:#203329}
+#hostWorkspace .host-panel h2,#hostWorkspace .host-event-card h3{font:650 20px system-ui;color:#20372a}
+#hostWorkspace .host-view-switch{background:#e8ebe4;border:1px solid #dce2d8;border-radius:13px;padding:4px}
+#hostWorkspace .host-view-switch .admin-view-tab{color:#526358}
+#hostWorkspace .host-view-switch .admin-view-tab.active{background:#1e3a2d;color:#fff}
+#hostWorkspace .host-status{background:#f5f1e6;color:#80632f;border-color:#e9dfc7}
+#hostWorkspace .stats .stat{background:#fff;border:1px solid #e2e6df;color:#637167}
+#hostWorkspace .stats .stat b{color:#1e3a2d}
+@media(max-width:620px){
+ #admin .admin-welcome{align-items:flex-start}
+ #admin .admin-summary-grid{grid-template-columns:1fr 1fr}
+ #admin .admin-summary-card:last-child{grid-column:1/-1}
+ #admin .admin-page-title{align-items:flex-start}
+ #admin .admin-section-head{align-items:flex-start;flex-direction:column}
+ #hostApply .auth-shell{padding-top:10px}
+}
+
+#admin .admin-auth-header{max-width:440px;margin:8vh auto 0;display:flex;align-items:center;gap:13px;color:#1e382a}
+#admin .admin-auth-header .auth-brand-mark{flex:0 0 44px}
+#admin .admin-auth-header h1{font:650 25px system-ui;color:#1e382a;margin:4px 0;letter-spacing:-.035em}
+#admin .admin-auth-header p{font-size:12px;color:#6c786f;margin:0}
+#admin .host-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+#admin .host-card-person{font-size:12px;color:#6a766e;margin:3px 0 0}
+#admin .host-card-date{font-size:10px;color:#78847b;white-space:nowrap}
+#admin .host-card-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0;padding:12px;background:#f7f8f4;border:1px solid #edf0e9;border-radius:11px}
+#admin .host-card-contact small{display:block;color:#8a958d;font-size:8px;font-weight:800;letter-spacing:.1em;margin-bottom:5px}
+#admin .host-card-contact b{display:block;color:#34463a;font-size:11px;overflow-wrap:anywhere}
+#admin .host-payment-amount{color:#1e3a2d;font-size:18px;white-space:nowrap}
+#admin .admin-empty-state{background:#fff;border:1px dashed #d7ded6;border-radius:15px;padding:25px;text-align:center}
+#admin .admin-empty-state b{color:#294433;font-size:14px}
+#admin .admin-empty-state p{color:#718077;font-size:12px;margin:6px 0 0}
+@media(max-width:520px){#admin .host-card-contact{grid-template-columns:1fr 1fr}#admin .host-card-contact>div:last-child{grid-column:1/-1}}
+
+#admin .admin-danger-zone{margin-top:24px;padding:16px;border:1px solid #eadbd7;background:#fbf6f4;border-radius:13px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+#admin .admin-danger-zone b{color:#763e36;font-size:13px}
+#admin .admin-danger-zone p{color:#82645e;font-size:11px;margin:4px 0 0}
+#admin .admin-danger-zone small{grid-column:1/-1;color:#866e68;font-size:10px}
+#admin .danger-btn{background:#9c463e!important;color:#fff!important}
+#admin #fullResetDialog{position:fixed;inset:0;z-index:1000;background:#17251dcc;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
+#admin #fullResetDialog[hidden]{display:none}
+#admin .reset-dialog-card{width:min(100%,460px);background:#fff;border-radius:19px;border:1px solid #e2e6df;padding:23px;color:#1d3024;box-shadow:0 25px 80px #0004}
+#admin .reset-dialog-card h3{font:650 21px system-ui;color:#713c34;margin:10px 0}
+#admin .reset-dialog-card p{font-size:12px;line-height:1.6;color:#69766e}
+#admin .reset-dialog-card label{display:block;color:#43564a;font-size:11px;font-weight:700;margin:13px 0 6px}
+#admin .reset-dialog-card input{width:100%;background:#fbfcf9;color:#17271d;border:1px solid #dce2da;border-radius:10px;padding:12px}
+#admin .reset-dialog-actions{display:flex;gap:9px;margin-top:17px}
+
+</style>
 </div></section>
 <section class="screen" id="hostApply">
  <div class="auth-shell">
@@ -1826,124 +1943,7 @@ async function addEvent(){
   await loadEvents();await renderAdmin();toast('Event published with '+inserts.length+' ticket type(s)');
  }catch(err){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(paths.length)await supabaseClient.storage.from('event-posters').remove(paths);console.error(err);toast('Publish failed: '+(err.message||'check database permissions'))}
 }
-function val(id){return document.getElementById(id).value.trim()}async function deleteEvent(id){if(!s.admin||!confirm('Remove this event from the public website? Existing ticket and order records will be preserved.'))return;try{const {error}=await supabaseClient.from('events').update({status:'archived'}).eq('id',id);if(error)throw error;s.cart=s.cart.filter(x=>x.eventId!==id);save();await loadEvents();await renderAdmin();toast('Event removed from the public website')}catch(err){console.error('Event archive failed:',err);toast('Could not remove event: '+(err.message||'check admin permissions'))}}function exportCSV(){if(!s.admin)return toast('Admin sign-in required');if(!adminOrders.length)return toast('There are no order records to export');const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to generate the PDF');const escPdf=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const moneyPdf=v=>'KES '+Number(v||0).toLocaleString('en-KE');const rows=adminOrders.map(o=>({reference:o.reference,name:o.name,email:o.email,phone:o.phone,event:o.items.map(i=>i.event).filter(Boolean).join(', '),type:o.items.map(i=>i.ticketType+' × '+i.quantity).join(', '),quantity:o.items.reduce((n,i)=>n+i.quantity,0),total:o.total,status:o.status,receipt:o.receipt,created:o.created}));const body=rows.map((o,i)=>'<tr><td>'+(i+1)+'</td><td>'+escPdf(o.reference)+'</td><td><b>'+escPdf(o.name)+'</b><br>'+escPdf(o.email)+'<br>'+escPdf(o.phone)+'</td><td>'+escPdf(o.event)+'</td><td>'+escPdf(o.type)+'</td><td class="num">'+o.quantity+'</td><td class="num">'+moneyPdf(o.total)+'</td><td>'+escPdf(o.status.toUpperCase())+'</td><td>'+escPdf(o.receipt||'—')+'</td></tr>').join('');const total=rows.reduce((n,o)=>n+o.total,0);const html='<!doctype html><html><head><meta charset="utf-8"><title>SWAN TICKETS — Orders Report</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#172033;margin:0}header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #b89445;padding:0 0 12px;margin-bottom:14px}h1{font-size:22px;margin:0 0 5px;letter-spacing:1px}.sub{font-size:10px;color:#64748b}.stats{display:flex;gap:20px;margin:12px 0 16px}.stat{border:1px solid #dbe1ea;border-radius:6px;padding:8px 12px;font-size:10px}.stat b{display:block;font-size:15px;margin-top:3px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px}thead{display:table-header-group}tr{break-inside:avoid}th{background:#111b32;color:#fff;text-align:left;padding:8px 6px;font-size:8px}td{border:1px solid #d9dee7;padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}tbody tr:nth-child(even){background:#f4f6fa}.num{text-align:right;white-space:nowrap}footer{margin-top:12px;padding-top:7px;border-top:1px solid #d9dee7;font-size:8px;color:#64748b}.actions{margin:12px 0}@media print{.actions{display:none}}.become-host-top{border:1px solid #e9c87966;background:linear-gradient(120deg,#f4df9f,#d6ad57);color:#172117;border-radius:999px;padding:9px 12px;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 6px 18px #e9c8791b}.host-panel{padding:16px;margin-top:12px}.host-panel h2{font:24px Georgia;margin:7px 0 14px}.host-dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.host-view-switch{overflow:auto;flex-wrap:nowrap}.host-view-switch .admin-view-tab{white-space:nowrap}.host-view{min-height:180px}.host-event-card{padding:14px;margin:10px 0}.host-event-card h3{font:19px Georgia;margin:0 0 6px}.host-status{display:inline-block;padding:5px 9px;border:1px solid #e9c87955;border-radius:99px;color:#f0d78f;font-size:10px}.host-action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.host-application-card{padding:15px;margin:12px 0}.host-application-card h3{font:20px Georgia;margin:5px 0}.host-application-meta{font-size:12px;color:var(--muted);line-height:1.7}.host-fee-input{max-width:180px}.host-directory-card{padding:14px;margin:9px 0}@media(max-width:390px){.become-host-top{padding:8px 9px;font-size:9px}.host-dashboard-head{align-items:flex-start}.host-view-switch .admin-view-tab{font-size:10px;padding:8px 10px}}
-/* SWAN private workspace refresh — clean, restrained, mobile-first */
-body.admin-mode{background:#f3f2ec;color:#18251e;letter-spacing:0}
-body.admin-mode .app{max-width:1180px;background:#f3f2ec;border:0;box-shadow:none}
-body.admin-mode .top,body.admin-mode .bottom-nav,body.admin-mode .floating-cart{display:none!important}
-body.admin-mode .screen#admin,body.admin-mode .screen#hostApply,body.admin-mode .screen#hostWorkspace{padding:clamp(16px,3vw,34px);min-height:100vh;color:#18251e}
-body.admin-mode .screen#admin .eyebrow,body.admin-mode .screen#hostApply .eyebrow,body.admin-mode .screen#hostWorkspace .eyebrow{color:#9b7a43}
-body.admin-mode .screen#admin .muted,body.admin-mode .screen#hostApply .muted,body.admin-mode .screen#hostWorkspace .muted{color:#69766e}
-body.admin-mode .screen#admin .glass,body.admin-mode .screen#hostApply .glass,body.admin-mode .screen#hostWorkspace .glass{background:#fff;border:1px solid #e3e5dc;box-shadow:0 12px 35px rgba(27,43,33,.055);backdrop-filter:none;color:#18251e}
-body.admin-mode .screen#admin .btn,body.admin-mode .screen#hostApply .btn,body.admin-mode .screen#hostWorkspace .btn{border-radius:12px;background:#1e3a2d;color:#fff;box-shadow:none;padding:12px 16px}
-body.admin-mode .screen#admin .btn.ghost,body.admin-mode .screen#hostApply .btn.ghost,body.admin-mode .screen#hostWorkspace .btn.ghost{background:#fff;color:#254333;border:1px solid #d7ded6}
-body.admin-mode .screen#admin .field label,body.admin-mode .screen#hostApply .field label,body.admin-mode .screen#hostWorkspace .field label{color:#4f5f55;font-size:12px;font-weight:650}
-body.admin-mode .screen#admin .field input,body.admin-mode .screen#hostApply .field input,body.admin-mode .screen#hostWorkspace .field input,body.admin-mode .screen#admin .field select,body.admin-mode .screen#hostWorkspace .field select,body.admin-mode .screen#hostWorkspace .field textarea{background:#fbfcf9;color:#17271d;border:1px solid #dce2da;border-radius:11px;min-height:46px}
-body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApply .field input:focus,body.admin-mode .screen#hostWorkspace .field input:focus{outline:0;border-color:#8caa94;box-shadow:0 0 0 3px #dce9dd}
-#admin .admin-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 0 24px;border-bottom:1px solid #dfe4dc;margin-bottom:22px}
-#admin .admin-welcome h2{font:600 clamp(27px,4vw,38px)/1.05 system-ui;color:#1b3024;letter-spacing:-.04em;margin:8px 0}
-#admin .admin-welcome p,#admin .admin-page-title p{color:#6a766e;font-size:13px;margin:0;line-height:1.6}
-#admin .admin-kicker{font-size:9px;letter-spacing:.17em;font-weight:800;color:#8e754a}
-#admin .admin-view-switch{display:flex;max-width:100%;padding:4px;background:#e8ebe4;border:1px solid #dce2d8;border-radius:13px;margin:0 0 22px;backdrop-filter:none}
-#admin .admin-view-tab{flex:0 0 auto;min-height:42px;padding:0 17px;border-radius:10px;color:#43564a;font-size:12px}
-#admin .admin-view-tab.active{background:#1e3a2d;color:#fff;box-shadow:none}
-#admin .admin-tab-count{background:#d7e5d8;color:#244332;border-radius:99px;padding:3px 7px;margin-left:7px}
-#admin .admin-hosts-view{max-width:1000px}
-#admin .admin-page-title{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 18px}
-#admin .admin-page-title h2{font:600 29px system-ui;color:#1d3427;letter-spacing:-.04em;margin:5px 0}
-#admin .admin-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px}
-#admin .admin-summary-card{background:#fff;border:1px solid #e2e6df;border-radius:15px;padding:17px;box-shadow:0 5px 20px #26392b08}
-#admin .admin-summary-card span{display:block;color:#69766e;font-size:11px;font-weight:600}
-#admin .admin-summary-card strong{display:block;color:#1d3b2b;font-size:27px;line-height:1.2;margin-top:9px;font-weight:650}
-#admin .admin-section{margin:24px 0}
-#admin .admin-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}
-#admin .admin-section-head h3{font:650 20px system-ui;color:#20372a;margin:5px 0 0;letter-spacing:-.025em}
-#admin .admin-section-note{font-size:11px;color:#77837a}
-#admin .host-application-card,#admin .host-directory-card{background:#fff;border:1px solid #e2e6df;border-radius:15px;box-shadow:0 5px 20px #26392b08;padding:18px;margin:10px 0;color:#203329}
-#admin .host-application-card h3,#admin .host-directory-card h3{font:650 17px system-ui;color:#1d3427;margin:10px 0}
-#admin .host-application-meta{font-size:12px;line-height:1.8;color:#637167}
-#admin .host-status{background:#f5f1e6;color:#80632f;border:1px solid #e9dfc7;border-radius:99px;font-size:10px}
-#admin .host-fee-input{max-width:220px;background:#fbfcf9!important;color:#18251e!important;border:1px solid #dce2da!important}
-#admin .host-action-row{gap:9px}
-#admin .admin-settings{background:#fff;border:1px solid #e2e6df;border-radius:15px;padding:0 17px;margin:30px 0;box-shadow:0 5px 20px #26392b08}
-#admin .admin-settings summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;cursor:pointer}
-#admin .admin-settings summary::-webkit-details-marker{display:none}
-#admin .admin-settings summary b{display:block;color:#20372a;font-size:14px;margin-top:5px}
-#admin .settings-chevron{color:#6a786e;font-size:22px}
-#admin .admin-settings-body{border-top:1px solid #edf0ea;padding:10px 0 18px}
-#admin .admin-settings-body p{font-size:12px;color:#6a766e;line-height:1.6}
-#admin #adminlogin{max-width:440px;margin:9vh auto 0;padding:28px!important;background:#fff;border:1px solid #e2e6df;border-radius:20px;box-shadow:0 18px 55px #26392b0d}
-#admin #adminlogin h3{color:#1e382a;font:650 22px system-ui}
-#admin #adminlogin p{color:#68756c}
-#admin #adminlogin .field input{background:#fbfcf9;color:#17271d;border-color:#dce2da}
-#hostApply .auth-shell{max-width:460px;margin:0 auto;padding:4vh 0}
-#hostApply .auth-back{display:inline-block;color:#66756b;text-decoration:none;font-size:12px;margin:0 0 28px}
-#hostApply .auth-brand{display:flex;align-items:center;gap:11px;margin-bottom:25px;color:#1d3427}
-#hostApply .auth-brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1e3a2d;color:#f0dba7;font:25px Georgia}
-#hostApply .auth-brand b{display:block;letter-spacing:.16em;font-size:12px}
-#hostApply .auth-brand small{display:block;font-size:8px;letter-spacing:.19em;color:#8e754a;margin-top:4px}
-#hostApply .auth-card{background:#fff;border:1px solid #e2e6df;border-radius:20px;padding:clamp(20px,5vw,30px);box-shadow:0 18px 55px #26392b0d}
-#hostApply .auth-kicker{color:#927648;font-size:9px;font-weight:800;letter-spacing:.18em}
-#hostApply .auth-card h1{font:650 clamp(27px,7vw,34px)/1.08 system-ui;color:#1c3426;letter-spacing:-.045em;margin:10px 0}
-#hostApply .auth-intro{font-size:13px;color:#6b776e;line-height:1.6;margin:0 0 22px}
-#hostApply .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#edf0ea;border-radius:12px;margin:0 0 21px}
-#hostApply .auth-tab{border:0;border-radius:9px;background:transparent;color:#617066;padding:11px;font-size:12px;font-weight:700}
-#hostApply .auth-tab.active{background:#fff;color:#1f3b2b;box-shadow:0 2px 8px #20372a12}
-#hostApply .auth-form .field{margin:13px 0}
-#hostApply .auth-form .field input{background:#fbfcf9;color:#1b2b21;border:1px solid #dce2da;border-radius:11px;min-height:46px}
-#hostApply .auth-submit{width:100%;margin-top:9px}
-#hostApply .auth-footnote,#hostApply .auth-legal{font-size:11px;line-height:1.6;color:#778279;text-align:center}
-#hostApply .auth-switch{display:block;width:100%;border:0;background:none;color:#436c52;font-size:12px;font-weight:700;padding:16px 5px 0}
-#hostApply .auth-status{margin-top:15px;padding:12px 13px;border-radius:12px;background:#edf4ed;border:1px solid #d7e5d8;color:#31543b;font-size:12px;line-height:1.6}
-#hostWorkspace .host-dashboard-head{padding:10px 0 20px;border-bottom:1px solid #dfe4dc}
-#hostWorkspace #hostWelcomeTitle{font:650 clamp(26px,4vw,36px)/1.1 system-ui!important;color:#1d3427;letter-spacing:-.04em}
-#hostWorkspace .host-panel,#hostWorkspace .host-event-card{background:#fff;border:1px solid #e2e6df;border-radius:16px;box-shadow:0 5px 20px #26392b08;color:#203329}
-#hostWorkspace .host-panel h2,#hostWorkspace .host-event-card h3{font:650 20px system-ui;color:#20372a}
-#hostWorkspace .host-view-switch{background:#e8ebe4;border:1px solid #dce2d8;border-radius:13px;padding:4px}
-#hostWorkspace .host-view-switch .admin-view-tab{color:#526358}
-#hostWorkspace .host-view-switch .admin-view-tab.active{background:#1e3a2d;color:#fff}
-#hostWorkspace .host-status{background:#f5f1e6;color:#80632f;border-color:#e9dfc7}
-#hostWorkspace .stats .stat{background:#fff;border:1px solid #e2e6df;color:#637167}
-#hostWorkspace .stats .stat b{color:#1e3a2d}
-@media(max-width:620px){
- #admin .admin-welcome{align-items:flex-start}
- #admin .admin-summary-grid{grid-template-columns:1fr 1fr}
- #admin .admin-summary-card:last-child{grid-column:1/-1}
- #admin .admin-page-title{align-items:flex-start}
- #admin .admin-section-head{align-items:flex-start;flex-direction:column}
- #hostApply .auth-shell{padding-top:10px}
-}
-
-#admin .admin-auth-header{max-width:440px;margin:8vh auto 0;display:flex;align-items:center;gap:13px;color:#1e382a}
-#admin .admin-auth-header .auth-brand-mark{flex:0 0 44px}
-#admin .admin-auth-header h1{font:650 25px system-ui;color:#1e382a;margin:4px 0;letter-spacing:-.035em}
-#admin .admin-auth-header p{font-size:12px;color:#6c786f;margin:0}
-#admin .host-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-#admin .host-card-person{font-size:12px;color:#6a766e;margin:3px 0 0}
-#admin .host-card-date{font-size:10px;color:#78847b;white-space:nowrap}
-#admin .host-card-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0;padding:12px;background:#f7f8f4;border:1px solid #edf0e9;border-radius:11px}
-#admin .host-card-contact small{display:block;color:#8a958d;font-size:8px;font-weight:800;letter-spacing:.1em;margin-bottom:5px}
-#admin .host-card-contact b{display:block;color:#34463a;font-size:11px;overflow-wrap:anywhere}
-#admin .host-payment-amount{color:#1e3a2d;font-size:18px;white-space:nowrap}
-#admin .admin-empty-state{background:#fff;border:1px dashed #d7ded6;border-radius:15px;padding:25px;text-align:center}
-#admin .admin-empty-state b{color:#294433;font-size:14px}
-#admin .admin-empty-state p{color:#718077;font-size:12px;margin:6px 0 0}
-@media(max-width:520px){#admin .host-card-contact{grid-template-columns:1fr 1fr}#admin .host-card-contact>div:last-child{grid-column:1/-1}}
-
-#admin .admin-danger-zone{margin-top:24px;padding:16px;border:1px solid #eadbd7;background:#fbf6f4;border-radius:13px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
-#admin .admin-danger-zone b{color:#763e36;font-size:13px}
-#admin .admin-danger-zone p{color:#82645e;font-size:11px;margin:4px 0 0}
-#admin .admin-danger-zone small{grid-column:1/-1;color:#866e68;font-size:10px}
-#admin .danger-btn{background:#9c463e!important;color:#fff!important}
-#admin #fullResetDialog{position:fixed;inset:0;z-index:1000;background:#17251dcc;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
-#admin #fullResetDialog[hidden]{display:none}
-#admin .reset-dialog-card{width:min(100%,460px);background:#fff;border-radius:19px;border:1px solid #e2e6df;padding:23px;color:#1d3024;box-shadow:0 25px 80px #0004}
-#admin .reset-dialog-card h3{font:650 21px system-ui;color:#713c34;margin:10px 0}
-#admin .reset-dialog-card p{font-size:12px;line-height:1.6;color:#69766e}
-#admin .reset-dialog-card label{display:block;color:#43564a;font-size:11px;font-weight:700;margin:13px 0 6px}
-#admin .reset-dialog-card input{width:100%;background:#fbfcf9;color:#17271d;border:1px solid #dce2da;border-radius:10px;padding:12px}
-#admin .reset-dialog-actions{display:flex;gap:9px;margin-top:17px}
-</style></head><body><header><div><h1>SWAN TICKETS</h1><div class="sub">ORDERS & SALES REPORT</div></div><div class="sub">Generated: '+escPdf(new Date().toLocaleString('en-KE'))+'</div></header><div class="stats"><div class="stat">ORDERS<b>'+rows.length+'</b></div><div class="stat">TICKETS<b>'+rows.reduce((n,o)=>n+o.quantity,0)+'</b></div><div class="stat">ORDER VALUE<b>'+moneyPdf(total)+'</b></div></div><div class="actions"><button onclick="window.print()">Print / Save as PDF</button></div><table><thead><tr><th style="width:3%">#</th><th style="width:11%">Booking ref.</th><th style="width:17%">Customer & contact</th><th style="width:13%">Event</th><th style="width:13%">Ticket type</th><th style="width:5%">Qty</th><th style="width:9%">Total</th><th style="width:8%">Status</th><th style="width:11%">M-Pesa receipt</th></tr></thead><tbody>'+body+'</tbody></table><footer>SWAN TICKETS · Confidential sales records · Customer information should only be shared with authorised staff.</footer><script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>';w.document.open();w.document.write(html);w.document.close();toast('PDF report opened — choose Save as PDF in the print options')}let trendingIndex=0,trendingItems=[],trendingTimer=null;function renderTrendingWheel(items){const track=document.getElementById('trendingWheelTrack'),dots=document.getElementById('trendingWheelDots');if(!track||!dots)return;trendingItems=items.slice(0,Math.min(items.length,8));if(!trendingItems.length){track.innerHTML='<p class="muted">No trending events yet.</p>';dots.innerHTML='';return}trendingIndex=((trendingIndex%trendingItems.length)+trendingItems.length)%trendingItems.length;const offsets=[-1,0,1];track.innerHTML=offsets.map(offset=>{const index=(trendingIndex+offset+trendingItems.length)%trendingItems.length,e=trendingItems[index];return '<article class="wheel-card '+(offset===0?'is-active':offset<0?'is-left':'is-right')+'" onclick="openEvent(\''+e.id+'\')"><div class="wheel-poster" style="background-image:url(\''+esc(e.image)+'\')"><span class="tag">'+esc(e.category.toUpperCase())+'</span></div><div class="wheel-info"><h3>'+esc(e.title)+'</h3><p>'+date(e.date)+' · '+esc(e.venue)+'</p><b>'+money(Math.min(...e.tickets.map(t=>t.price)))+'</b></div></article>'}).join('');track.querySelectorAll('.wheel-card').forEach(card=>{card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label','View trending event: '+(card.querySelector('h3')?.textContent||'event'));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click()}})});dots.innerHTML=trendingItems.map((e,i)=>'<button class="'+(i===trendingIndex?'active':'')+'" onclick="setTrending('+i+')" aria-label="Show trending event '+(i+1)+'"></button>').join('');startTrendingRotation()}function moveTrending(delta){if(!trendingItems.length)return;trendingIndex=(trendingIndex+delta+trendingItems.length)%trendingItems.length;renderTrendingWheel(trendingItems)}function setTrending(index){trendingIndex=index;renderTrendingWheel(trendingItems)}function startTrendingRotation(){if(trendingTimer)clearInterval(trendingTimer);trendingTimer=null;if(document.hidden||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;trendingTimer=setInterval(()=>moveTrending(1),3000)}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(trendingTimer)clearInterval(trendingTimer);trendingTimer=null}else startTrendingRotation()});
+function val(id){return document.getElementById(id).value.trim()}async function deleteEvent(id){if(!s.admin||!confirm('Remove this event from the public website? Existing ticket and order records will be preserved.'))return;try{const {error}=await supabaseClient.from('events').update({status:'archived'}).eq('id',id);if(error)throw error;s.cart=s.cart.filter(x=>x.eventId!==id);save();await loadEvents();await renderAdmin();toast('Event removed from the public website')}catch(err){console.error('Event archive failed:',err);toast('Could not remove event: '+(err.message||'check admin permissions'))}}function exportCSV(){if(!s.admin)return toast('Admin sign-in required');if(!adminOrders.length)return toast('There are no order records to export');const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to generate the PDF');const escPdf=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const moneyPdf=v=>'KES '+Number(v||0).toLocaleString('en-KE');const rows=adminOrders.map(o=>({reference:o.reference,name:o.name,email:o.email,phone:o.phone,event:o.items.map(i=>i.event).filter(Boolean).join(', '),type:o.items.map(i=>i.ticketType+' × '+i.quantity).join(', '),quantity:o.items.reduce((n,i)=>n+i.quantity,0),total:o.total,status:o.status,receipt:o.receipt,created:o.created}));const body=rows.map((o,i)=>'<tr><td>'+(i+1)+'</td><td>'+escPdf(o.reference)+'</td><td><b>'+escPdf(o.name)+'</b><br>'+escPdf(o.email)+'<br>'+escPdf(o.phone)+'</td><td>'+escPdf(o.event)+'</td><td>'+escPdf(o.type)+'</td><td class="num">'+o.quantity+'</td><td class="num">'+moneyPdf(o.total)+'</td><td>'+escPdf(o.status.toUpperCase())+'</td><td>'+escPdf(o.receipt||'—')+'</td></tr>').join('');const total=rows.reduce((n,o)=>n+o.total,0);const html='<!doctype html><html><head><meta charset="utf-8"><title>SWAN TICKETS — Orders Report</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#172033;margin:0}header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #b89445;padding:0 0 12px;margin-bottom:14px}h1{font-size:22px;margin:0 0 5px;letter-spacing:1px}.sub{font-size:10px;color:#64748b}.stats{display:flex;gap:20px;margin:12px 0 16px}.stat{border:1px solid #dbe1ea;border-radius:6px;padding:8px 12px;font-size:10px}.stat b{display:block;font-size:15px;margin-top:3px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px}thead{display:table-header-group}tr{break-inside:avoid}th{background:#111b32;color:#fff;text-align:left;padding:8px 6px;font-size:8px}td{border:1px solid #d9dee7;padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}tbody tr:nth-child(even){background:#f4f6fa}.num{text-align:right;white-space:nowrap}footer{margin-top:12px;padding-top:7px;border-top:1px solid #d9dee7;font-size:8px;color:#64748b}.actions{margin:12px 0}@media print{.actions{display:none}}.become-host-top{border:1px solid #e9c87966;background:linear-gradient(120deg,#f4df9f,#d6ad57);color:#172117;border-radius:999px;padding:9px 12px;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 6px 18px #e9c8791b}.host-panel{padding:16px;margin-top:12px}.host-panel h2{font:24px Georgia;margin:7px 0 14px}.host-dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.host-view-switch{overflow:auto;flex-wrap:nowrap}.host-view-switch .admin-view-tab{white-space:nowrap}.host-view{min-height:180px}.host-event-card{padding:14px;margin:10px 0}.host-event-card h3{font:19px Georgia;margin:0 0 6px}.host-status{display:inline-block;padding:5px 9px;border:1px solid #e9c87955;border-radius:99px;color:#f0d78f;font-size:10px}.host-action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.host-application-card{padding:15px;margin:12px 0}.host-application-card h3{font:20px Georgia;margin:5px 0}.host-application-meta{font-size:12px;color:var(--muted);line-height:1.7}.host-fee-input{max-width:180px}.host-directory-card{padding:14px;margin:9px 0}@media(max-width:390px){.become-host-top{padding:8px 9px;font-size:9px}.host-dashboard-head{align-items:flex-start}.host-view-switch .admin-view-tab{font-size:10px;padding:8px 10px}}</style></head><body><header><div><h1>SWAN TICKETS</h1><div class="sub">ORDERS & SALES REPORT</div></div><div class="sub">Generated: '+escPdf(new Date().toLocaleString('en-KE'))+'</div></header><div class="stats"><div class="stat">ORDERS<b>'+rows.length+'</b></div><div class="stat">TICKETS<b>'+rows.reduce((n,o)=>n+o.quantity,0)+'</b></div><div class="stat">ORDER VALUE<b>'+moneyPdf(total)+'</b></div></div><div class="actions"><button onclick="window.print()">Print / Save as PDF</button></div><table><thead><tr><th style="width:3%">#</th><th style="width:11%">Booking ref.</th><th style="width:17%">Customer & contact</th><th style="width:13%">Event</th><th style="width:13%">Ticket type</th><th style="width:5%">Qty</th><th style="width:9%">Total</th><th style="width:8%">Status</th><th style="width:11%">M-Pesa receipt</th></tr></thead><tbody>'+body+'</tbody></table><footer>SWAN TICKETS · Confidential sales records · Customer information should only be shared with authorised staff.</footer><script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>';w.document.open();w.document.write(html);w.document.close();toast('PDF report opened — choose Save as PDF in the print options')}let trendingIndex=0,trendingItems=[],trendingTimer=null;function renderTrendingWheel(items){const track=document.getElementById('trendingWheelTrack'),dots=document.getElementById('trendingWheelDots');if(!track||!dots)return;trendingItems=items.slice(0,Math.min(items.length,8));if(!trendingItems.length){track.innerHTML='<p class="muted">No trending events yet.</p>';dots.innerHTML='';return}trendingIndex=((trendingIndex%trendingItems.length)+trendingItems.length)%trendingItems.length;const offsets=[-1,0,1];track.innerHTML=offsets.map(offset=>{const index=(trendingIndex+offset+trendingItems.length)%trendingItems.length,e=trendingItems[index];return '<article class="wheel-card '+(offset===0?'is-active':offset<0?'is-left':'is-right')+'" onclick="openEvent(\''+e.id+'\')"><div class="wheel-poster" style="background-image:url(\''+esc(e.image)+'\')"><span class="tag">'+esc(e.category.toUpperCase())+'</span></div><div class="wheel-info"><h3>'+esc(e.title)+'</h3><p>'+date(e.date)+' · '+esc(e.venue)+'</p><b>'+money(Math.min(...e.tickets.map(t=>t.price)))+'</b></div></article>'}).join('');track.querySelectorAll('.wheel-card').forEach(card=>{card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label','View trending event: '+(card.querySelector('h3')?.textContent||'event'));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click()}})});dots.innerHTML=trendingItems.map((e,i)=>'<button class="'+(i===trendingIndex?'active':'')+'" onclick="setTrending('+i+')" aria-label="Show trending event '+(i+1)+'"></button>').join('');startTrendingRotation()}function moveTrending(delta){if(!trendingItems.length)return;trendingIndex=(trendingIndex+delta+trendingItems.length)%trendingItems.length;renderTrendingWheel(trendingItems)}function setTrending(index){trendingIndex=index;renderTrendingWheel(trendingItems)}function startTrendingRotation(){if(trendingTimer)clearInterval(trendingTimer);trendingTimer=null;if(document.hidden||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;trendingTimer=setInterval(()=>moveTrending(1),3000)}document.addEventListener('visibilitychange',()=>{if(document.hidden){if(trendingTimer)clearInterval(trendingTimer);trendingTimer=null}else startTrendingRotation()});
 function syncHomeSearch(){const q=document.getElementById('homeSearch')?.value||'';const target=document.getElementById('search');if(target)target.value=q}function runHomeSearch(){syncHomeSearch();go('events');renderEvents()}placeFooterInScreen('home');makeChips();go('home');loadEvents();badge();const featuredHost=document.getElementById('featuredCarousel');if(featuredHost){featuredHost.addEventListener('mouseenter',stopFeaturedTimer);featuredHost.addEventListener('mouseleave',startFeaturedTimer);featuredHost.addEventListener('focusin',stopFeaturedTimer);featuredHost.addEventListener('focusout',startFeaturedTimer);featuredHost.addEventListener('touchstart',stopFeaturedTimer,{passive:true});featuredHost.addEventListener('touchend',()=>{setTimeout(startFeaturedTimer,1800)},{passive:true})}
 
 let hostProfile=null,hostEvents=[],hostOrders=[];
