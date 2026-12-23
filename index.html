@@ -1554,34 +1554,109 @@ body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApp
  </div>
 </section>
 <section class="screen" id="hostWorkspace">
- <div class="host-dashboard-head"><div><div class="eyebrow">Organiser workspace</div><h1 id="hostWelcomeTitle" style="font:34px Georgia;margin:6px 0">Host dashboard</h1><p class="muted">Your private event workspace.</p></div><button class="btn ghost small" onclick="hostLogout()">Sign out</button></div>
+ <header class="host-dashboard-head">
+  <div class="host-head-brand">
+   <div class="eyebrow">SWAN TICKETS · ORGANISER WORKSPACE</div>
+   <div class="host-head-identity">
+    <span class="host-avatar host-avatar-head"><img id="hostWelcomeAvatar" alt="Organiser profile" style="display:none"><span id="hostWelcomeAvatarFallback">S</span></span>
+    <div><h1 id="hostWelcomeTitle">Host dashboard</h1><p class="muted">Your private event workspace.</p></div>
+   </div>
+  </div>
+  <button class="btn ghost small" type="button" onclick="hostLogout()">Sign out</button>
+ </header>
  <div id="hostWorkspaceLock" class="glass host-panel">Checking your host access…</div>
- <div id="hostWorkspaceContent" style="display:none">
-  <div id="hostSubscriptionNotice" class="notice" style="margin:12px 0"></div>
-  <div id="hostSubscriptionPanel" class="glass host-panel"><h2>Host subscription</h2><p id="hostSubscriptionInstructions" class="muted">Loading payment instructions…</p><div class="field"><label for="hostSubscriptionReceipt">M-Pesa receipt code</label><input id="hostSubscriptionReceipt" maxlength="40" placeholder="e.g. QAB12XYZ"></div><div class="field"><label for="hostSubscriptionPhone">Phone number used to pay</label><input id="hostSubscriptionPhone" type="tel" placeholder="+254 7XX XXX XXX"></div><button class="btn full" id="hostSubscriptionSubmitBtn" onclick="submitHostSubscriptionPayment()">Submit subscription payment</button><p id="hostSubscriptionPaymentStatus" class="muted" aria-live="polite"></p></div>
-  <div class="stats"><div class="glass stat">My events<b id="hostStatEvents">0</b></div><div class="glass stat">Tickets sold<b id="hostStatTickets">0</b></div><div class="glass stat">Paid orders<b id="hostStatOrders">0</b></div><div class="glass stat">Sales<b id="hostStatSales">KES 0</b></div></div>
-  <div class="admin-view-switch host-view-switch"><button class="admin-view-tab active" onclick="showHostView('overview')">Overview</button><button class="admin-view-tab" onclick="showHostView('events')">My events</button><button class="admin-view-tab" onclick="showHostView('create')">＋ Create event</button><button class="admin-view-tab" onclick="showHostView('orders')">Orders</button><button class="admin-view-tab" onclick="showHostView('analytics')">Analytics</button><button class="admin-view-tab" onclick="showHostView('scanner')">Scanner</button><button class="admin-view-tab" onclick="showHostView('profile')">Profile</button></div>
-  <div id="hostOverviewView" class="host-view"><div class="glass host-panel"><h2>Welcome aboard</h2><p class="muted">Ticket payments go directly to your M-Pesa number. SWAN TICKETS provides the ticketing platform and verification.</p><button class="btn full" onclick="showHostView('create')">Create your first event</button></div><div id="hostOverviewEvents"></div></div>
-  <div id="hostEventsView" class="host-view" style="display:none"><div class="section"><h2>My events</h2><button class="btn small" onclick="showHostView('create')">＋ New event</button></div><div id="hostEventsList"></div></div>
-  <div id="hostCreateView" class="host-view" style="display:none"><div class="glass host-panel"><h2>Create an event</h2>
-   <div class="field"><label for="hostEventTitle">Event name</label><input id="hostEventTitle" maxlength="120"></div>
-   <div class="field"><label for="hostEventCategory">Category</label><select id="hostEventCategory"><option>Music</option><option>Food</option><option>Sports</option><option>Nightlife</option><option>Culture</option><option>Business</option><option>Other</option></select></div>
-   <div class="field"><label for="hostEventVenue">Venue and town</label><input id="hostEventVenue"></div>
-   <div class="field"><label for="hostEventDate">Date</label><input id="hostEventDate" type="date"></div>
-   <div class="field"><label for="hostEventTime">Start time</label><input id="hostEventTime" type="time" value="19:00"></div>
-   <div class="field"><label for="hostEventPhone">Organiser phone shown to ticket buyers</label><input id="hostEventPhone" type="tel" placeholder="+254 7XX XXX XXX"></div>
-   <div class="field"><label for="hostEventPoster">Event poster</label><input id="hostEventPoster" type="file" accept="image/*"></div>
-   <div class="field"><label for="hostTicketName">Ticket category</label><input id="hostTicketName" value="Regular"></div>
-   <div class="field"><label for="hostTicketPrice">Ticket price (KES)</label><input id="hostTicketPrice" type="number" min="0" step="1"></div>
-   <div class="field"><label for="hostTicketQty">Available tickets</label><input id="hostTicketQty" type="number" min="1" step="1"></div>
-   <div class="field"><label for="hostEventDescription">Description</label><textarea id="hostEventDescription" rows="4"></textarea></div>
-   <button class="btn full" id="hostCreateEventBtn" onclick="hostCreateEvent()">Save event</button>
-   <p class="muted">If your subscription is awaiting payment, this event will be saved as a draft and will not appear publicly until your subscription is active.</p>
-  </div></div>
-  <div id="hostOrdersView" class="host-view" style="display:none"><div class="section"><h2>Orders & payments</h2></div><div id="hostOrdersList"></div></div>
-  <div id="hostAnalyticsView" class="host-view" style="display:none"><div class="section"><h2>Analytics</h2></div><div class="glass host-panel" id="hostAnalyticsSummary"></div></div>
-  <div id="hostScannerView" class="host-view" style="display:none"><div class="glass host-panel"><h2>My event scanner</h2><p class="muted">Only tickets for events owned by your host account can be checked in here.</p><div class="field"><label for="hostScanEvent">Choose event</label><select id="hostScanEvent"></select></div><div id="hostScannerCamera" class="scanner-camera"><div class="empty"><p class="muted">Camera is off.</p></div></div><div class="host-action-row"><button class="btn" id="hostScannerStartBtn" onclick="startHostScanner()">Start camera</button><button class="btn ghost" id="hostScannerStopBtn" onclick="stopHostScanner()" disabled>Stop camera</button></div><div class="field"><label for="hostScanCode">Manual ticket QR</label><input id="hostScanCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="SWT1:..."></div><button class="btn full" onclick="hostScanTicket()">Validate &amp; check in</button><p id="hostScanResult" class="muted" aria-live="polite"></p></div></div>
-  <div id="hostProfileView" class="host-view" style="display:none"><div class="glass host-panel"><h2>Host profile</h2><div class="field"><label for="hostProfileName">Contact name</label><input id="hostProfileName" maxlength="120"></div><div class="field"><label for="hostProfilePhone">Event contact phone</label><input id="hostProfilePhone" type="tel"></div><div class="field"><label for="hostProfileMpesa">Ticket payment M-Pesa number</label><input id="hostProfileMpesa" type="tel"></div><button class="btn full" onclick="hostUpdateProfile()">Save profile</button><p class="muted">Your event contact phone is shown to ticket buyers. Your M-Pesa number is the payment destination for your events.</p></div></div>
+ <div id="hostWorkspaceContent" class="host-workspace-layout" style="display:none">
+  <button type="button" class="host-mobile-menu" id="hostMenuToggle" aria-label="Open organiser navigation" aria-expanded="false" onclick="toggleHostMenu(true)">☰</button>
+  <div class="host-sidebar-backdrop" id="hostSidebarBackdrop" onclick="toggleHostMenu(false)"></div>
+  <nav class="admin-view-switch host-view-switch" id="hostSidebar" aria-label="Organiser navigation">
+   <div class="host-sidebar-brand"><span class="host-brand-mark">S</span><span><b>SWAN TICKETS</b><small>ORGANISER PORTAL</small></span><button class="host-sidebar-close" type="button" aria-label="Close navigation" onclick="toggleHostMenu(false)">×</button></div>
+   <div class="host-nav-label">WORKSPACE</div>
+   <button class="admin-view-tab active" type="button" data-host-view="overview" onclick="showHostView('overview')"><span>⌂</span> Overview</button>
+   <button class="admin-view-tab" type="button" data-host-view="events" onclick="showHostView('events')"><span>▣</span> My events</button>
+   <button class="admin-view-tab" type="button" data-host-view="create" onclick="showHostView('create')"><span>＋</span> Create event</button>
+   <button class="admin-view-tab" type="button" data-host-view="orders" onclick="showHostView('orders')"><span>▤</span> Orders & payments</button>
+   <button class="admin-view-tab" type="button" data-host-view="analytics" onclick="showHostView('analytics')"><span>↗</span> Analytics</button>
+   <button class="admin-view-tab" type="button" data-host-view="scanner" onclick="showHostView('scanner')"><span>▦</span> Ticket scanner</button>
+   <div class="host-nav-label">ACCOUNT</div>
+   <button class="admin-view-tab" type="button" data-host-view="subscription" onclick="showHostView('subscription')"><span>◇</span> Subscription</button>
+   <button class="admin-view-tab" type="button" data-host-view="profile" onclick="showHostView('profile')"><span>♙</span> Profile</button>
+   <div class="host-sidebar-foot"><span class="host-secure-dot"></span> Secure organiser session</div>
+  </nav>
+  <main class="host-main-content">
+   <div id="hostSubscriptionNotice" class="host-subscription-banner" role="status"></div>
+   <section id="hostOverviewView" class="host-view">
+    <div class="host-main-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Overview</h2><p class="muted">A clear view of your events, ticket sales and activity.</p></div><button class="btn small" type="button" onclick="showHostView('create')">＋ Create event</button></div>
+    <div class="host-metrics">
+     <div class="glass stat"><span>My events</span><b id="hostStatEvents">0</b></div>
+     <div class="glass stat"><span>Tickets sold</span><b id="hostStatTickets">0</b></div>
+     <div class="glass stat"><span>Paid orders</span><b id="hostStatOrders">0</b></div>
+     <div class="glass stat"><span>Sales received</span><b id="hostStatSales">KES 0</b></div>
+    </div>
+    <div class="glass host-panel host-overview-welcome"><div><h3>Welcome aboard</h3><p class="muted">Ticket payments go directly to your M-Pesa number. SWAN TICKETS provides the ticketing platform, order records and ticket verification.</p></div><button class="btn ghost small" type="button" onclick="showHostView('analytics')">View analytics →</button></div>
+    <div class="host-section-heading"><h3>Recent events</h3><button class="link" type="button" onclick="showHostView('events')">View all</button></div>
+    <div id="hostOverviewEvents"></div>
+   </section>
+   <section id="hostEventsView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">YOUR LISTINGS</div><h2>My events</h2><p class="muted">Manage drafts, published events and ticket availability.</p></div><button class="btn small" type="button" onclick="showHostView('create')">＋ New event</button></div>
+    <div id="hostEventsList"></div>
+   </section>
+   <section id="hostCreateView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">EVENT SETUP</div><h2>Create an event</h2><p class="muted">Add the event information and a ticket category.</p></div></div>
+    <div class="glass host-panel">
+     <div class="field"><label for="hostEventTitle">Event name</label><input id="hostEventTitle" maxlength="120"></div>
+     <div class="field"><label for="hostEventCategory">Category</label><select id="hostEventCategory"><option>Music</option><option>Food</option><option>Sports</option><option>Nightlife</option><option>Culture</option><option>Business</option><option>Other</option></select></div>
+     <div class="field"><label for="hostEventVenue">Venue and town</label><input id="hostEventVenue"></div>
+     <div class="host-form-grid"><div class="field"><label for="hostEventDate">Date</label><input id="hostEventDate" type="date"></div><div class="field"><label for="hostEventTime">Start time</label><input id="hostEventTime" type="time" value="19:00"></div></div>
+     <div class="field"><label for="hostEventPhone">Organiser phone shown to ticket buyers</label><input id="hostEventPhone" type="tel" placeholder="+254 7XX XXX XXX"></div>
+     <div class="field"><label for="hostEventPoster">Event poster</label><input id="hostEventPoster" type="file" accept="image/jpeg,image/png"></div>
+     <div class="host-form-grid"><div class="field"><label for="hostTicketName">Ticket category</label><input id="hostTicketName" value="Regular"></div><div class="field"><label for="hostTicketPrice">Ticket price (KES)</label><input id="hostTicketPrice" type="number" min="0" step="1"></div><div class="field"><label for="hostTicketQty">Available tickets</label><input id="hostTicketQty" type="number" min="1" step="1"></div></div>
+     <div class="field"><label for="hostEventDescription">Description</label><textarea id="hostEventDescription" rows="4"></textarea></div>
+     <button class="btn full" id="hostCreateEventBtn" type="button" onclick="hostCreateEvent()">Save event</button>
+     <p class="muted">Events are saved as drafts while your subscription is awaiting payment. They become publishable after the payment is verified.</p>
+    </div>
+   </section>
+   <section id="hostOrdersView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">CUSTOMER ACTIVITY</div><h2>Orders & payments</h2><p class="muted">Review ticket orders and manually submitted M-Pesa receipts.</p></div></div>
+    <div id="hostOrdersList"></div>
+   </section>
+   <section id="hostAnalyticsView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">PERFORMANCE</div><h2>Analytics</h2><p class="muted">Revenue trends, ticket movement and event performance.</p></div></div>
+    <div class="glass host-panel" id="hostAnalyticsSummary"></div>
+   </section>
+   <section id="hostScannerView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">ENTRY MANAGEMENT</div><h2>Ticket scanner</h2><p class="muted">Only tickets for events owned by your host account can be checked in here.</p></div></div>
+    <div class="glass host-panel">
+     <div class="field"><label for="hostScanEvent">Choose event</label><select id="hostScanEvent"></select></div>
+     <div id="hostScannerCamera" class="scanner-camera"><div class="empty"><p class="muted">Camera is off.</p></div></div>
+     <div class="host-action-row"><button class="btn" id="hostScannerStartBtn" type="button" onclick="startHostScanner()">Start camera</button><button class="btn ghost" id="hostScannerStopBtn" type="button" onclick="stopHostScanner()" disabled>Stop camera</button></div>
+     <div class="field"><label for="hostScanCode">Manual ticket QR</label><input id="hostScanCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="SWT1:..."></div>
+     <button class="btn full" type="button" onclick="hostScanTicket()">Validate &amp; check in</button><p id="hostScanResult" class="muted" aria-live="polite"></p>
+    </div>
+   </section>
+   <section id="hostSubscriptionView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">BILLING & ACCESS</div><h2>Subscription</h2><p class="muted">Your plan duration, payment instructions and verification status.</p></div></div>
+    <div id="hostSubscriptionPanel" class="glass host-panel">
+     <div class="host-subscription-summary"><span>Subscription fee</span><strong id="hostSubscriptionFee">KES 0</strong><small id="hostSubscriptionDuration">30-day period</small></div>
+     <p id="hostSubscriptionInstructions" class="muted">Loading payment instructions…</p>
+     <div class="field"><label for="hostSubscriptionReceipt">M-Pesa receipt code</label><input id="hostSubscriptionReceipt" maxlength="40" placeholder="e.g. QAB12XYZ"></div>
+     <div class="field"><label for="hostSubscriptionPhone">Phone number used to pay</label><input id="hostSubscriptionPhone" type="tel" placeholder="+254 7XX XXX XXX"></div>
+     <button class="btn full" id="hostSubscriptionSubmitBtn" type="button" onclick="submitHostSubscriptionPayment()">Submit subscription payment</button>
+     <p id="hostSubscriptionPaymentStatus" class="muted" aria-live="polite"></p>
+    </div>
+   </section>
+   <section id="hostProfileView" class="host-view" style="display:none">
+    <div class="host-main-heading"><div><div class="eyebrow">ORGANISER ACCOUNT</div><h2>Profile</h2><p class="muted">Manage your public organiser contact details.</p></div></div>
+    <div class="glass host-panel">
+     <div class="host-profile-photo-row"><span class="host-avatar host-avatar-profile"><img id="hostProfileAvatarPreview" alt="Profile preview" style="display:none"><span id="hostProfileAvatarFallback">S</span></span><div><b>Profile photo</b><p class="muted">Optional. A square JPG or PNG image works best.</p></div></div>
+     <div class="field"><label for="hostProfileAvatarFile">Upload profile photo</label><input id="hostProfileAvatarFile" type="file" accept="image/jpeg,image/png" onchange="previewHostAvatar()"></div>
+     <div class="field"><label for="hostProfileName">Contact name</label><input id="hostProfileName" maxlength="120"></div>
+     <div class="field"><label for="hostProfilePhone">Event contact phone</label><input id="hostProfilePhone" type="tel"></div>
+     <div class="field"><label for="hostProfileMpesa">Ticket payment M-Pesa number</label><input id="hostProfileMpesa" type="tel"></div>
+     <button class="btn full" type="button" onclick="hostUpdateProfile()">Save profile</button>
+     <p class="muted">Your event contact phone is shown to ticket buyers. Your M-Pesa number is the payment destination for ticket sales.</p>
+    </div>
+   </section>
+  </main>
  </div>
 </section>
 <section class="screen" id="admin"><div class="admin-auth-header"><div class="auth-brand-mark">S</div><div><div class="admin-kicker">SWAN TICKETS</div><h1>Administrator access</h1><p>Securely manage organisers and platform subscriptions.</p></div></div><div id="adminlogin" class="glass" style="padding:15px;margin-top:12px"><h3>Admin sign in</h3><div id="adminCredentials"><div class="field"><label for="adminemail">Email</label><input id="adminemail" type="email" autocomplete="username" placeholder="Admin email address"></div><div class="field"><label for="adminpass">Password</label><input id="adminpass" type="password" autocomplete="current-password" placeholder="Supabase admin password"></div><button class="btn full" id="adminSignInBtn" onclick="adminLogin()">Continue securely</button><p class="muted">Sign in with the authorised SWAN TICKETS administrator account.</p></div><div id="adminEmailCodeStep" style="display:none;margin-top:16px"><div class="eyebrow">Second verification step</div><h3>Check your email</h3><p class="muted">A six-digit security code has been sent to <strong>swanticketss@gmail.com</strong>. It expires in five minutes.</p><div class="field"><label for="adminEmailCode">Verification code</label><input id="adminEmailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></div><button class="btn full" id="adminVerifyCodeBtn" onclick="verifyAdminEmailCode()">Verify and open admin</button><button class="btn full secondary" id="adminResendCodeBtn" style="margin-top:9px" onclick="sendAdminEmailCode(true)">Resend code</button><button class="btn full secondary" style="margin-top:9px" onclick="cancelAdminEmailVerification()">Cancel sign-in</button><p class="muted" id="adminEmailCodeStatus" aria-live="polite"></p></div></div><div id="dashboard" style="display:none"><div class="admin-welcome"><div><div class="admin-kicker">SWAN TICKETS · CONTROL CENTRE</div><h2 id="adminPageHeading">Dashboard</h2><p>Manage organiser access, subscriptions and platform settings.</p></div><button class="btn ghost small" onclick="logout()">Lock portal</button></div>
