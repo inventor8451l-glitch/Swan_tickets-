@@ -1999,10 +1999,11 @@ function syncHomeSearch(){const q=document.getElementById('homeSearch')?.value||
 
 let hostProfile=null,hostEvents=[],hostOrders=[];
 function showHostAuth(mode){
- const signup=mode==='signup';
- const signupPanel=document.getElementById('hostSignupPanel'),loginPanel=document.getElementById('hostLoginPanel');
+ const signup=mode==='signup',signupPanel=document.getElementById('hostSignupPanel'),loginPanel=document.getElementById('hostLoginPanel'),recoveryPanel=document.getElementById('hostPasswordRecoveryPanel'),tabs=document.querySelector('#hostApply .auth-tabs');
+ if(tabs)tabs.style.display='grid';
  if(signupPanel)signupPanel.style.display=signup?'block':'none';
  if(loginPanel)loginPanel.style.display=signup?'none':'block';
+ if(recoveryPanel)recoveryPanel.style.display='none';
  document.getElementById('hostSignupTab')?.classList.toggle('active',signup);
  document.getElementById('hostLoginTab')?.classList.toggle('active',!signup);
  const status=document.getElementById('hostApplicationStatus');if(status){status.style.display='none';status.textContent=''}
