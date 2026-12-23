@@ -455,6 +455,12 @@ body{background:radial-gradient(ellipse at 15% 0,#15134a 0,transparent 34%),radi
 }
 /* Keep the admin workspace hidden until the verified login flow opens it. */
 #admin #dashboard[style*="display:none"],#admin #dashboard[style*="display: none"]{display:none!important}
+/* Improve sign-in contrast without changing the established palette. */
+#admin .admin-auth-header h1,#admin #adminlogin h3{color:#f5f2e8!important}
+#admin .admin-auth-header p,#admin #adminlogin .muted{color:#c3cbbf!important}
+#admin #adminlogin .field label{color:#f0eee4!important}
+#admin #adminlogin input{color:#f7f5ec!important;background:#17231b!important;border-color:#526253!important}
+#admin #adminlogin input::placeholder{color:#b4bdb3!important;opacity:1}
 </style>
 <style id="swan-premium-responsive-theme">
 /* SWAN TICKETS — champagne, ivory and charcoal theme; responsive desktop system */
