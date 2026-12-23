@@ -2301,7 +2301,7 @@ async function loadHostDashboard(){
   document.getElementById('hostStatEvents').textContent=hostEvents.length;document.getElementById('hostStatTickets').textContent=sold;document.getElementById('hostStatOrders').textContent=paid.length;document.getElementById('hostStatSales').textContent=money(paid.reduce((n,o)=>n+Number(o.total_amount||0),0));
   renderHostEvents();renderHostOrders();renderHostAnalytics();const scan=document.getElementById('hostScanEvent');if(scan)scan.innerHTML=hostEvents.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('')||'<option>No events yet</option>';
   lock.style.display='none';content.style.display='block';go('hostWorkspace');
- }catch(e){lock.style.display='block';lock.textContent=e.message||'Could not open host workspace.';if(/Sign in|not approved/i.test(e.message||''))go('hostApply')}
+ }catch(e){console.error('Host dashboard load failed:',e);lock.style.display='block';lock.textContent='We could not finish loading your host workspace. '+(e.message||'Please try again.');content.style.display='none';go('hostWorkspace')}
 }
 function renderHostEvents(){
  const html=hostEvents.length?hostEvents.map(e=>{
