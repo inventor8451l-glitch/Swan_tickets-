@@ -1073,6 +1073,48 @@ body.admin-mode .top{width:100%;max-width:1320px}
  #fullResetDialog .reset-dialog-card{width:100%;max-height:90dvh;border-radius:22px 22px 14px 14px;padding:19px}
  #fullResetDialog .reset-dialog-actions{grid-template-columns:1fr}
 }
+
+body.admin-mode:has(#hostApply.active){background:radial-gradient(ellipse at 15% 10%,rgba(56,111,82,.30),transparent 42%),radial-gradient(ellipse at 88% 78%,rgba(177,139,74,.13),transparent 38%),#0c1712;color:#f3f5ef}
+body.admin-mode:has(#hostApply.active) .app{background:transparent;min-height:100vh}
+body.admin-mode:has(#hostApply.active) .site-footer{background:transparent;border-color:rgba(255,255,255,.08)}
+body.admin-mode:has(#hostApply.active) .footer-admin,body.admin-mode:has(#hostApply.active) .footer-note{color:#87978c}
+#hostApply.screen{background:transparent;color:#f2f5ef;min-height:100vh}
+#hostApply .auth-shell{position:relative;max-width:470px;margin:0 auto;padding:clamp(18px,5vh,52px) 0 28px}
+#hostApply .auth-back{color:#a9b8ac;margin-bottom:24px}
+#hostApply .auth-back:hover{color:#f0dba7}
+#hostApply .auth-brand{color:#f4f5ef;margin-bottom:22px}
+#hostApply .auth-brand-mark{background:linear-gradient(145deg,#d8bd7d,#8e7040);color:#142219;box-shadow:0 8px 25px #d8bd7d26}
+#hostApply .auth-brand small{color:#d0b678}
+#hostApply .auth-card{background:linear-gradient(145deg,rgba(28,48,38,.94),rgba(15,29,22,.96));border:1px solid rgba(218,196,145,.22);border-radius:23px;padding:clamp(20px,5vw,30px);box-shadow:0 24px 80px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055);backdrop-filter:blur(18px);color:#f2f5ef}
+#hostApply .auth-kicker{color:#d6bd82}
+#hostApply .auth-card h1{color:#f6f5ee;font:650 clamp(27px,7vw,35px)/1.08 system-ui;letter-spacing:-.045em}
+#hostApply .auth-intro{color:#b4c1b6}
+#hostApply .auth-tabs{background:rgba(5,16,10,.56);border:1px solid rgba(255,255,255,.08)}
+#hostApply .auth-tab{color:#b8c4ba}
+#hostApply .auth-tab.active{background:#d7c18d;color:#18251c;box-shadow:0 5px 18px #0003}
+#hostApply .auth-form .field label{display:block;color:#dce4dc;font-size:12px;font-weight:650;margin-bottom:7px}
+#hostApply .auth-form .field input{width:100%;background:rgba(5,16,10,.62);color:#f7f8f4;border:1px solid rgba(220,232,220,.19);border-radius:12px;min-height:49px;padding:0 14px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+#hostApply .auth-form .field input::placeholder{color:#7f9083;opacity:1}
+#hostApply .auth-form .field input:focus{background:rgba(5,16,10,.82);border-color:#d7bd7e;box-shadow:0 0 0 3px rgba(215,189,126,.15)}
+#hostApply .auth-submit{background:linear-gradient(110deg,#e0ca91,#b99558);color:#18251b;border:0;border-radius:13px;min-height:49px;font-weight:800;box-shadow:0 9px 25px rgba(0,0,0,.2);transition:transform .2s,filter .2s}
+#hostApply .auth-submit:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#hostApply .auth-submit:disabled{opacity:.68;cursor:wait;transform:none}
+#hostApply .auth-footnote,#hostApply .auth-legal{color:#98a99c}
+#hostApply .auth-switch{color:#e1c98e}
+#hostApply .auth-status{background:rgba(215,193,141,.10);border:1px solid rgba(215,193,141,.25);color:#f0e5c6;border-radius:12px}
+#hostApply .auth-forgot{display:block;margin:4px 0 12px auto;padding:7px 0;border:0;background:none;color:#e0c98f;font-size:12px;font-weight:700}
+#hostApply .auth-forgot:hover{text-decoration:underline}
+#hostApply .auth-legal{margin:17px 5px 0}
+#hostApply .auth-loading{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:rgba(5,13,9,.78);backdrop-filter:blur(13px);color:#f3f5ef;text-align:center;padding:24px}
+#hostApply .auth-loading.show{display:flex;animation:hostFadeIn .2s ease-out}
+#hostApply .auth-spinner{width:48px;height:48px;border:3px solid rgba(231,215,174,.18);border-top-color:#dfc88f;border-right-color:#dfc88f;border-radius:50%;animation:hostSpin .8s linear infinite}
+#hostApply .auth-loading strong{font-size:14px;letter-spacing:.02em}
+#hostApply .auth-loading small{color:#a8b7aa;font-size:11px}
+@keyframes hostSpin{to{transform:rotate(360deg)}}
+@keyframes hostFadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:620px){#hostApply .auth-shell{padding:12px 0 26px}#hostApply .auth-card{border-radius:19px}#hostApply .auth-brand{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){#hostApply .auth-spinner{animation-duration:2s}#hostApply .auth-submit,#hostApply .auth-form .field input{transition:none}}
+
 </style>
 </head><body><div class="app"><header class="top"><div class="brand" role="link" tabindex="0" aria-label="SWAN TICKETS home" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}"><img class="mark swan-brand-logo" src="/870092544_1795728860364990.jpg" alt="Swan Tickets logo" width="44" height="44" decoding="async"><div><b>SWAN <span>TICKETS</span></b><small>GO WHERE YOU FEEL</small></div></div><div class="top-actions"><button class="become-host-top" type="button" onclick="go('hostApply')">Become a Host</button><button class="round search-trigger" aria-label="Search events" onclick="go('events');setTimeout(()=>document.getElementById('search')?.focus(),80)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="round top-cart-button" aria-label="Your cart" onclick="go('cart')"><span class="top-cart-badge" id="topCartBadge">0</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.1a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button></div></header><main>
 <section class="screen active" id="home"><div class="home-search"><input id="homeSearch" type="search" aria-label="Search events by title" placeholder="Search events by title..." oninput="syncHomeSearch()" onkeydown="if(event.key==='Enter')runHomeSearch()"><button onclick="runHomeSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="featured-widget" id="featuredCarousel" aria-label="Featured events carousel"></div><div class="featured-dots" id="featuredDots" aria-label="Choose featured event"></div><div class="chips category-strip" id="homechips"></div><div class="section"><div><h2>Upcoming Events</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="grid home-event-grid" id="homeEventGrid"></div><div class="section"><div><h2>Trending Now</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="trending-wheel" id="trendingEventGrid" aria-label="Trending events carousel"><div class="wheel-track" id="trendingWheelTrack"></div><button class="wheel-control prev" onclick="moveTrending(-1)" aria-label="Previous trending event">‹</button><button class="wheel-control next" onclick="moveTrending(1)" aria-label="Next trending event">›</button><div class="wheel-dots" id="trendingWheelDots"></div></div><div class="glass" style="padding:19px;margin:22px 0 10px"><div class="eyebrow">For event organisers</div><h2 style="font:26px Georgia;margin:6px 0 8px">Have an event coming up?</h2><p class="muted" style="line-height:1.7">Bring your event to SWAN TICKETS. Apply to become an independent host, manage your own events and receive ticket payments directly through your M-Pesa number.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" onclick="go('hostApply')" style="flex:1">Become a Host →</button><a class="btn ghost" href="tel:+254798805620" style="flex:1;text-align:center;text-decoration:none">Call Swan Tickets</a></div></div></section>
@@ -1271,6 +1313,7 @@ body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApp
 </div></section>
 <section class="screen" id="hostApply">
  <div class="auth-shell">
+  <div id="hostAuthLoading" class="auth-loading" aria-live="polite" aria-hidden="true"><div class="auth-spinner" aria-hidden="true"></div><strong id="hostAuthLoadingTitle">Preparing your secure account…</strong><small>Please keep this page open.</small></div>
   <a class="auth-back" href="#" onclick="go('home');return false">← Back to SWAN TICKETS</a>
   <div class="auth-brand"><span class="auth-brand-mark">S</span><div><b>SWAN TICKETS</b><small>ORGANISER ACCESS</small></div></div>
   <div class="auth-card">
@@ -1293,7 +1336,15 @@ body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApp
     <div class="field"><label for="hostLoginEmail">Email address</label><input id="hostLoginEmail" type="email" autocomplete="username" placeholder="you@example.com"></div>
     <div class="field"><label for="hostLoginPassword">Password</label><input id="hostLoginPassword" type="password" autocomplete="current-password" placeholder="Your password"></div>
     <button class="btn full auth-submit" id="hostLoginBtn" onclick="hostSignIn()">Log in securely</button>
+    <button class="auth-forgot" type="button" onclick="hostSendPasswordReset()">Forgot password?</button>
     <button class="auth-switch" type="button" onclick="showHostAuth('signup')">New to SWAN TICKETS? Create an account</button>
+   </div>
+
+   <div id="hostPasswordRecoveryPanel" class="auth-form" style="display:none">
+    <div class="field"><label for="hostNewPassword">New password</label><input id="hostNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div>
+    <div class="field"><label for="hostConfirmNewPassword">Confirm new password</label><input id="hostConfirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter it again"></div>
+    <button class="btn full auth-submit" type="button" onclick="hostUpdatePassword()">Save new password</button>
+    <button class="auth-switch" type="button" onclick="showHostAuth('login')">Back to log in</button>
    </div>
    <div id="hostApplicationStatus" class="auth-status" style="display:none" aria-live="polite"></div>
   </div>
@@ -1969,28 +2020,55 @@ async function saveHostApplication(user,data){
  let emailNotice='';try{const {data:mailData,error:mailError}=await supabaseClient.functions.invoke('notify-host-application',{body:{action:'submitted',application_id:created.id}});if(mailError||mailData?.error)throw mailError||new Error(mailData.error)}catch(e){console.error('Host application email notification failed',e);emailNotice=' Your application is saved, but the admin email could not be sent; please contact support.'}
  hostStatus('Application submitted. SWAN TICKETS will review it and email you with the decision.'+emailNotice);return created;
 }
+
+function setHostAuthLoading(active,message){
+ const overlay=document.getElementById('hostAuthLoading'),title=document.getElementById('hostAuthLoadingTitle');
+ if(title&&message)title.textContent=message;
+ if(overlay){overlay.classList.toggle('show',!!active);overlay.setAttribute('aria-hidden',active?'false':'true')}
+ document.querySelectorAll('#hostApply button').forEach(b=>{if(active){if(!b.dataset.wasDisabled)b.dataset.wasDisabled=b.disabled?'1':'0';b.disabled=true}else if(b.dataset.wasDisabled!==undefined){b.disabled=b.dataset.wasDisabled==='1';delete b.dataset.wasDisabled}});
+}
+function showHostPasswordRecovery(){
+ go('hostApply');showHostAuth('login');
+ const tabs=document.querySelector('#hostApply .auth-tabs'),signup=document.getElementById('hostSignupPanel'),login=document.getElementById('hostLoginPanel'),recovery=document.getElementById('hostPasswordRecoveryPanel');
+ if(tabs)tabs.style.display='none';if(signup)signup.style.display='none';if(login)login.style.display='none';if(recovery)recovery.style.display='block';
+ hostStatus('Choose a new password for your SWAN TICKETS host account.');
+}
+async function hostSendPasswordReset(){
+ const email=document.getElementById('hostLoginEmail').value.trim().toLowerCase();
+ if(!email)return hostStatus('Enter your account email above first.');
+ setHostAuthLoading(true,'Sending your password reset email…');
+ try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/?host=1'});if(error)throw error;hostStatus('If an account exists for '+email+', a password reset link has been sent. Check your inbox and spam folder.')}
+ catch(e){hostStatus(e.message||'Could not send the password reset email. Please try again.')}
+ finally{setHostAuthLoading(false)}
+}
+async function hostUpdatePassword(){
+ const password=document.getElementById('hostNewPassword').value,confirmPassword=document.getElementById('hostConfirmNewPassword').value;
+ if(password.length<8)return hostStatus('Use at least 8 characters for your new password.');
+ if(password!==confirmPassword)return hostStatus('The passwords do not match.');
+ setHostAuthLoading(true,'Updating your password securely…');
+ try{const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;const {data}=await supabaseClient.auth.getUser();const email=data.user?.email||'';await supabaseClient.auth.signOut();document.getElementById('hostLoginEmail').value=email;document.getElementById('hostNewPassword').value='';document.getElementById('hostConfirmNewPassword').value='';showHostAuth('login');hostStatus('Your password has been changed. You can now log in with your new password.')}
+ catch(e){hostStatus(e.message||'Could not update your password. Request a new reset link and try again.')}
+ finally{setHostAuthLoading(false)}
+}
 async function hostRegister(){
  const button=document.getElementById('hostApplyBtn'),data=hostFormData(),password=document.getElementById('hostRegPassword').value;
  if(!data.business_name||!data.contact_name||!data.email||!password||!data.phone||!data.mpesa_phone||!data.business_type)return hostStatus('Please complete all required fields.');
  if(password.length<8)return hostStatus('Use a password with at least 8 characters.');
- hostDraftSave(data);if(button){button.disabled=true;button.textContent='Creating account…'}
- try{const {data:authData,error}=await supabaseClient.auth.signUp({email:data.email,password,options:{emailRedirectTo:location.origin+'/?host=1'}});if(error)throw error;
-  if(authData.session&&authData.user){await saveHostApplication(authData.user,data);document.getElementById('hostRegPassword').value=''}
-  else hostStatus('Your account has been created. Confirm your email, then sign in below. Your application details are saved on this device and will be submitted after sign-in.');
- }catch(e){hostStatus(e.message||'Could not create your account. If you already registered, use the sign-in section.')}
- finally{if(button){button.disabled=false;button.textContent='Submit application'}}
+ hostDraftSave(data);if(button)button.textContent='Creating account…';setHostAuthLoading(true,'Creating your secure host account…');
+ try{
+  const {data:authData,error}=await supabaseClient.auth.signUp({email:data.email,password,options:{emailRedirectTo:location.origin+'/?host=1'}});if(error)throw error;
+  if(authData.session&&authData.user){await saveHostApplication(authData.user,data);await supabaseClient.auth.signOut();document.getElementById('hostRegPassword').value='';document.getElementById('hostLoginEmail').value=data.email;showHostAuth('login');hostStatus('Your account is created and your application has been submitted. Please log in to check its review status.')}
+  else{document.getElementById('hostLoginEmail').value=data.email;document.getElementById('hostRegPassword').value='';showHostAuth('login');hostStatus('Your account has been created. Check your email and confirm your address, then log in here. Your application details are saved on this device and will be submitted after your first successful login.')}
+ }catch(e){hostStatus(e.message||'Could not create your account. If you already registered, use the log-in section.')}
+ finally{setHostAuthLoading(false);if(button)button.textContent='Create host account'}
 }
 async function hostSignIn(){
  const button=document.getElementById('hostLoginBtn'),email=document.getElementById('hostLoginEmail').value.trim().toLowerCase(),password=document.getElementById('hostLoginPassword').value;
- if(!email||!password)return hostStatus('Enter your registered email and password.');if(button){button.disabled=true;button.textContent='Signing in…'}
- try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
-  const draft=hostDraftRead();if(draft&&draft.email===email)await saveHostApplication(data.user,draft);
-  const {data:app,error:appError}=await supabaseClient.from('host_applications').select('id,status').eq('user_id',data.user.id).maybeSingle();if(appError)throw appError;
-  if(!app){await supabaseClient.auth.signOut();throw new Error('No host application was found for this account.')}
-  if(app.status==='pending'){hostStatus('Your application is still under review. We will email you after a decision.');await supabaseClient.auth.signOut();return}
-  if(app.status==='rejected'){hostStatus('Your application was not approved. Please contact SWAN TICKETS support.');await supabaseClient.auth.signOut();return}
-  await loadHostDashboard();
- }catch(e){hostStatus(e.message||'Host sign-in failed.')}finally{if(button){button.disabled=false;button.textContent='Sign in to host portal'}}
+ if(!email||!password)return hostStatus('Enter your registered email and password.');
+ if(button)button.textContent='Signing in…';setHostAuthLoading(true,'Verifying your host account…');
+ try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;const draft=hostDraftRead();if(draft&&draft.email===email)await saveHostApplication(data.user,draft);const {data:app,error:appError}=await supabaseClient.from('host_applications').select('id,status').eq('user_id',data.user.id).maybeSingle();if(appError)throw appError;if(!app){await supabaseClient.auth.signOut();throw new Error('No host application was found for this account.')}if(app.status==='pending'){hostStatus('Your application is still under review. We will email you after a decision.');await supabaseClient.auth.signOut();return}if(app.status==='rejected'){hostStatus('Your application was not approved. Please contact SWAN TICKETS support.');await supabaseClient.auth.signOut();return}await loadHostDashboard()}
+ catch(e){hostStatus(e.message||'Host sign-in failed.')}
+ finally{setHostAuthLoading(false);if(button)button.textContent='Log in securely'}
 }
 async function loadHostDashboard(){
  const lock=document.getElementById('hostWorkspaceLock'),content=document.getElementById('hostWorkspaceContent');if(!lock||!content)return;
@@ -2120,4 +2198,6 @@ async function hostUpdateProfile(){
  if(!name||!phone||!mpesa)return toast('Complete all profile fields.');
  try{const {error}=await supabaseClient.rpc('host_update_profile',{p_contact_name:name,p_contact_phone:phone,p_mpesa_phone:mpesa});if(error)throw error;await loadHostDashboard();showHostView('profile');toast('Host profile updated.')}catch(e){toast('Could not update profile: '+(e.message||'Unknown error'))}
 }
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showHostPasswordRecovery()});
 </script></body></html>
