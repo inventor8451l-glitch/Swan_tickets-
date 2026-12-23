@@ -112,6 +112,8 @@ Deno.serve(async (req: Request) => {
       .select("business_name,subscription_fee,mpesa_phone,status")
       .eq("owner_user_id", application.user_id)
       .maybeSingle();
+    const { data: platformSettings } = await service.from("platform_settings")
+      .select("mpesa_number").eq("id", 1).maybeSingle();
     if (hostError || !host || application.status !== "approved") return json({ error: "Approved host record not found" }, 409, origin);
     recipient = application.email;
     subject = "Your SWAN TICKETS host application has been approved";
@@ -120,8 +122,9 @@ Deno.serve(async (req: Request) => {
       <p>Hello ${esc(application.contact_name)},</p>
       <p>Your application for <b>${esc(host.business_name)}</b> has been approved. Your host dashboard is now available at <a href="https://www.swantickets.site/">SWAN TICKETS</a>.</p>
       <p><b>Platform subscription amount:</b> KES ${Number(host.subscription_fee).toLocaleString("en-KE")}</p>
-      <p>Please sign in using the email and password you registered with. Your dashboard will show the payment instructions and publishing status.</p>
-      <p>For assistance, contact SWAN TICKETS support. Do not send ticket-sale payments to SWAN TICKETS; buyers pay the event organiser directly.</p>`;
+      <p><b>Send the subscription payment to:</b> ${esc(platformSettings?.mpesa_number || "The payment number will appear in your host dashboard once configured.")}</p>
+      <p>Please sign in using the email and password you registered with. Submit the M-Pesa receipt code in your dashboard after paying. Your events can be prepared as drafts; publishing unlocks once SWAN TICKETS verifies the subscription.</p>
+      <p>Ticket-sale payments are separate: buyers pay your own organiser M-Pesa number, not SWAN TICKETS.</p>`;
   }
 
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
