@@ -1317,6 +1317,139 @@ body.admin-mode:has(#hostApply.active) .footer-admin,body.admin-mode:has(#hostAp
  #admin #dashboard .admin-section,#admin #dashboard .admin-settings{padding:14px!important}
 }
 @media(max-width:380px){#admin #dashboard #adminOverviewCards{grid-template-columns:1fr!important}}
+
+/* Organiser workspace: same SWAN visual system and sidebar grammar as Admin */
+#hostWorkspace{width:100%;max-width:1380px;margin:0 auto;padding-bottom:24px}
+#hostWorkspace .host-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(120deg,#17382a,#10251c);border:1px solid #315b43;border-radius:22px;padding:20px 22px;margin-bottom:16px;color:#f7f4e9}
+#hostWorkspace .host-dashboard-head h1{font:700 clamp(25px,3vw,34px)/1.1 Georgia,serif;margin:3px 0;color:#f7f4e9}
+#hostWorkspace .host-dashboard-head p{margin:4px 0 0;color:#c5d3c8!important}
+#hostWorkspace .host-head-identity{display:flex;align-items:center;gap:13px;margin-top:8px}
+#hostWorkspace .host-avatar{position:relative;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#e4c77f,#a88846);color:#203728;font-weight:900;border:2px solid #f2dfad;box-shadow:0 5px 16px #0002}
+#hostWorkspace .host-avatar img{width:100%;height:100%;object-fit:cover}
+#hostWorkspace .host-avatar-head{width:54px;height:54px;font-size:20px}
+#hostWorkspace .host-avatar-profile{width:78px;height:78px;font-size:25px}
+#hostWorkspace .host-profile-photo-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+#hostWorkspace .host-profile-photo-row b{color:#1d3526}
+#hostWorkspace .host-profile-photo-row p{margin:4px 0 0}
+#hostWorkspace #hostWorkspaceContent[style*="display: block"]{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;align-items:start!important;gap:18px!important}
+#hostWorkspace .host-mobile-menu,#hostWorkspace .host-sidebar-backdrop{display:none}
+#hostWorkspace .host-view-switch{
+ grid-column:1!important;grid-row:1!important;position:sticky!important;top:16px!important;align-self:start!important;
+ display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important;
+ min-height:560px!important;height:calc(100vh - 32px)!important;overflow-y:auto!important;
+ padding:15px 12px!important;margin:0!important;border-radius:18px!important;
+ background:#10251b!important;border:1px solid #31523d!important;
+}
+#hostWorkspace .host-sidebar-brand{display:flex;align-items:center;gap:10px;padding:5px 7px 18px;border-bottom:1px solid #31513c;margin-bottom:7px;color:#f8f4e8}
+#hostWorkspace .host-brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#d9b96f;color:#203526;font:900 21px Georgia}
+#hostWorkspace .host-sidebar-brand b{display:block;font-size:12px;letter-spacing:.13em}
+#hostWorkspace .host-sidebar-brand small{display:block;margin-top:4px;font-size:9px;color:#b9c8ba;letter-spacing:.15em}
+#hostWorkspace .host-sidebar-close{display:none;margin-left:auto;background:transparent;border:0;color:#f8f4e8;font-size:27px}
+#hostWorkspace .host-nav-label{padding:12px 10px 5px;color:#c3b17e;font-size:9px;font-weight:900;letter-spacing:.19em}
+#hostWorkspace .host-view-switch .admin-view-tab{
+ width:100%!important;min-height:45px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+ padding:11px 12px!important;text-align:left!important;border:1px solid transparent!important;border-radius:10px!important;
+ background:transparent!important;color:#e0e7dc!important;font-size:13px!important;font-weight:650!important;white-space:normal!important;
+}
+#hostWorkspace .host-view-switch .admin-view-tab span{width:20px;text-align:center;font-size:17px;color:#c5b47f}
+#hostWorkspace .host-view-switch .admin-view-tab.active{background:#dfc47f!important;color:#1b3022!important;box-shadow:0 5px 15px #0002}
+#hostWorkspace .host-view-switch .admin-view-tab.active span{color:#1b3022!important}
+#hostWorkspace .host-sidebar-foot{margin-top:auto;padding:15px 8px 5px;border-top:1px solid #31513c;color:#c0cbbf;font-size:10px}
+#hostWorkspace .host-secure-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#54bd86;margin-right:7px;box-shadow:0 0 8px #54bd86}
+#hostWorkspace .host-main-content{grid-column:2!important;grid-row:1!important;display:flex;flex-direction:column;gap:15px;min-width:0;width:100%}
+#hostWorkspace .host-subscription-banner{padding:12px 15px;border:1px solid #d9c58f;border-radius:13px;background:#f7f0dc;color:#4a432e;font-size:13px;line-height:1.5;font-weight:650}
+#hostWorkspace .host-view{width:100%;min-width:0;margin:0!important;grid-column:1/-1!important;grid-row:auto!important}
+#hostWorkspace .host-main-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:3px 0 14px}
+#hostWorkspace .host-main-heading h2{font:700 clamp(25px,3vw,32px)/1.1 Georgia,serif;color:#183b2a;margin:5px 0}
+#hostWorkspace .host-main-heading .muted{margin:4px 0 0;color:#6d796f}
+#hostWorkspace .host-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+#hostWorkspace .host-metrics .stat{padding:16px 17px;min-width:0;background:#fff;border:1px solid #e3e9e2;border-radius:16px;color:#536157}
+#hostWorkspace .host-metrics .stat span{display:block;font-size:12px;color:#65746a}
+#hostWorkspace .host-metrics .stat b{display:block;margin-top:7px;color:#183b2a;font:700 clamp(22px,2.4vw,29px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+#hostWorkspace .host-panel,#hostWorkspace .host-view .glass{background:#fff!important;border:1px solid #e3e9e2!important;color:#25372b!important;box-shadow:0 7px 23px #152a1b08}
+#hostWorkspace .host-panel h2,#hostWorkspace .host-view h2,#hostWorkspace .host-view h3{color:#1d3526!important}
+#hostWorkspace .host-panel p,#hostWorkspace .host-view .muted{color:#66746b!important}
+#hostWorkspace .host-overview-welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:19px;padding:19px!important}
+#hostWorkspace .host-overview-welcome h3{margin:0 0 6px;font-size:18px}
+#hostWorkspace .host-overview-welcome p{margin:0}
+#hostWorkspace .host-section-heading{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 12px}
+#hostWorkspace .host-section-heading h3{margin:0;color:#1d3526}
+#hostWorkspace .field label{color:#405347!important}
+#hostWorkspace .field input,#hostWorkspace .field select,#hostWorkspace .field textarea{background:#f7f9f6!important;color:#1b2b20!important;border:1px solid #d8e0d8!important}
+#hostWorkspace .field input::placeholder{color:#839087!important}
+#hostWorkspace .host-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#hostWorkspace .host-form-grid .field{min-width:0}
+#hostWorkspace .host-analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#hostWorkspace .host-analytics-kpi{min-width:0;padding:15px;border-radius:14px;background:#f7f8f4;border:1px solid #e3e9e2}
+#hostWorkspace .host-analytics-kpi span{display:block;color:#647267;font-size:11px;font-weight:700}
+#hostWorkspace .host-analytics-kpi b{display:block;margin:7px 0 4px;color:#173b2a;font:700 clamp(20px,2.5vw,27px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+#hostWorkspace .host-analytics-kpi small{display:block;color:#7b877e;font-size:10px;line-height:1.4}
+#hostWorkspace .host-chart-card,#hostWorkspace .host-performance-card{margin:0 0 14px;padding:18px;border-radius:16px;background:#fff;border:1px solid #e3e9e2;box-shadow:0 7px 23px #152a1b08}
+#hostWorkspace .host-chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+#hostWorkspace .host-chart-heading h3{margin:0 0 5px;color:#1d3526;font-size:17px}
+#hostWorkspace .host-chart-heading p{margin:0;font-size:11px}
+#hostWorkspace .host-chart-tag{flex:0 0 auto;padding:5px 8px;border:1px solid #e3e9e2;border-radius:8px;color:#536b5a;font-size:9px;font-weight:800;letter-spacing:.1em}
+#hostWorkspace .host-revenue-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:7px;align-items:end;min-height:192px;padding:12px 4px 0;border-bottom:1px solid #e7ece7}
+#hostWorkspace .host-chart-column{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0;height:180px}
+#hostWorkspace .host-chart-value{height:13px;max-width:100%;overflow:hidden;color:#7c887f;font-size:8px;white-space:nowrap}
+#hostWorkspace .host-chart-track{display:flex;align-items:flex-end;justify-content:center;width:min(100%,26px);height:145px;border-radius:7px 7px 3px 3px;background:#eef2ed;overflow:hidden}
+#hostWorkspace .host-chart-track span{display:block;width:100%;min-height:2px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#d9c17d,#477c5a)}
+#hostWorkspace .host-chart-column small{height:13px;color:#77847a;font-size:8px;white-space:nowrap}
+#hostWorkspace .host-chart-empty{padding:28px 16px;text-align:center;border:1px dashed #cbd8cd;border-radius:12px;background:#f8faf7;color:#718075;font-size:12px;line-height:1.5}
+#hostWorkspace .host-performance-row{padding:13px 0;border-bottom:1px solid #edf1ed}
+#hostWorkspace .host-performance-row:last-child{border-bottom:0;padding-bottom:0}
+#hostWorkspace .host-performance-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#hostWorkspace .host-performance-top>div{min-width:0}
+#hostWorkspace .host-performance-top b{display:block;color:#253b2d;font-size:13px;overflow-wrap:anywhere}
+#hostWorkspace .host-performance-top small{display:block;margin-top:4px;color:#78847b;font-size:10px}
+#hostWorkspace .host-performance-top strong{flex:0 0 auto;color:#214a32;font-size:12px}
+#hostWorkspace .host-progress{height:7px;margin-top:9px;background:#edf2ed;border-radius:99px;overflow:hidden}
+#hostWorkspace .host-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b99c59,#477c5a)}
+#hostWorkspace .host-analytics-footnote{color:#849087;font-size:10px;line-height:1.5;margin:5px 2px}
+#hostWorkspace .host-subscription-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;margin-bottom:12px;border:1px solid #dfe8df;border-radius:12px;background:#f7faf6}
+#hostWorkspace .host-subscription-summary span{color:#58695c;font-size:12px;font-weight:700}
+#hostWorkspace .host-subscription-summary strong{color:#1d482e;font:700 22px Georgia}
+#hostWorkspace .host-subscription-summary small{color:#7a877c;font-size:10px;text-align:right}
+#hostWorkspace .host-action-row{display:flex;flex-wrap:wrap;gap:8px}
+#hostWorkspace .host-event-card{margin-bottom:11px;padding:16px;border:1px solid #e1e8e1;border-radius:14px;background:#fff}
+@media(max-width:899px){
+ #hostWorkspace .host-dashboard-head{align-items:flex-start;padding:16px;border-radius:17px}
+ #hostWorkspace .host-dashboard-head>.btn{flex:0 0 auto;margin-top:5px}
+ #hostWorkspace .host-head-identity{gap:10px}
+ #hostWorkspace .host-avatar-head{width:45px;height:45px}
+ #hostWorkspace #hostWorkspaceContent[style*="display: block"]{display:block!important;width:100%;max-width:100%;min-width:0;padding:0!important;margin:0!important}
+ #hostWorkspace .host-mobile-menu{display:grid;place-items:center;position:relative;width:46px;height:46px;min-height:46px;margin:0 0 13px;border-radius:12px;background:#173b29;color:#f8f4e8;border:1px solid #b49a5f;font-size:21px;box-shadow:0 5px 18px #0002;z-index:2}
+ #hostWorkspace .host-view-switch{display:flex!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;z-index:1203!important;width:min(82vw,310px)!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:17px 13px!important;border-radius:0 18px 18px 0!important;transform:translateX(-110%)!important;transition:transform .24s ease!important;box-shadow:18px 0 50px #0007!important;overflow-y:auto!important}
+ #hostWorkspace .host-view-switch.is-open{transform:translateX(0)!important}
+ #hostWorkspace .host-sidebar-close{display:block!important}
+ #hostWorkspace .host-sidebar-backdrop{display:block;position:fixed;inset:0;z-index:1202;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s}
+ #hostWorkspace .host-sidebar-backdrop.is-visible{opacity:1;pointer-events:auto}
+ #hostWorkspace .host-main-content{display:flex;width:100%;min-width:0;gap:13px}
+ #hostWorkspace .host-main-heading{align-items:flex-start}
+ #hostWorkspace .host-main-heading .btn{flex:0 0 auto}
+ #hostWorkspace .host-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #hostWorkspace .host-metrics .stat{padding:13px}
+ #hostWorkspace .host-metrics .stat b{font-size:24px}
+ #hostWorkspace .host-analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #hostWorkspace .host-analytics-kpi{padding:12px}
+ #hostWorkspace .host-chart-card,#hostWorkspace .host-performance-card{padding:14px}
+ #hostWorkspace .host-revenue-chart{gap:3px;min-height:172px}
+ #hostWorkspace .host-chart-column{height:160px}
+ #hostWorkspace .host-chart-track{height:128px;width:min(100%,18px)}
+ #hostWorkspace .host-chart-value{font-size:7px}
+ #hostWorkspace .host-form-grid{grid-template-columns:1fr}
+ #hostWorkspace .host-overview-welcome{align-items:flex-start;flex-direction:column}
+ #hostWorkspace .host-subscription-summary{align-items:flex-start;flex-direction:column}
+ #hostWorkspace .host-subscription-summary small{text-align:left}
+}
+@media(max-width:390px){
+ #hostWorkspace{padding-left:0;padding-right:0}
+ #hostWorkspace .host-dashboard-head{padding:14px}
+ #hostWorkspace .host-main-heading{flex-direction:column}
+ #hostWorkspace .host-main-heading>.btn{align-self:flex-start}
+ #hostWorkspace .host-revenue-chart{grid-template-columns:repeat(14,minmax(0,1fr));gap:2px}
+ #hostWorkspace .host-chart-column small{font-size:7px}
+}
 </style>
 </head><body><div class="app"><header class="top"><div class="brand" role="link" tabindex="0" aria-label="SWAN TICKETS home" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}"><img class="mark swan-brand-logo" src="/870092544_1795728860364990.jpg" alt="Swan Tickets logo" width="44" height="44" decoding="async"><div><b>SWAN <span>TICKETS</span></b><small>GO WHERE YOU FEEL</small></div></div><div class="top-actions"><button class="become-host-top" type="button" onclick="go('hostApply')">Become a Host</button><button class="round search-trigger" aria-label="Search events" onclick="go('events');setTimeout(()=>document.getElementById('search')?.focus(),80)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="round top-cart-button" aria-label="Your cart" onclick="go('cart')"><span class="top-cart-badge" id="topCartBadge">0</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.1a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button></div></header><main>
 <section class="screen active" id="home"><div class="home-search"><input id="homeSearch" type="search" aria-label="Search events by title" placeholder="Search events by title..." oninput="syncHomeSearch()" onkeydown="if(event.key==='Enter')runHomeSearch()"><button onclick="runHomeSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="featured-widget" id="featuredCarousel" aria-label="Featured events carousel"></div><div class="featured-dots" id="featuredDots" aria-label="Choose featured event"></div><div class="chips category-strip" id="homechips"></div><div class="section"><div><h2>Upcoming Events</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="grid home-event-grid" id="homeEventGrid"></div><div class="section"><div><h2>Trending Now</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="trending-wheel" id="trendingEventGrid" aria-label="Trending events carousel"><div class="wheel-track" id="trendingWheelTrack"></div><button class="wheel-control prev" onclick="moveTrending(-1)" aria-label="Previous trending event">‹</button><button class="wheel-control next" onclick="moveTrending(1)" aria-label="Next trending event">›</button><div class="wheel-dots" id="trendingWheelDots"></div></div><div class="glass" style="padding:19px;margin:22px 0 10px"><div class="eyebrow">For event organisers</div><h2 style="font:26px Georgia;margin:6px 0 8px">Have an event coming up?</h2><p class="muted" style="line-height:1.7">Bring your event to SWAN TICKETS. Apply to become an independent host, manage your own events and receive ticket payments directly through your M-Pesa number.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" onclick="go('hostApply')" style="flex:1">Become a Host →</button><a class="btn ghost" href="tel:+254798805620" style="flex:1;text-align:center;text-decoration:none">Call Swan Tickets</a></div></div></section>
