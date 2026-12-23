@@ -2359,23 +2359,31 @@ async function loadHostDashboard(){
   document.getElementById('hostProfileName').value=host.contact_name||'';
   document.getElementById('hostProfilePhone').value=host.contact_phone||'';
   document.getElementById('hostProfileMpesa').value=host.mpesa_phone||'';
+  const showAvatar=(imgId,fallbackId,url)=>{const img=document.getElementById(imgId),fallback=document.getElementById(fallbackId);if(img&&fallback){if(url){img.src=url;img.style.display='block';fallback.style.display='none'}else{img.removeAttribute('src');img.style.display='none';fallback.style.display='grid'}}};
+  showAvatar('hostWelcomeAvatar','hostWelcomeAvatarFallback',host.avatar_url);
+  showAvatar('hostProfileAvatarPreview','hostProfileAvatarFallback',host.avatar_url);
+  const avatarInput=document.getElementById('hostProfileAvatarFile');if(avatarInput)avatarInput.value='';
   if(!document.getElementById('hostEventPhone').value)document.getElementById('hostEventPhone').value=host.contact_phone||'';
   const {data:settings,error:settingsError}=await supabaseClient.from('platform_settings').select('mpesa_number').eq('id',1).maybeSingle();if(settingsError)throw settingsError;
   const {data:payments,error:paymentsError}=await supabaseClient.from('host_subscription_payments').select('id,status,amount,receipt_code,admin_note,created_at').eq('host_id',host.id).order('created_at',{ascending:false}).limit(5);if(paymentsError)throw paymentsError;
   const pendingPayment=(payments||[]).find(p=>p.status==='pending');
   const instructions=document.getElementById('hostSubscriptionInstructions'),panel=document.getElementById('hostSubscriptionPanel'),status=document.getElementById('hostSubscriptionPaymentStatus');
+  const periodDays=Math.max(1,Number(host.subscription_period_days||30)),periodLabel=periodDays===1?'1 day':periodDays%30===0?(periodDays/30)+' month(s)':periodDays+' days';
+  const fee=document.getElementById('hostSubscriptionFee'),duration=document.getElementById('hostSubscriptionDuration');
+  if(fee)fee.textContent=money(host.subscription_fee);if(duration)duration.textContent=periodLabel+' per payment';
   const subscriptionActive=hostSubscriptionIsActive(host),subscriptionExpired=host.subscription_status==='expired'||(host.subscription_status==='active'&&!subscriptionActive);
-  document.getElementById('hostSubscriptionNotice').textContent=subscriptionActive?'Your subscription is active. You can publish events.':subscriptionExpired?'Your subscription expired'+(host.subscription_due_at?' on '+new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'')+'. Renew it to publish events.':'Your host access is approved. Your subscription fee is '+money(host.subscription_fee)+'. Events can be prepared as drafts until payment is verified.';
-  if(subscriptionActive){instructions.textContent='Your subscription is active until '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'further notice')+'.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
-  else if(pendingPayment){instructions.textContent='Your payment receipt '+pendingPayment.receipt_code+' is awaiting SWAN TICKETS verification.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(status)status.textContent='Submitted '+new Date(pendingPayment.created_at).toLocaleString('en-KE')+'.'}
-  else{instructions.textContent=(subscriptionExpired?'Your subscription has expired. Renew by sending ':'Send ')+money(host.subscription_fee)+' to Swan Tickets M-Pesa number '+(settings?.mpesa_number||'not configured yet')+'. Then enter the M-Pesa receipt code and payer phone below. Do not send ticket-sale payments to this number.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=!settings?.mpesa_number||Number(host.subscription_fee)<=0)}
+  document.getElementById('hostSubscriptionNotice').textContent=subscriptionActive?'Subscription active · '+periodLabel+' plan · Renews by '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'renewal date not set'):subscriptionExpired?'Subscription expired · Renew your '+periodLabel+' plan to publish events.':'Host access approved · '+money(host.subscription_fee)+' for '+periodLabel+'. Your events stay as drafts until payment is verified.';
+  if(subscriptionActive){instructions.textContent='Your '+periodLabel+' subscription is active until '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'further notice')+'.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
+  else if(pendingPayment){instructions.textContent='Your payment receipt '+pendingPayment.receipt_code+' is awaiting SWAN TICKETS verification. Your '+periodLabel+' plan will start after the payment is approved.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(status)status.textContent='Submitted '+new Date(pendingPayment.created_at).toLocaleString('en-KE')+'.'}
+  else{instructions.textContent=(subscriptionExpired?'Your subscription has expired. Renew your ':'Pay for your ')+periodLabel+' plan by sending '+money(host.subscription_fee)+' to Swan Tickets M-Pesa number '+(settings?.mpesa_number||'not configured yet')+'. Then enter the M-Pesa receipt code and payer phone below. Do not send ticket-sale payments to this number.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=!settings?.mpesa_number||Number(host.subscription_fee)<=0)}
   const {data:events,error:eventError}=await supabaseClient.from('events').select('id,title,category,venue,starts_at,status,host_contact_phone,ticket_types(id,name,price,total_quantity,sold_quantity,reserved_quantity,is_active)').eq('host_id',host.id).order('created_at',{ascending:false});if(eventError)throw eventError;hostEvents=events||[];
-  const {data:orders,error:ordersError}=await supabaseClient.from('orders').select('id,booking_reference,customer_name,customer_phone,total_amount,status,manual_payment_status,mpesa_receipt_number,payment_phone,manual_payment_amount,manual_payment_submitted_at,host_business_name,host_contact_phone,order_items(quantity,ticket_types(name,event_id))').order('created_at',{ascending:false}).limit(300);if(ordersError)throw ordersError;
-  const ids=new Set(hostEvents.map(e=>e.id));hostOrders=(orders||[]).map(o=>({...o,order_items:(o.order_items||[]).filter(i=>ids.has(i.ticket_types?.event_id))})).filter(o=>o.order_items.length);
-  const paid=hostOrders.filter(o=>o.status==='paid'),sold=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.sold_quantity||0),0),0);
-  document.getElementById('hostStatEvents').textContent=hostEvents.length;document.getElementById('hostStatTickets').textContent=sold;document.getElementById('hostStatOrders').textContent=paid.length;document.getElementById('hostStatSales').textContent=money(paid.reduce((n,o)=>n+Number(o.total_amount||0),0));
+  const {data:orders,error:ordersError}=await supabaseClient.from('orders').select('id,booking_reference,customer_name,customer_phone,total_amount,status,paid_at,created_at,manual_payment_status,mpesa_receipt_number,payment_phone,manual_payment_amount,manual_payment_submitted_at,host_business_name,host_contact_phone,order_items(quantity,unit_price,ticket_types(name,event_id))').order('created_at',{ascending:false}).limit(300);if(ordersError)throw ordersError;
+  const eventIds=new Set(hostEvents.map(e=>e.id));
+  hostOrders=(orders||[]).map(o=>{const ownItems=(o.order_items||[]).filter(i=>eventIds.has(i.ticket_types?.event_id));const ownAmount=ownItems.reduce((n,i)=>n+Number(i.unit_price||0)*Number(i.quantity||0),0);return{...o,order_items:ownItems,host_amount:ownAmount}}).filter(o=>o.order_items.length);
+  const paid=hostOrders.filter(o=>o.status==='paid'),sold=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.sold_quantity||0),0),0),gross=paid.reduce((n,o)=>n+Number(o.host_amount||0),0);
+  document.getElementById('hostStatEvents').textContent=hostEvents.length;document.getElementById('hostStatTickets').textContent=sold;document.getElementById('hostStatOrders').textContent=paid.length;document.getElementById('hostStatSales').textContent=money(gross);
   renderHostEvents();renderHostOrders();renderHostAnalytics();const scan=document.getElementById('hostScanEvent');if(scan)scan.innerHTML=hostEvents.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('')||'<option>No events yet</option>';
-  lock.style.display='none';content.style.display='block';go('hostWorkspace');
+  lock.style.display='none';content.style.display='block';go('hostWorkspace');showHostView('overview');
  }catch(e){console.error('Host dashboard load failed:',e);lock.style.display='block';lock.textContent='We could not finish loading your host workspace. '+(e.message||'Please try again.');content.style.display='none';go('hostWorkspace')}
 }
 function renderHostEvents(){
@@ -2405,11 +2413,63 @@ function renderHostOrders(){
   const pending=o.status==='pending'&&o.manual_payment_status==='submitted';
   const receipt=o.mpesa_receipt_number?'<p class="muted">M-Pesa receipt: <b>'+esc(o.mpesa_receipt_number)+'</b> · Payer: '+esc(o.payment_phone||'')+' · Amount: '+money(o.manual_payment_amount)+'</p>':'<p class="muted">Payment receipt not submitted yet.</p>';
   const actions=pending?'<div class="host-action-row"><button class="btn" onclick="hostConfirmOrder(\''+o.id+'\')">Confirm payment received</button><button class="btn ghost" onclick="hostRejectOrder(\''+o.id+'\')">Reject receipt</button></div>':'';
-  return '<article class="glass host-event-card"><div class="row"><b>'+esc(o.booking_reference||o.id)+'</b><span class="host-status">'+esc(o.manual_payment_status==='submitted'?'payment review':o.status)+'</span></div><p class="muted">'+esc(o.customer_name||'Customer')+' · '+esc(o.customer_phone||'')+'</p><p class="muted">'+o.order_items.map(i=>esc(i.ticket_types?.name||'Ticket')+' × '+Number(i.quantity||0)).join(', ')+'</p>'+receipt+'<b class="price">'+money(o.total_amount)+'</b>'+actions+'</article>';
+  return '<article class="glass host-event-card"><div class="row"><b>'+esc(o.booking_reference||o.id)+'</b><span class="host-status">'+esc(o.manual_payment_status==='submitted'?'payment review':o.status)+'</span></div><p class="muted">'+esc(o.customer_name||'Customer')+' · '+esc(o.customer_phone||'')+'</p><p class="muted">'+o.order_items.map(i=>esc(i.ticket_types?.name||'Ticket')+' × '+Number(i.quantity||0)).join(', ')+'</p>'+receipt+'<b class="price">'+money(o.host_amount??o.total_amount)+'</b>'+actions+'</article>';
  }).join(''):'<div class="glass host-panel"><p class="muted">No orders for your events yet.</p></div>';
 }
-function renderHostAnalytics(){const el=document.getElementById('hostAnalyticsSummary');if(!el)return;const paid=hostOrders.filter(o=>o.status==='paid'),gross=paid.reduce((n,o)=>n+Number(o.total_amount||0),0),total=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.total_quantity||0),0),0),sold=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.sold_quantity||0),0),0);el.innerHTML='<div class="stats"><div class="glass stat">Gross sales<b>'+money(gross)+'</b></div><div class="glass stat">Tickets sold<b>'+sold+'</b></div><div class="glass stat">Available tickets<b>'+Math.max(0,total-sold)+'</b></div><div class="glass stat">Paid orders<b>'+paid.length+'</b></div></div><p class="muted">Figures are limited to events owned by your host account.</p>'}
-function showHostView(view){const ids={overview:'hostOverviewView',events:'hostEventsView',create:'hostCreateView',orders:'hostOrdersView',analytics:'hostAnalyticsView',scanner:'hostScannerView',profile:'hostProfileView'};Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.style.display=key===view?'block':'none'});document.querySelectorAll('.host-view-switch .admin-view-tab').forEach((el,i)=>el.classList.toggle('active',Object.keys(ids)[i]===view))}
+function renderHostAnalytics(){
+ const el=document.getElementById('hostAnalyticsSummary');if(!el)return;
+ const paid=hostOrders.filter(o=>o.status==='paid');
+ const gross=paid.reduce((n,o)=>n+Number(o.host_amount||0),0);
+ const total=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.total_quantity||0),0),0);
+ const sold=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.sold_quantity||0),0),0);
+ const available=Math.max(0,total-sold),pendingReceipts=hostOrders.filter(o=>o.manual_payment_status==='submitted'&&o.status==='pending').length;
+ const avg=paid.length?gross/paid.length:0;
+ const dateKey=value=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
+ const today=new Date(),series=[];
+ for(let back=13;back>=0;back--){
+  const d=new Date(today.getTime()-back*86400000),key=dateKey(d);
+  series.push({key,label:new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',day:'numeric',month:'short'}).format(d),value:0});
+ }
+ paid.forEach(order=>{const key=dateKey(order.paid_at||order.created_at||new Date());const day=series.find(x=>x.key===key);if(day)day.value+=Number(order.host_amount||0)});
+ const maxRevenue=Math.max(1,...series.map(x=>x.value));
+ const bars=series.map((day,i)=>'<div class="host-chart-column" title="'+esc(day.label)+': '+money(day.value)+'"><div class="host-chart-value">'+(day.value?money(day.value):'')+'</div><div class="host-chart-track"><span style="height:'+Math.max(day.value?5:2,day.value/maxRevenue*100)+'%"></span></div><small>'+(i%2===0?esc(day.label):'')+'</small></div>').join('');
+ const eventRows=hostEvents.map(event=>{
+  const tickets=(event.ticket_types||[]).reduce((n,t)=>n+Number(t.sold_quantity||0),0);
+  const capacity=(event.ticket_types||[]).reduce((n,t)=>n+Number(t.total_quantity||0),0);
+  const revenue=paid.reduce((sum,order)=>sum+order.order_items.filter(item=>item.ticket_types?.event_id===event.id).reduce((n,item)=>n+Number(item.unit_price||0)*Number(item.quantity||0),0),0);
+  const percent=capacity?Math.min(100,tickets/capacity*100):0;
+  return '<article class="host-performance-row"><div class="host-performance-top"><div><b>'+esc(event.title)+'</b><small>'+esc(event.status)+' · '+tickets+' / '+capacity+' tickets sold</small></div><strong>'+money(revenue)+'</strong></div><div class="host-progress"><span style="width:'+percent+'%"></span></div></article>';
+ }).join('');
+ const last14=series.reduce((n,d)=>n+d.value,0);
+ el.innerHTML=
+  '<div class="host-analytics-kpis">'+
+   '<div class="host-analytics-kpi"><span>Total revenue</span><b>'+money(gross)+'</b><small>From paid orders for your events</small></div>'+
+   '<div class="host-analytics-kpi"><span>Paid orders</span><b>'+paid.length+'</b><small>Average '+money(avg)+' per order</small></div>'+
+   '<div class="host-analytics-kpi"><span>Tickets sold</span><b>'+sold.toLocaleString('en-KE')+'</b><small>'+available.toLocaleString('en-KE')+' still available</small></div>'+
+   '<div class="host-analytics-kpi"><span>Receipts awaiting review</span><b>'+pendingReceipts+'</b><small>Manual payment submissions</small></div>'+
+  '</div>'+
+  '<section class="host-chart-card"><div class="host-chart-heading"><div><h3>Revenue over the last 14 days</h3><p class="muted">Daily paid ticket sales · '+money(last14)+' in this period</p></div><span class="host-chart-tag">14 DAYS</span></div>'+
+   (last14?'<div class="host-revenue-chart">'+bars+'</div>':'<div class="host-chart-empty">No paid ticket sales in the last 14 days yet. Your revenue chart will update when orders are marked as paid.</div>')+
+  '</section>'+
+  '<section class="host-performance-card"><div class="host-chart-heading"><div><h3>Event performance</h3><p class="muted">Sales and ticket capacity by event.</p></div></div>'+
+   (eventRows||'<div class="host-chart-empty">Create your first event to see performance here.</div>')+
+  '</section>'+
+  '<p class="host-analytics-footnote">Revenue is calculated from your own event ticket line items, not other organisers’ items in a shared checkout.</p>';
+}
+function toggleHostMenu(open){
+ const sidebar=document.getElementById('hostSidebar'),backdrop=document.getElementById('hostSidebarBackdrop'),toggle=document.getElementById('hostMenuToggle');
+ if(sidebar)sidebar.classList.toggle('is-open',!!open);if(backdrop)backdrop.classList.toggle('is-visible',!!open);
+ if(toggle){toggle.setAttribute('aria-expanded',String(!!open));toggle.setAttribute('aria-label',open?'Close organiser navigation':'Open organiser navigation')}
+}
+function showHostView(view){
+ const ids={overview:'hostOverviewView',events:'hostEventsView',create:'hostCreateView',orders:'hostOrdersView',analytics:'hostAnalyticsView',scanner:'hostScannerView',subscription:'hostSubscriptionView',profile:'hostProfileView'};
+ if(!ids[view])view='overview';
+ Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.style.display=key===view?'block':'none'});
+ document.querySelectorAll('#hostSidebar [data-host-view]').forEach(button=>button.classList.toggle('active',button.dataset.hostView===view));
+ toggleHostMenu(false);
+ if(view==='analytics')renderHostAnalytics();
+ if(view==='orders')renderHostOrders();
+}
 async function hostCreateEvent(){
  if(!hostProfile)return toast('Host sign-in required');const title=document.getElementById('hostEventTitle').value.trim(),venue=document.getElementById('hostEventVenue').value.trim(),dateValue=document.getElementById('hostEventDate').value,timeValue=document.getElementById('hostEventTime').value||'19:00',phone=document.getElementById('hostEventPhone').value.trim(),file=document.getElementById('hostEventPoster').files?.[0],ticketName=document.getElementById('hostTicketName').value.trim(),price=document.getElementById('hostTicketPrice').value,quantity=document.getElementById('hostTicketQty').value,button=document.getElementById('hostCreateEventBtn');
  if(!title||!venue||!dateValue||!phone||!file||!ticketName||price===''||quantity==='')return toast('Complete all required event fields');if(!Number.isFinite(Number(price))||Number(price)<0||!Number.isInteger(Number(quantity))||Number(quantity)<1)return toast('Enter a valid ticket price and quantity');
@@ -2504,12 +2564,36 @@ async function hostRejectOrder(id){
  const note=prompt('Why are you rejecting this receipt? (Optional)','Receipt not found in M-Pesa account');if(note===null)return;
  try{const {error}=await supabaseClient.rpc('host_reject_manual_ticket_payment',{p_order_id:id,p_admin_note:note});if(error)throw error;await loadHostDashboard();showHostView('orders');toast('Receipt rejected and ticket inventory released.')}catch(e){toast('Could not reject receipt: '+(e.message||'Unknown error'))}
 }
+function previewHostAvatar(){
+ const input=document.getElementById('hostProfileAvatarFile'),file=input?.files?.[0];if(!file)return;
+ if(!['image/jpeg','image/png'].includes(file.type)){input.value='';return toast('Choose a JPG or PNG image.')}
+ if(file.size>3*1024*1024){input.value='';return toast('Profile photos must be 3 MB or smaller.')}
+ const url=URL.createObjectURL(file),show=(imgId,fallbackId)=>{const img=document.getElementById(imgId),fallback=document.getElementById(fallbackId);if(img&&fallback){img.src=url;img.style.display='block';fallback.style.display='none'}};
+ show('hostProfileAvatarPreview','hostProfileAvatarFallback');show('hostWelcomeAvatar','hostWelcomeAvatarFallback');
+}
 async function hostUpdateProfile(){
  if(!hostProfile)return toast('Host sign-in required');
- const name=document.getElementById('hostProfileName').value.trim(),phone=document.getElementById('hostProfilePhone').value.trim(),mpesa=document.getElementById('hostProfileMpesa').value.trim();
+ const name=document.getElementById('hostProfileName').value.trim(),phone=document.getElementById('hostProfilePhone').value.trim(),mpesa=document.getElementById('hostProfileMpesa').value.trim(),file=document.getElementById('hostProfileAvatarFile')?.files?.[0];
  if(!name||!phone||!mpesa)return toast('Complete all profile fields.');
- try{const {error}=await supabaseClient.rpc('host_update_profile',{p_contact_name:name,p_contact_phone:phone,p_mpesa_phone:mpesa});if(error)throw error;await loadHostDashboard();showHostView('profile');toast('Host profile updated.')}catch(e){toast('Could not update profile: '+(e.message||'Unknown error'))}
+ let uploadedPath=null;
+ try{
+  let avatarUrl=hostProfile.avatar_url||null;
+  if(file){
+   if(!['image/jpeg','image/png'].includes(file.type))throw new Error('Choose a JPG or PNG image.');
+   if(file.size>3*1024*1024)throw new Error('Profile photos must be 3 MB or smaller.');
+   const ext=file.type==='image/png'?'png':'jpg';
+   uploadedPath='hosts/'+hostProfile.id+'/profile/avatar-'+crypto.randomUUID()+'.'+ext;
+   const {error:uploadError}=await supabaseClient.storage.from('event-posters').upload(uploadedPath,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   avatarUrl=supabaseClient.storage.from('event-posters').getPublicUrl(uploadedPath).data.publicUrl;
+  }
+  const {error}=await supabaseClient.rpc('host_update_profile',{p_contact_name:name,p_contact_phone:phone,p_mpesa_phone:mpesa,p_avatar_url:avatarUrl});
+  if(error)throw error;
+  await loadHostDashboard();showHostView('profile');toast('Host profile updated.');
+ }catch(e){
+  if(uploadedPath)await supabaseClient.storage.from('event-posters').remove([uploadedPath]);
+  toast('Could not update profile: '+(e.message||'Unknown error'));
+ }
 }
-
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showHostPasswordRecovery()});
 </script></body></html>
