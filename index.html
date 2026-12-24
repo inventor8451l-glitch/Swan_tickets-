@@ -1743,6 +1743,15 @@ html,body{min-height:100%;overflow-x:hidden!important}
 .sold-out-slide .featured-content{opacity:.9}
 .sold-out-slide .featured-content .sold-out-label{position:static;margin-bottom:9px}
 .sold-out-slide button:disabled{opacity:.7;cursor:not-allowed}
+</style><style>
+.host-capacity-list{margin-top:15px;padding-top:13px;border-top:1px solid #ffffff18}
+.host-capacity-ticket{padding:12px 0;border-bottom:1px solid #ffffff12}
+.host-capacity-ticket:last-child{border-bottom:0}
+.host-capacity-ticket .muted{font-size:12px;margin:5px 0}
+.host-capacity-controls{margin-top:10px}
+.host-capacity-controls label{display:block;font-size:11px;color:#c9b987;margin-bottom:7px}
+.host-capacity-controls input{min-width:0;width:100%;padding:10px 12px;border:1px solid #ffffff24;border-radius:12px;background:#0c1711;color:#f4f0e5}
+.host-capacity-controls button:disabled{opacity:.6}
 </style></head><body><div class="app"><header class="top"><div class="brand" role="link" tabindex="0" aria-label="SWAN TICKETS home" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}"><img id="swanQuietAdminKey" class="mark swan-brand-logo" src="/870092544_1795728860364990.jpg" alt="Swan Tickets logo" width="44" height="44" decoding="async"><div><b>SWAN <span>TICKETS</span></b><small>GO WHERE YOU FEEL</small></div></div><div class="top-actions"><button class="become-host-top" type="button" onclick="go('hostApply')">Become a Host</button><button class="round search-trigger" aria-label="Search events" onclick="go('events');setTimeout(()=>document.getElementById('search')?.focus(),80)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="round top-cart-button" aria-label="Your cart" onclick="go('cart')"><span class="top-cart-badge" id="topCartBadge">0</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.1a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button></div></header><main>
 <section class="screen active" id="home"><div class="home-search"><input id="homeSearch" name="public-event-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search events by title" placeholder="Search events by title..." oninput="syncHomeSearch()" onkeydown="if(event.key==='Enter')runHomeSearch()"><button onclick="runHomeSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="featured-widget" id="featuredCarousel" aria-label="Featured events carousel"></div><div class="featured-dots" id="featuredDots" aria-label="Choose featured event"></div><div class="chips category-strip" id="homechips"></div><div class="section"><div><h2>Upcoming Events</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="grid home-event-grid" id="homeEventGrid"></div><div class="section"><div><h2>Trending Now</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="trending-wheel" id="trendingEventGrid" aria-label="Trending events carousel"><div class="wheel-track" id="trendingWheelTrack"></div><button class="wheel-control prev" onclick="moveTrending(-1)" aria-label="Previous trending event">‹</button><button class="wheel-control next" onclick="moveTrending(1)" aria-label="Next trending event">›</button><div class="wheel-dots" id="trendingWheelDots"></div></div><div class="glass" style="padding:19px;margin:22px 0 10px"><div class="eyebrow">For event organisers</div><h2 style="font:26px Georgia;margin:6px 0 8px">Have an event coming up?</h2><p class="muted" style="line-height:1.7">Bring your event to SWAN TICKETS. Apply to become an independent host, manage your own events and receive ticket payments directly through your M-Pesa number.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" onclick="go('hostApply')" style="flex:1">Become a Host →</button><a class="btn ghost" href="tel:+254798805620" style="flex:1;text-align:center;text-decoration:none">Call Swan Tickets</a></div></div></section>
 <section class="screen" id="events"><div class="eyebrow">The good stuff</div><h1 style="font:34px Georgia;margin:5px 0">Explore events</h1><input class="search" id="search" name="public-event-search-results" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search events and venues" placeholder="Search events, venues..." oninput="renderEvents()"><div class="chips" id="eventchips"></div><div class="section"><div><div class="eyebrow">Discover what's on</div><h2>Coming up</h2></div><span class="muted" id="count"></span></div><div class="grid" id="eventgrid"></div></section>
@@ -3018,11 +3027,39 @@ async function loadHostDashboard(){
 }
 function renderHostEvents(){
  const html=hostEvents.length?hostEvents.map(e=>{
-  const d=new Date(e.starts_at),sold=(e.ticket_types||[]).reduce((n,t)=>n+Number(t.sold_quantity||0),0);
+  const d=new Date(e.starts_at),types=e.ticket_types||[];
+  const sold=types.reduce((n,t)=>n+Number(t.sold_quantity||0),0);
+  const ticketRows=types.map(t=>{
+   const total=Number(t.total_quantity||0),soldQty=Number(t.sold_quantity||0),reserved=Number(t.reserved_quantity||0),remaining=Math.max(0,total-soldQty-reserved);
+   const soldOut=remaining===0;
+   const controls=e.status==='published'?'<div class="host-capacity-controls"><label for="capacity-'+t.id+'">Release more tickets</label><div class="row"><input id="capacity-'+t.id+'" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Quantity" aria-label="Additional '+esc(t.name)+' tickets" style="max-width:115px"><button class="btn small" type="button" onclick="addHostTicketCapacity(\''+e.id+'\',\''+t.id+'\')">＋ Add tickets</button></div></div>':'';
+   return '<div class="host-capacity-ticket"><div class="row"><strong>'+esc(t.name)+'</strong><span class="host-status">'+(soldOut?'SOLD OUT':remaining+' available')+'</span></div><p class="muted">'+soldQty+' sold · '+reserved+' reserved · '+total+' total</p>'+controls+'</div>';
+  }).join('');
   const publishAction=e.status==='draft'?(hostSubscriptionIsActive(hostProfile)?'<button class="btn small" type="button" onclick="publishHostEvent(\''+e.id+'\')">Publish event</button>':'<p class="muted">Draft saved. Publishing unlocks after your subscription is verified.</p>'):'';
-  return '<article class="glass host-event-card"><div class="row"><h3>'+esc(e.title)+'</h3><span class="host-status">'+esc(e.status)+'</span></div><p class="muted">'+d.toLocaleDateString('en-KE')+' · '+esc(e.venue||'Venue TBA')+'</p><p class="muted">'+sold+' ticket(s) sold · Organiser contact: '+esc(e.host_contact_phone||'Not set')+'</p>'+publishAction+'</article>';
+  return '<article class="glass host-event-card"><div class="row"><h3>'+esc(e.title)+'</h3><span class="host-status">'+esc(e.status)+'</span></div><p class="muted">'+d.toLocaleDateString('en-KE')+' · '+esc(e.venue||'Venue TBA')+'</p><p class="muted">'+sold+' ticket(s) sold · Organiser contact: '+esc(e.host_contact_phone||'Not set')+'</p>'+(ticketRows?'<div class="host-capacity-list"><div class="eyebrow">TICKET CAPACITY</div>'+ticketRows+'</div>':'')+publishAction+'</article>';
  }).join(''):'<div class="glass host-panel"><p class="muted">No events yet.</p><button class="btn full" onclick="showHostView(\'create\')">Create your first event</button></div>';
  const a=document.getElementById('hostEventsList'),b=document.getElementById('hostOverviewEvents');if(a)a.innerHTML=html;if(b)b.innerHTML=html;
+}
+async function addHostTicketCapacity(eventId,ticketTypeId){
+ if(!hostProfile)return toast('Organiser sign-in required.');
+ const input=document.getElementById('capacity-'+ticketTypeId);
+ const quantity=Number(input?.value);
+ if(!Number.isInteger(quantity)||quantity<1||quantity>10000)return toast('Enter a whole number between 1 and 10,000.');
+ const button=input?.parentElement?.querySelector('button');
+ if(button){button.disabled=true;button.textContent='Adding…'}
+ try{
+  const {data,error}=await supabaseClient.rpc('increase_event_ticket_capacity',{p_event_id:eventId,p_ticket_type_id:ticketTypeId,p_additional_quantity:quantity});
+  if(error)throw error;
+  const result=Array.isArray(data)?data[0]:data;
+  if(!result)throw new Error('The ticket capacity was not updated. Please refresh and try again.');
+  await loadHostDashboard();
+  showHostView('events');
+  toast(quantity+' additional ticket(s) released. '+Number(result.remaining_quantity)+' now available.');
+ }catch(error){
+  console.error('Ticket capacity increase failed:',error);
+  toast('Could not add tickets: '+(error.message||'Please try again.'));
+  if(button){button.disabled=false;button.textContent='＋ Add tickets'}
+ }
 }
 async function publishHostEvent(id){
  if(!hostProfile)return toast('Host sign-in required');
