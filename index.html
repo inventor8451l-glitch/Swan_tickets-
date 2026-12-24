@@ -2913,12 +2913,13 @@ function renderHostSubscriptionNotice(host){
  const validDue=due&&Number.isFinite(due.getTime());
  const dateLabel=validDue?due.toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'}):'';
  const daysLeft=validDue?Math.ceil((due.getTime()-Date.now())/86400000):null;
- const expired=host.subscription_status==='expired'||(host.subscription_status==='active'&&!active);
+ const expired=host.subscription_status==='expired'||(host.subscription_status==='active'&&validDue&&!active);
  notice.classList.toggle('is-expiring',active&&daysLeft!==null&&daysLeft<=7);
  notice.classList.toggle('is-expired',expired);
  if(expired){text.textContent='Your subscription expired on '+(dateLabel||'the recorded expiry date')+'. Renew your subscription to publish events again.';}
  else if(active&&validDue){text.textContent='Your subscription expires on '+dateLabel+'. '+(daysLeft<=1?'Less than one day remains.':daysLeft+' days remaining.');}
- else if(active){text.textContent='Your subscription is marked active, but its expiry date is missing. Please contact SWAN TICKETS support before publishing.';}
+ else if(host.subscription_status==='active'&&!validDue){text.textContent='Your subscription is marked active, but its expiry date is missing. Please contact SWAN TICKETS support before publishing.';}
+ else if(active){text.textContent='Your subscription is active until '+dateLabel+'.';}
  else{text.textContent='Your organiser access is approved. Your subscription period starts when your payment is verified.';}
 }
 async function loadHostDashboard(){
@@ -2945,7 +2946,7 @@ async function loadHostDashboard(){
   const periodDays=Math.max(1,Number(host.subscription_period_days||30)),periodLabel=periodDays===1?'1 day':periodDays===30?'1 month':periodDays%30===0?(periodDays/30)+' months':periodDays+' days';
   const fee=document.getElementById('hostSubscriptionFee'),duration=document.getElementById('hostSubscriptionDuration');
   if(fee)fee.textContent=money(host.subscription_fee);if(duration)duration.textContent=periodLabel+' per payment';
-  const subscriptionActive=hostSubscriptionIsActive(host),subscriptionExpired=host.subscription_status==='expired'||(host.subscription_status==='active'&&!subscriptionActive);
+  const subscriptionActive=hostSubscriptionIsActive(host),subscriptionExpired=host.subscription_status==='expired'||(host.subscription_status==='active'&&!!host.subscription_due_at&&Date.parse(host.subscription_due_at)<=Date.now());
   renderHostSubscriptionNotice(host);
   if(subscriptionActive){instructions.textContent='Your '+periodLabel+' subscription is active until '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'further notice')+'.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
   else if(pendingPayment){instructions.textContent='Your payment receipt '+pendingPayment.receipt_code+' is awaiting SWAN TICKETS verification. Your '+periodLabel+' plan will start after the payment is approved.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(status)status.textContent='Submitted '+new Date(pendingPayment.created_at).toLocaleString('en-KE')+'.'}
