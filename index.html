@@ -1711,7 +1711,23 @@ html,body{min-height:100%;overflow-x:hidden!important}
 .swan-ticket-premium.swan-ticket-vip{border-color:rgba(214,194,147,.64)!important}
 @media(max-width:430px){.swan-ticket-premium{padding:16px!important;border-radius:20px!important}.swx-ticket-header{gap:9px}.swx-ticket-logo{width:41px;height:41px;border-radius:13px}.swx-ticket-logo svg{width:27px;height:27px}.swx-ticket-brand-name{font-size:21px}.swx-ticket-brand-sub{font-size:7px;letter-spacing:.14em}.swx-ticket-pass{padding:7px 8px;font-size:7px}.swx-ticket-artwork{height:clamp(130px,42vw,170px);border-radius:15px}.swx-ticket-entry-row{grid-template-columns:minmax(0,1fr) 146px;gap:10px}.swan-ticket-premium .swan-ticket-qr-frame{width:146px!important;padding:7px!important;border-radius:14px!important}.swx-ticket-attendee b{font-size:16px}.swx-ticket-footer{margin-left:-16px;margin-right:-16px;margin-bottom:-16px;padding:12px 16px}}
 @media(max-width:340px){.swx-ticket-entry-row{grid-template-columns:minmax(0,1fr) 126px;gap:7px}.swan-ticket-premium .swan-ticket-qr-frame{width:126px!important}.swx-ticket-identifiers b{font-size:10px}}
-</style></head><body><div class="app"><header class="top"><div class="brand" role="link" tabindex="0" aria-label="SWAN TICKETS home" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}"><img id="swanQuietAdminKey" class="mark swan-brand-logo" src="/870092544_1795728860364990.jpg" alt="Swan Tickets logo" width="44" height="44" decoding="async"><div><b>SWAN <span>TICKETS</span></b><small>GO WHERE YOU FEEL</small></div></div><div class="top-actions"><button class="become-host-top" type="button" onclick="go('hostApply')">Become a Host</button><button class="round search-trigger" aria-label="Search events" onclick="go('events');setTimeout(()=>document.getElementById('search')?.focus(),80)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="round top-cart-button" aria-label="Your cart" onclick="go('cart')"><span class="top-cart-badge" id="topCartBadge">0</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.1a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button></div></header><main>
+</style><style id="swan-subscription-dashboard-upgrade">
+#hostWorkspace .host-subscription-banner.is-expiring{border-color:#d6a34c;background:#fff5dc;color:#624414}
+#hostWorkspace .host-subscription-banner.is-expired{border-color:#c96d60;background:#fff0ed;color:#762f27}
+#hostWorkspace .subscription-start-hint{margin:7px 0 13px;font-size:11px;line-height:1.5;color:#68786d}
+.subscription-analytics-section{margin-top:32px;padding-top:22px;border-top:1px solid rgba(235,211,168,.18)}
+.subscription-analytics-kpis{margin:14px 0}
+.subscription-analytics-grid{margin-top:14px}
+.subscription-analytics-recent{display:flex;flex-direction:column;gap:0}
+.subscription-payment-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(235,211,168,.14)}
+.subscription-payment-row:last-child{border-bottom:0}
+.subscription-payment-row div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.subscription-payment-row b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f2eee3}
+.subscription-payment-row small{font-size:10px;color:#aebdc2}
+.subscription-payment-row strong{font-size:12px;color:#f2d69e;white-space:nowrap}
+@media(max-width:620px){.subscription-analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.subscription-analytics-grid{grid-template-columns:1fr}}
+</style>
+</head><body><div class="app"><header class="top"><div class="brand" role="link" tabindex="0" aria-label="SWAN TICKETS home" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}"><img id="swanQuietAdminKey" class="mark swan-brand-logo" src="/870092544_1795728860364990.jpg" alt="Swan Tickets logo" width="44" height="44" decoding="async"><div><b>SWAN <span>TICKETS</span></b><small>GO WHERE YOU FEEL</small></div></div><div class="top-actions"><button class="become-host-top" type="button" onclick="go('hostApply')">Become a Host</button><button class="round search-trigger" aria-label="Search events" onclick="go('events');setTimeout(()=>document.getElementById('search')?.focus(),80)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="round top-cart-button" aria-label="Your cart" onclick="go('cart')"><span class="top-cart-badge" id="topCartBadge">0</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.1a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button></div></header><main>
 <section class="screen active" id="home"><div class="home-search"><input id="homeSearch" name="public-event-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search events by title" placeholder="Search events by title..." oninput="syncHomeSearch()" onkeydown="if(event.key==='Enter')runHomeSearch()"><button onclick="runHomeSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="featured-widget" id="featuredCarousel" aria-label="Featured events carousel"></div><div class="featured-dots" id="featuredDots" aria-label="Choose featured event"></div><div class="chips category-strip" id="homechips"></div><div class="section"><div><h2>Upcoming Events</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="grid home-event-grid" id="homeEventGrid"></div><div class="section"><div><h2>Trending Now</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="trending-wheel" id="trendingEventGrid" aria-label="Trending events carousel"><div class="wheel-track" id="trendingWheelTrack"></div><button class="wheel-control prev" onclick="moveTrending(-1)" aria-label="Previous trending event">‹</button><button class="wheel-control next" onclick="moveTrending(1)" aria-label="Next trending event">›</button><div class="wheel-dots" id="trendingWheelDots"></div></div><div class="glass" style="padding:19px;margin:22px 0 10px"><div class="eyebrow">For event organisers</div><h2 style="font:26px Georgia;margin:6px 0 8px">Have an event coming up?</h2><p class="muted" style="line-height:1.7">Bring your event to SWAN TICKETS. Apply to become an independent host, manage your own events and receive ticket payments directly through your M-Pesa number.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" onclick="go('hostApply')" style="flex:1">Become a Host →</button><a class="btn ghost" href="tel:+254798805620" style="flex:1;text-align:center;text-decoration:none">Call Swan Tickets</a></div></div></section>
 <section class="screen" id="events"><div class="eyebrow">The good stuff</div><h1 style="font:34px Georgia;margin:5px 0">Explore events</h1><input class="search" id="search" name="public-event-search-results" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search events and venues" placeholder="Search events, venues..." oninput="renderEvents()"><div class="chips" id="eventchips"></div><div class="section"><div><div class="eyebrow">Discover what's on</div><h2>Coming up</h2></div><span class="muted" id="count"></span></div><div class="grid" id="eventgrid"></div></section>
 <section class="screen" id="detail"><button class="link" onclick="go('events')">← All events</button><div id="detailbody"></div></section>
@@ -2113,7 +2129,21 @@ body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApp
   <section class="glass analytics-panel"><div class="analytics-panel-head"><div><div class="eyebrow">Event performance</div><h3>Top events by revenue</h3></div></div><div id="analyticsEventChart" class="analytics-bars"></div></section>
   <section class="glass analytics-panel"><div class="analytics-panel-head"><div><div class="eyebrow">Payment overview</div><h3>Order status breakdown</h3></div></div><div id="analyticsStatusChart" class="analytics-status"></div></section>
  </div>
- <p class="analytics-footnote">Revenue includes only orders marked paid. Pending, failed and cancelled orders are excluded. Figures use the order records currently accessible to the signed-in administrator.</p>
+ <p class="analytics-footnote">Ticket revenue includes only orders marked paid. Pending, failed and cancelled orders are excluded.</p>
+ <section class="subscription-analytics-section" aria-label="SWAN TICKETS subscription revenue">
+  <div class="analytics-heading"><div><div class="eyebrow">PLATFORM INCOME</div><h2>Subscription revenue</h2><p class="muted">Money collected by SWAN TICKETS from organiser subscriptions.</p></div></div>
+  <div class="analytics-kpis subscription-analytics-kpis">
+   <article class="glass analytics-kpi"><span>Subscription income · selected period</span><strong id="subscriptionAnalyticsRevenue">KES 0</strong><small id="subscriptionAnalyticsRevenueNote">Verified receipts only</small></article>
+   <article class="glass analytics-kpi"><span>All-time subscription income</span><strong id="subscriptionAnalyticsTotal">KES 0</strong><small>All approved subscription payments</small></article>
+   <article class="glass analytics-kpi"><span>Verified subscription payments</span><strong id="subscriptionAnalyticsPaid">0</strong><small id="subscriptionAnalyticsHosts">0 paying organisers</small></article>
+   <article class="glass analytics-kpi"><span>Receipts awaiting review</span><strong id="subscriptionAnalyticsPending">0</strong><small>Not counted as income</small></article>
+  </div>
+  <div class="analytics-grid subscription-analytics-grid">
+   <section class="glass analytics-panel"><div class="analytics-panel-head"><div><div class="eyebrow">COLLECTION TREND</div><h3>Subscription payments confirmed</h3></div><span class="analytics-chip">KES</span></div><div id="subscriptionAnalyticsChart" class="analytics-chart"></div></section>
+   <section class="glass analytics-panel"><div class="analytics-panel-head"><div><div class="eyebrow">LATEST RECEIPTS</div><h3>Recently confirmed</h3></div></div><div id="subscriptionAnalyticsRecent" class="subscription-analytics-recent"></div></section>
+  </div>
+  <p class="analytics-footnote">Only subscription payments manually marked as approved are counted as SWAN TICKETS income. Pending and rejected receipts are excluded. Ticket-sale money is paid directly to organisers and is not included here.</p>
+ </section>
 </div>
 <div id="adminHostsView" class="admin-hosts-view">
  <div class="admin-page-title"><div><span class="admin-kicker">ORGANISER MANAGEMENT</span><h2>Hosts</h2><p>Review applications, approve organisers and manage subscription payments.</p></div><button class="btn ghost small" onclick="loadHostManagement()">Refresh</button></div>
@@ -2533,6 +2563,7 @@ async function stopTicketScanner(){
 async function previewManualTicket(){const clean=String(document.getElementById('manualQr')?.value||'').trim();if(!clean)return toast('Paste the decoded QR text first');if(scannerBusy||appDialogOpen)return;scannerBusy=true;try{const eventId=document.getElementById('scanEvent')?.value||null;const {data,error}=await supabaseClient.rpc('preview_swan_ticket',{p_qr_payload:clean,p_event_id:eventId});if(error)throw error;showScanResult(data?.result||'invalid',data||{});}catch(error){console.error('Ticket preview failed:',error);showScanResult('error',{message:'Could not check this ticket. Verify the QR text and connection.'});}finally{scannerBusy=false;}}
 function submitManualTicket(){validateTicketPayload(document.getElementById('manualQr').value);}
 let adminOrders=[];
+let adminSubscriptionPayments=[];
 async function loadAdminOrders(){
  const target=document.getElementById('adminorders');
  target.innerHTML='<p class="muted">Loading live orders…</p>';
@@ -2639,6 +2670,32 @@ function renderAdminAnalytics(){
  const statuses={paid:adminOrders.filter(o=>o.status==='paid').length,pending:adminOrders.filter(o=>o.status==='pending').length,failed:adminOrders.filter(o=>o.status==='failed').length,cancelled:adminOrders.filter(o=>o.status==='cancelled').length};
  const statusEl=document.getElementById('analyticsStatusChart');
  if(statusEl){const total=Object.values(statuses).reduce((a,b)=>a+b,0);statusEl.innerHTML=Object.entries(statuses).map(([name,n])=>'<div class="status-row"><span>'+name+'</span><b>'+n+'</b><div class="analytics-track"><i class="status-'+name+'" style="width:'+(total?n/total*100:0)+'%"></i></div></div>').join('')||'<p class="muted">No orders yet.</p>'}
+ const subscriptionPaid=(adminSubscriptionPayments||[]).filter(p=>p.status==='approved');
+ const subscriptionPending=(adminSubscriptionPayments||[]).filter(p=>p.status==='pending');
+ const subscriptionRevenue=subscriptionPaid.reduce((sum,p)=>sum+Number(p.amount||0),0);
+ const subscriptionInRange=subscriptionPaid.filter(p=>(Date.parse(p.reviewed_at||p.created_at)||0)>=cutoff);
+ const subscriptionRangeRevenue=subscriptionInRange.reduce((sum,p)=>sum+Number(p.amount||0),0);
+ const subscriptionHosts=new Set(subscriptionPaid.map(p=>p.host_id)).size;
+ put('subscriptionAnalyticsRevenue',fmt(subscriptionRangeRevenue));
+ put('subscriptionAnalyticsRevenueNote',range==='all'?'All verified subscription receipts':'Verified receipts in the last '+range+' days');
+ put('subscriptionAnalyticsTotal',fmt(subscriptionRevenue));
+ put('subscriptionAnalyticsPaid',subscriptionPaid.length.toLocaleString('en-KE'));
+ put('subscriptionAnalyticsHosts',subscriptionHosts.toLocaleString('en-KE')+' paying organiser(s)');
+ put('subscriptionAnalyticsPending',subscriptionPending.length.toLocaleString('en-KE'));
+ const subChart=document.getElementById('subscriptionAnalyticsChart');
+ if(subChart){
+  let subPoints=[];
+  if(range==='all'){
+   for(let n=11;n>=0;n--){const d=new Date(now);d.setDate(1);d.setMonth(d.getMonth()-n);const key=d.toISOString().slice(0,7);subPoints.push([key,subscriptionPaid.filter(p=>(p.reviewed_at||p.created_at||'').slice(0,7)===key).reduce((sum,p)=>sum+Number(p.amount||0),0)]);}
+  }else{
+   const span=Math.max(1,Number(range)||30);
+   for(let n=span-1;n>=0;n--){const d=new Date(now-n*86400000),key=d.toISOString().slice(0,10);subPoints.push([key,subscriptionInRange.filter(p=>(p.reviewed_at||p.created_at||'').slice(0,10)===key).reduce((sum,p)=>sum+Number(p.amount||0),0)]);}
+  }
+  const maximum=Math.max(1,...subPoints.map(point=>point[1]));
+  subChart.innerHTML=subscriptionInRange.length?'<div class="revenue-bars">'+subPoints.map((point,index)=>'<div class="revenue-bar-wrap" title="'+point[0]+': '+fmt(point[1])+'"><div class="revenue-bar" style="height:'+Math.max(point[1]>0?4:1,point[1]/maximum*100)+'%"></div><small>'+((subPoints.length<=7||index%Math.ceil(subPoints.length/7)===0||index===subPoints.length-1)?(range==='all'?point[0]:new Date(point[0]+'T00:00:00').toLocaleDateString('en-KE',{day:'numeric',month:'short'})):'')+'</small></div>').join('')+'</div><div class="chart-axis"><span>'+fmt(Math.min(...subPoints.map(point=>point[1])))+'</span><span>Peak '+fmt(maximum)+'</span></div>':'<p class="muted">No verified subscription income in this period.</p>';
+ }
+ const recent=document.getElementById('subscriptionAnalyticsRecent');
+ if(recent){const latest=[...subscriptionPaid].sort((a,b)=>(Date.parse(b.reviewed_at||b.created_at)||0)-(Date.parse(a.reviewed_at||a.created_at)||0)).slice(0,7);recent.innerHTML=latest.length?latest.map(p=>'<div class="subscription-payment-row"><div><b>'+esc(p.hosts?.business_name||'Organiser')+'</b><small>'+new Date(p.reviewed_at||p.created_at).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Nairobi'})+'</small></div><strong>'+fmt(p.amount)+'</strong></div>').join(''):'<p class="muted">No verified subscription receipts yet.</p>'}
 }
 async function renderAdmin(){
  if(!s.admin)return;
@@ -2821,9 +2878,23 @@ async function submitExistingHostApplication(){
  finally{if(button){button.disabled=false;button.textContent='Submit application for this account'}}
 }
 function hostSubscriptionIsActive(host){
- if(!host||host.subscription_status!=='active')return false;
- if(!host.subscription_due_at)return true;
+ if(!host||host.subscription_status!=='active'||!host.subscription_due_at)return false;
  const due=Date.parse(host.subscription_due_at);return Number.isFinite(due)&&due>Date.now();
+}
+function renderHostSubscriptionNotice(host){
+ const notice=document.getElementById('hostSubscriptionNotice'),text=document.getElementById('hostSubscriptionNoticeText');
+ if(!notice||!text||!host)return;
+ const active=hostSubscriptionIsActive(host),due=host.subscription_due_at?new Date(host.subscription_due_at):null;
+ const validDue=due&&Number.isFinite(due.getTime());
+ const dateLabel=validDue?due.toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'}):'';
+ const daysLeft=validDue?Math.ceil((due.getTime()-Date.now())/86400000):null;
+ const expired=host.subscription_status==='expired'||(host.subscription_status==='active'&&!active);
+ notice.classList.toggle('is-expiring',active&&daysLeft!==null&&daysLeft<=7);
+ notice.classList.toggle('is-expired',expired);
+ if(expired){text.textContent='Your subscription expired on '+(dateLabel||'the recorded expiry date')+'. Renew your subscription to publish events again.';}
+ else if(active&&validDue){text.textContent='Your subscription expires on '+dateLabel+'. '+(daysLeft<=1?'Less than one day remains.':daysLeft+' days remaining.');}
+ else if(active){text.textContent='Your subscription is marked active, but its expiry date is missing. Please contact SWAN TICKETS support before publishing.';}
+ else{text.textContent='Your organiser access is approved. Your subscription period starts when your payment is verified.';}
 }
 async function loadHostDashboard(){
  const lock=document.getElementById('hostWorkspaceLock'),content=document.getElementById('hostWorkspaceContent');if(!lock||!content)return;
@@ -2832,6 +2903,7 @@ async function loadHostDashboard(){
   const {data:userData,error:userError}=await supabaseClient.auth.getUser();if(userError||!userData.user)throw new Error('Sign in with your host account to continue.');
   const {data:host,error}=await supabaseClient.from('hosts').select('*').eq('owner_user_id',userData.user.id).maybeSingle();if(error)throw error;
   if(!host)throw new Error('Your host application is not approved yet.');if(host.status!=='approved')throw new Error('Your host access is '+host.status+'.');hostProfile=host;
+  if(!window.swanSubscriptionExpiryTimer){window.swanSubscriptionExpiryTimer=window.setInterval(()=>{if(hostProfile)renderHostSubscriptionNotice(hostProfile)},60000)}
   document.getElementById('hostWelcomeTitle').textContent=host.business_name;
   document.getElementById('hostProfileName').value=host.contact_name||'';
   document.getElementById('hostProfilePhone').value=host.contact_phone||'';
@@ -2849,7 +2921,7 @@ async function loadHostDashboard(){
   const fee=document.getElementById('hostSubscriptionFee'),duration=document.getElementById('hostSubscriptionDuration');
   if(fee)fee.textContent=money(host.subscription_fee);if(duration)duration.textContent=periodLabel+' per payment';
   const subscriptionActive=hostSubscriptionIsActive(host),subscriptionExpired=host.subscription_status==='expired'||(host.subscription_status==='active'&&!subscriptionActive);
-  document.getElementById('hostSubscriptionNoticeText').textContent=subscriptionActive?'Subscription active · '+periodLabel+' plan · Renews by '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'renewal date not set'):subscriptionExpired?'Subscription expired · Renew your '+periodLabel+' plan to publish events.':'Host access approved · '+money(host.subscription_fee)+' for '+periodLabel+'. Your events stay as drafts until payment is verified.';
+  renderHostSubscriptionNotice(host);
   if(subscriptionActive){instructions.textContent='Your '+periodLabel+' subscription is active until '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'further notice')+'.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
   else if(pendingPayment){instructions.textContent='Your payment receipt '+pendingPayment.receipt_code+' is awaiting SWAN TICKETS verification. Your '+periodLabel+' plan will start after the payment is approved.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(status)status.textContent='Submitted '+new Date(pendingPayment.created_at).toLocaleString('en-KE')+'.'}
   else{instructions.textContent=(subscriptionExpired?'Your subscription has expired. Renew your ':'Pay for your ')+periodLabel+' plan by sending '+money(host.subscription_fee)+' to Swan Tickets M-Pesa number '+(settings?.mpesa_number||'not configured yet')+'. Then enter the M-Pesa receipt code and payer phone below. Do not send ticket-sale payments to this number.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=!settings?.mpesa_number||Number(host.subscription_fee)<=0)}
@@ -3003,16 +3075,17 @@ async function loadHostManagement(){
  const [{data:apps,error:appsError},{data:hosts,error:hostsError},{data:payments,error:paymentsError},{data:settings,error:settingsError}]=await Promise.all([
   supabaseClient.from('host_applications').select('*').order('created_at',{ascending:false}),
   supabaseClient.from('hosts').select('*').order('created_at',{ascending:false}),
-  supabaseClient.from('host_subscription_payments').select('id,host_id,amount,receipt_code,payer_phone,status,created_at,hosts(business_name,contact_email)').eq('status','pending').order('created_at',{ascending:false}),
+  supabaseClient.from('host_subscription_payments').select('id,host_id,amount,receipt_code,payer_phone,status,created_at,reviewed_at,hosts(business_name,contact_email)').order('created_at',{ascending:false}),
   supabaseClient.from('platform_settings').select('mpesa_number').eq('id',1).maybeSingle()
  ]);
  if(appsError)throw appsError;if(hostsError)throw hostsError;if(paymentsError)throw paymentsError;if(settingsError)throw settingsError;
+ adminSubscriptionPayments=payments||[];const pendingPayments=adminSubscriptionPayments.filter(p=>p.status==='pending');
  const numberInput=document.getElementById('platformMpesaNumber');if(numberInput&&document.activeElement!==numberInput)numberInput.value=settings?.mpesa_number||'';
  const pending=(apps||[]).filter(a=>a.status==='pending'),badge=document.getElementById('adminHostsTabCount');if(badge)badge.textContent=pending.length;
  const setCount=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=Number(n||0).toLocaleString('en-KE')};
- setCount('adminPendingHosts',pending.length);setCount('adminApprovedHosts',(hosts||[]).filter(h=>h.status==='approved').length);setCount('adminPendingHostPayments',(payments||[]).length);
- appsEl.innerHTML=pending.length?pending.map(a=>'<article class="glass host-application-card"><div class="host-card-top"><div><span class="host-status">Awaiting review</span><h3>'+esc(a.business_name)+'</h3><p class="host-card-person">'+esc(a.contact_name)+'</p></div><span class="host-card-date">'+new Date(a.created_at).toLocaleDateString('en-KE')+'</span></div><div class="host-card-contact"><div><small>EMAIL</small><b>'+esc(a.email)+'</b></div><div><small>PHONE</small><b>'+esc(a.phone)+'</b></div><div><small>TICKET PAYMENTS</small><b>'+esc(a.mpesa_phone)+'</b></div></div><div class="host-notification-state"><small>ADMIN EMAIL</small><b>'+esc(a.notification_status==='sent'?'Sent':a.notification_status==='sending'?'Sending':a.notification_status==='failed'?'Failed — retry available':'Pending')+'</b></div>'+(a.notification_status==='sent'?'':'<button class="btn ghost small" onclick="retryHostApplicationNotification(\''+a.user_id+'\')">Retry admin email</button>')+'<div class="field"><label for="hostFee_'+a.id+'">Your subscription fee (KES)</label><input class="host-fee-input" id="hostFee_'+a.id+'" type="number" min="1" step="1" placeholder="Set amount before approval"></div><div class="field"><label for="hostPeriod_'+a.id+'">Subscription duration</label><select id="hostPeriod_'+a.id+'"><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>1 month · 30 days</option><option value="60">2 months · 60 days</option><option value="90">3 months · 90 days</option><option value="180">6 months · 180 days</option><option value="365">12 months · 365 days</option></select></div><div class="host-action-row"><button class="btn" onclick="approveHostApplication(\''+a.id+'\')">Approve organiser</button><button class="btn ghost" onclick="rejectHostApplication(\''+a.id+'\')">Decline</button></div></article>').join(''):'<div class="admin-empty-state"><b>All caught up</b><p>No host applications are waiting for review.</p></div>';
- if(paymentsEl)paymentsEl.innerHTML=(payments||[]).length?payments.map(p=>'<article class="glass host-application-card"><div class="host-card-top"><div><span class="host-status">Payment to verify</span><h3>'+esc(p.hosts?.business_name||'Host')+'</h3></div><strong class="host-payment-amount">'+money(p.amount)+'</strong></div><div class="host-card-contact"><div><small>RECEIPT CODE</small><b>'+esc(p.receipt_code)+'</b></div><div><small>PAID FROM</small><b>'+esc(p.payer_phone)+'</b></div><div><small>SUBMITTED</small><b>'+new Date(p.created_at).toLocaleString('en-KE')+'</b></div></div><div class="host-action-row"><button class="btn" onclick="approveHostSubscriptionPayment(\''+p.id+'\')">Confirm payment</button><button class="btn ghost" onclick="rejectHostSubscriptionPayment(\''+p.id+'\')">Decline receipt</button></div></article>').join(''):'<div class="admin-empty-state"><b>No payments to verify</b><p>New subscription receipts will appear here.</p></div>';
+ setCount('adminPendingHosts',pending.length);setCount('adminApprovedHosts',(hosts||[]).filter(h=>h.status==='approved').length);setCount('adminPendingHostPayments',pendingPayments.length);
+ appsEl.innerHTML=pending.length?pending.map(a=>'<article class="glass host-application-card"><div class="host-card-top"><div><span class="host-status">Awaiting review</span><h3>'+esc(a.business_name)+'</h3><p class="host-card-person">'+esc(a.contact_name)+'</p></div><span class="host-card-date">'+new Date(a.created_at).toLocaleDateString('en-KE')+'</span></div><div class="host-card-contact"><div><small>EMAIL</small><b>'+esc(a.email)+'</b></div><div><small>PHONE</small><b>'+esc(a.phone)+'</b></div><div><small>TICKET PAYMENTS</small><b>'+esc(a.mpesa_phone)+'</b></div></div><div class="host-notification-state"><small>ADMIN EMAIL</small><b>'+esc(a.notification_status==='sent'?'Sent':a.notification_status==='sending'?'Sending':a.notification_status==='failed'?'Failed — retry available':'Pending')+'</b></div>'+(a.notification_status==='sent'?'':'<button class="btn ghost small" onclick="retryHostApplicationNotification(\''+a.user_id+'\')">Retry admin email</button>')+'<div class="field"><label for="hostFee_'+a.id+'">Your subscription fee (KES)</label><input class="host-fee-input" id="hostFee_'+a.id+'" type="number" min="1" step="1" placeholder="Set amount before approval"></div><div class="field"><label for="hostPeriod_'+a.id+'">Subscription duration</label><select id="hostPeriod_'+a.id+'"><option value="1">1 day</option><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>1 month · 30 days</option><option value="60">2 months · 60 days</option><option value="90">3 months · 90 days</option><option value="180">6 months · 180 days</option><option value="365">12 months · 365 days</option></select></div><p class="muted subscription-start-hint">The subscription countdown begins after SWAN TICKETS verifies the first M-Pesa payment.</p><div class="host-action-row"><button class="btn" onclick="approveHostApplication(\''+a.id+'\')">Approve organiser</button><button class="btn ghost" onclick="rejectHostApplication(\''+a.id+'\')">Decline</button></div></article>').join(''):'<div class="admin-empty-state"><b>All caught up</b><p>No host applications are waiting for review.</p></div>';
+ if(paymentsEl)paymentsEl.innerHTML=pendingPayments.length?pendingPayments.map(p=>'<article class="glass host-application-card"><div class="host-card-top"><div><span class="host-status">Payment to verify</span><h3>'+esc(p.hosts?.business_name||'Host')+'</h3></div><strong class="host-payment-amount">'+money(p.amount)+'</strong></div><div class="host-card-contact"><div><small>RECEIPT CODE</small><b>'+esc(p.receipt_code)+'</b></div><div><small>PAID FROM</small><b>'+esc(p.payer_phone)+'</b></div><div><small>SUBMITTED</small><b>'+new Date(p.created_at).toLocaleString('en-KE')+'</b></div></div><div class="host-action-row"><button class="btn" onclick="approveHostSubscriptionPayment(\''+p.id+'\')">Confirm payment</button><button class="btn ghost" onclick="rejectHostSubscriptionPayment(\''+p.id+'\')">Decline receipt</button></div></article>').join(''):'<div class="admin-empty-state"><b>No payments to verify</b><p>New subscription receipts will appear here.</p></div>';
  directory.innerHTML=(hosts||[]).length?(hosts||[]).map(h=>{
   const app=(apps||[]).find(a=>a.user_id===h.owner_user_id&&a.status==='approved');
   const emailState=app?.approval_notification_status||'pending';
@@ -3036,7 +3109,7 @@ async function loadHostManagement(){
   if(action==='host-fee')return setHostFee(id);
   if(action==='host-period')return setHostPeriod(id,Number(button.dataset.period||30));
  };
-
+ renderAdminAnalytics();
 }
 async function retryHostApplicationNotification(userId){
  try{
@@ -3080,7 +3153,7 @@ async function approveHostApplication(id){
 async function rejectHostApplication(id){if(!confirm('Reject this host application?'))return;try{const {data,error}=await supabaseClient.rpc('admin_reject_host_application',{p_application_id:id,p_admin_notes:'Application declined by SWAN TICKETS'});if(error)throw error;await loadHostManagement();toast(data?'Application rejected.':'Application already reviewed.')}catch(e){toast('Could not reject application: '+e.message)}}
 async function setHostStatus(id,status){const action=status==='suspended'?'Suspend':status==='terminated'?'Terminate':'Reinstate';if(!confirm(action+' this host?'))return;try{const {error}=await supabaseClient.from('hosts').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadHostManagement();toast('Host status updated.')}catch(e){toast('Could not update host: '+e.message)}}
 async function setHostFee(id){const value=prompt('Enter the new subscription amount in KES:');if(value===null)return;const fee=Number(value);if(!Number.isFinite(fee)||fee<0)return toast('Enter a valid amount');try{const {error}=await supabaseClient.from('hosts').update({subscription_fee:fee,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadHostManagement();toast('Host fee updated.')}catch(e){toast('Could not update fee: '+e.message)}}
-async function setHostPeriod(id,currentPeriod){const value=prompt('Set subscription duration in days (1 to 3650). This applies to the next verified payment or renewal.', String(currentPeriod||30));if(value===null)return;const days=Number(value);if(!Number.isInteger(days)||days<1||days>3650)return toast('Enter a whole number from 1 to 3650 days.');try{const {error}=await supabaseClient.from('hosts').update({subscription_period_days:days,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadHostManagement();toast('Subscription duration updated. It will apply to the next payment or renewal.')}catch(e){toast('Could not update duration: '+e.message)}}
+async function setHostPeriod(id,currentPeriod){const value=prompt('Set subscription duration in days (1 to 3650). For an active subscription, the expiry date is recalculated from today. For an unpaid or expired plan, the new duration applies when the next payment is verified.', String(currentPeriod||30));if(value===null)return;const days=Number(value);if(!Number.isInteger(days)||days<1||days>3650)return toast('Enter a whole number from 1 to 3650 days.');try{const {data:dueAt,error}=await supabaseClient.rpc('admin_set_host_subscription_period',{p_host_id:id,p_subscription_period_days:days});if(error)throw error;await loadHostManagement();toast(dueAt?'Subscription updated. New expiry date: '+new Date(dueAt).toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'})+'.':'Duration saved. It will start when the next payment is verified.')}catch(e){toast('Could not update duration: '+e.message)}}
 
 
 async function submitHostSubscriptionPayment(){
