@@ -2666,8 +2666,10 @@ function hostFormData(){return{business_name:document.getElementById('hostBusine
 function hostDraftSave(data){try{localStorage.setItem('swanHostApplicationDraft',JSON.stringify(data))}catch{}}
 function hostDraftRead(){try{return JSON.parse(localStorage.getItem('swanHostApplicationDraft')||'null')}catch{return null}}
 async function saveHostApplication(user,data){
+ if(data){const {error:metadataError}=await supabaseClient.auth.updateUser({data:{host_application:data}});if(metadataError)console.warn('Could not refresh saved application metadata',metadataError)}
  const {data:existing,error:lookupError}=await supabaseClient.from('host_applications').select('id,status,notification_status').eq('user_id',user.id).maybeSingle();if(lookupError)throw lookupError;
  if(existing){
+  localStorage.removeItem('swanHostApplicationDraft');
   if(existing.status==='pending')try{await supabaseClient.functions.invoke('notify-host-application-signup',{body:{user_id:user.id}})}catch(e){console.warn('Admin application notification is pending retry',e)}
   hostStatus(existing.status==='pending'?'Your application is safely recorded and is being reviewed.':existing.status==='approved'?'Your application is approved. Sign in to open your host dashboard.':'Your previous application was not approved. Please contact SWAN TICKETS support.');
   return existing;
