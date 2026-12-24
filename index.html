@@ -3300,5 +3300,5 @@ async function hostUpdateProfile(){
 }
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')showHostPasswordRecovery();if(event==='SIGNED_OUT')clearPublicSearchInputs()});
 // Supabase consumes the recovery token from the link and emits PASSWORD_RECOVERY; this URL check also restores the form on a direct recovery-page reload.
-(function restorePasswordRecoveryRoute(){const params=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.replace(/^#/,' '));if(params.get('type')==='recovery'||hash.get('type')==='recovery')showHostPasswordRecovery()})();
+(function restorePasswordRecoveryRoute(){const params=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.replace(/^#/,''));if(params.get('type')==='recovery'||hash.get('type')==='recovery')showHostPasswordRecovery()})();
 </script></body></html>
