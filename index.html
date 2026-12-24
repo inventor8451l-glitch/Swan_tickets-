@@ -1874,6 +1874,7 @@ body.admin-mode .screen#admin .field input:focus,body.admin-mode .screen#hostApp
     <div class="field"><label for="hostMpesaPhone">M-Pesa number for ticket payments</label><input id="hostMpesaPhone" type="tel" placeholder="07XX XXX XXX"></div>
     <input id="hostBusinessType" type="hidden" value="Events"><input id="hostSocial" type="hidden" value=""><input id="hostAbout" type="hidden" value="">
     <button class="btn full auth-submit" id="hostApplyBtn" onclick="hostRegister()">Create host account</button>
+    <button class="btn full auth-submit" id="hostExistingApplicationBtn" style="display:none" type="button" onclick="submitExistingHostApplication()">Submit application for this account</button>
     <p class="auth-footnote">Every organiser is reviewed by SWAN TICKETS before their dashboard is activated.</p>
    </div>
    <div id="hostLoginPanel" class="auth-form" style="display:none">
@@ -2729,9 +2730,40 @@ async function hostSignIn(){
  const button=document.getElementById('hostLoginBtn'),email=document.getElementById('hostLoginEmail').value.trim().toLowerCase(),password=document.getElementById('hostLoginPassword').value;
  if(!email||!password)return hostStatus('Enter your registered email and password.');
  if(button)button.textContent='Signing in…';setHostAuthLoading(true,'Verifying your host account…');
- try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;const draft=hostDraftRead();if(draft&&draft.email===email)await saveHostApplication(data.user,draft);const {data:app,error:appError}=await supabaseClient.from('host_applications').select('id,status').eq('user_id',data.user.id).maybeSingle();if(appError)throw appError;if(!app){await supabaseClient.auth.signOut();throw new Error('No host application was found for this account.')}if(app.status==='pending'){hostStatus('Your application is still under review. We will email you after a decision.');await supabaseClient.auth.signOut();return}if(app.status==='rejected'){hostStatus('Your application was not approved. Please contact SWAN TICKETS support.');await supabaseClient.auth.signOut();return}await loadHostDashboard()}
- catch(e){hostStatus(e.message||'Host sign-in failed.')}
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
+  const draft=hostDraftRead();if(draft&&draft.email===email)await saveHostApplication(data.user,draft);
+  const {data:app,error:appError}=await supabaseClient.from('host_applications').select('id,status').eq('user_id',data.user.id).maybeSingle();if(appError)throw appError;
+  if(!app){
+   showHostAuth('signup');
+   document.getElementById('hostRegEmail').value=data.user.email||email;
+   document.getElementById('hostRegEmail').readOnly=true;
+   const passwordField=document.getElementById('hostRegPassword')?.closest('.field');if(passwordField)passwordField.style.display='none';
+   const registerBtn=document.getElementById('hostApplyBtn');if(registerBtn)registerBtn.style.display='none';
+   const existingBtn=document.getElementById('hostExistingApplicationBtn');if(existingBtn)existingBtn.style.display='block';
+   hostStatus('Your account already exists, but its application was not saved. Complete the details below and submit them to SWAN TICKETS without creating another account.');
+   return;
+  }
+  if(app.status==='pending'){hostStatus('Your application is still under review. We will email you after a decision.');await supabaseClient.auth.signOut();return}
+  if(app.status==='rejected'){hostStatus('Your application was not approved. Please contact SWAN TICKETS support.');await supabaseClient.auth.signOut();return}
+  await loadHostDashboard();
+ }catch(e){hostStatus(e.message||'Host sign-in failed.')}
  finally{setHostAuthLoading(false);if(button)button.textContent='Log in securely'}
+}
+async function submitExistingHostApplication(){
+ const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user)return hostStatus('Please log in to the existing account first.');
+ const data=hostFormData();
+ if(!data.business_name||!data.contact_name||!data.phone||!data.mpesa_phone||!data.business_type)return hostStatus('Please complete all required application details.');
+ if(data.email.toLowerCase()!==(user.email||'').toLowerCase())return hostStatus('The application email must match the account you are signed in with.');
+ const button=document.getElementById('hostExistingApplicationBtn');if(button){button.disabled=true;button.textContent='Submitting application…'}
+ try{
+  await saveHostApplication(user,data);
+  await supabaseClient.auth.signOut();
+  showHostAuth('login');
+  document.getElementById('hostLoginEmail').value=user.email||data.email;
+  hostStatus('Your application has been submitted under your existing account. SWAN TICKETS will review it.');
+ }catch(e){hostStatus('Could not submit your application: '+(e.message||'Please try again.'))}
+ finally{if(button){button.disabled=false;button.textContent='Submit application for this account'}}
 }
 function hostSubscriptionIsActive(host){
  if(!host||host.subscription_status!=='active')return false;
