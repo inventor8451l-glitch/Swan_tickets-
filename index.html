@@ -1874,12 +1874,11 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <div class="field"><label for="hostContactName">Your name</label><input id="hostContactName" maxlength="120" autocomplete="name" placeholder="Full name"></div>
     <div class="field"><label for="hostRegEmail">Email address</label><input id="hostRegEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
     <div class="field"><label for="hostRegPassword">Create password</label><input id="hostRegPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div>
-    <div class="field"><label for="hostPhone">Contact phone</label><input id="hostPhone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
-    <div class="field"><label for="hostMpesaPhone">M-Pesa number for ticket payments</label><input id="hostMpesaPhone" type="tel" placeholder="07XX XXX XXX"></div>
+    <div class="field"><label for="hostPhone">Contact phone</label><input id="hostPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
+    <div class="field"><label for="hostMpesaPhone">M-Pesa number for ticket payments</label><input id="hostMpesaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
     <input id="hostBusinessType" type="hidden" value="Events"><input id="hostSocial" type="hidden" value=""><input id="hostAbout" type="hidden" value="">
-    <button class="btn full auth-submit" id="hostApplyBtn" onclick="hostRegister()">Create host account</button>
-    <button class="btn full auth-submit" id="hostExistingApplicationBtn" style="display:none" type="button" onclick="submitExistingHostApplication()">Submit application for this account</button>
-    <p class="auth-footnote">Every organiser is reviewed by SWAN TICKETS before their dashboard is activated.</p>
+    <button class="btn full auth-submit" id="hostApplyBtn" type="button" onclick="hostRegister()">Create host account</button>
+    <p class="auth-footnote">Create your account once. The email confirmation verifies your email address only — it is not an application review. Your organiser tools unlock after your SWAN TICKETS subscription payment is confirmed.</p>
    </div>
    <div id="hostLoginPanel" class="auth-form" style="display:none">
     <div class="field"><label for="hostLoginEmail">Email address</label><input id="hostLoginEmail" type="email" autocomplete="username" placeholder="you@example.com"></div>
@@ -1936,6 +1935,8 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <div class="host-metrics">
      <div class="glass stat"><span>My events</span><b id="hostStatEvents">0</b></div>
      <div class="glass stat"><span>Tickets sold</span><b id="hostStatTickets">0</b></div>
+     <div class="glass stat"><span>Tickets remaining</span><b id="hostStatRemaining">0</b></div>
+     <div class="glass stat"><span>Unique event views</span><b id="hostStatViews">0</b></div>
      <div class="glass stat"><span>Paid orders</span><b id="hostStatOrders">0</b></div>
      <div class="glass stat"><span>Sales received</span><b id="hostStatSales">KES 0</b></div>
     </div>
@@ -1948,18 +1949,20 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <div id="hostEventsList"></div>
    </section>
    <section id="hostCreateView" class="host-view" style="display:none">
-    <div class="host-main-heading"><div><div class="eyebrow">EVENT SETUP</div><h2>Create an event</h2><p class="muted">Add the event information and a ticket category.</p></div></div>
+    <div class="host-main-heading"><div><div class="eyebrow">EVENT SETUP</div><h2>Create an event</h2><p class="muted">Set the event details once, then add every ticket category for that same event.</p></div></div>
     <div class="glass host-panel">
-     <div class="field"><label for="hostEventTitle">Event name</label><input id="hostEventTitle" maxlength="120"></div>
+     <div class="field"><label for="hostEventTitle">Event name</label><input id="hostEventTitle" maxlength="120" required></div>
      <div class="field"><label for="hostEventCategory">Category</label><select id="hostEventCategory"><option>Music</option><option>Food</option><option>Sports</option><option>Nightlife</option><option>Culture</option><option>Business</option><option>Other</option></select></div>
-     <div class="field"><label for="hostEventVenue">Venue and town</label><input id="hostEventVenue"></div>
-     <div class="host-form-grid"><div class="field"><label for="hostEventDate">Event date</label><input id="hostEventDate" type="date" required></div><div class="field"><label for="hostEventTime">Start time</label><input id="hostEventTime" type="time" value="19:00" required></div><div class="field"><label for="hostEventEndDate">Ends on <span class="muted">(optional)</span></label><input id="hostEventEndDate" type="date"><small class="muted">Leave blank for the same day.</small></div><div class="field"><label for="hostEventEndTime">End time</label><input id="hostEventEndTime" type="time" value="23:59" required></div></div>
-     <div class="field"><label for="hostEventPhone">Organiser phone shown to ticket buyers</label><input id="hostEventPhone" type="tel" placeholder="+254 7XX XXX XXX"></div>
-     <div class="field"><label for="hostEventPoster">Event poster</label><input id="hostEventPoster" type="file" accept="image/jpeg,image/png"></div>
-     <div class="host-form-grid"><div class="field"><label for="hostTicketName">Ticket category</label><select id="hostTicketName" required><option value="Regular" selected>Regular</option><option value="Early Bird">Early Bird</option><option value="VIP">VIP</option><option value="VVIP">VVIP</option><option value="Student">Student</option><option value="Group Pass">Group Pass</option><option value="Family Pass">Family Pass</option><option value="General Admission">General Admission</option></select><small class="muted">Choose one of the SWAN TICKETS categories.</small></div><div class="field"><label for="hostTicketPrice">Ticket price (KES)</label><input id="hostTicketPrice" type="number" min="0" step="1"></div><div class="field"><label for="hostTicketQty">Available tickets</label><input id="hostTicketQty" type="number" min="1" step="1"></div></div>
+     <div class="field"><label for="hostEventVenue">Venue and town</label><input id="hostEventVenue" required></div>
+     <div class="host-form-grid"><div class="field"><label for="hostEventDate">Event date</label><input id="hostEventDate" type="date" required></div><div class="field"><label for="hostEventTime">Start time</label><input id="hostEventTime" type="time" value="19:00" required></div><div class="field"><label for="hostEventEndDate">Ends on <span class="muted">(optional)</span></label><input id="hostEventEndDate" type="date"><small class="muted">For multi-day events, choose the final date.</small></div><div class="field"><label for="hostEventEndTime">End time</label><input id="hostEventEndTime" type="time" value="23:59" required></div></div>
+     <div class="field"><label for="hostEventPhone">Organiser phone shown to ticket buyers</label><input id="hostEventPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
+     <div class="field"><label for="hostEventPoster">Event poster</label><input id="hostEventPoster" type="file" accept="image/jpeg,image/png" onchange="previewHostPoster()"><small class="muted">Choose a JPG or PNG. A preview will appear here before you save.</small></div>
+     <div id="hostEventPosterPreview" class="host-poster-preview" hidden><img id="hostEventPosterPreviewImage" alt="Selected event poster preview"><div><b>Poster selected</b><span id="hostEventPosterPreviewName"></span></div><button type="button" class="btn ghost small" onclick="clearHostPosterPreview()">Remove</button></div>
+     <div class="host-ticket-types-heading"><div><div class="eyebrow">TICKET OPTIONS</div><h3>Ticket categories</h3><p class="muted">Add more than one type without creating a second event.</p></div><button type="button" class="btn ghost small" onclick="addHostTicketTypeRow()">＋ Add type</button></div>
+     <div id="hostTicketTypeRows"></div>
      <div class="field"><label for="hostEventDescription">Description</label><textarea id="hostEventDescription" rows="4"></textarea></div>
      <button class="btn full" id="hostCreateEventBtn" type="button" onclick="hostCreateEvent()">Save event</button>
-     <p class="muted">Events are saved as drafts while your subscription is awaiting payment. They become publishable after the payment is verified.</p>
+     <p class="muted">Only hosts with a verified active subscription can publish events. The event and all its ticket categories are saved together.</p>
     </div>
    </section>
    <section id="hostOrdersView" class="host-view" style="display:none">
@@ -1986,7 +1989,7 @@ html,body{min-height:100%;overflow-x:hidden!important}
      <div class="host-subscription-summary"><span>Subscription fee</span><strong id="hostSubscriptionFee">KES 0</strong><small id="hostSubscriptionDuration">30-day period</small></div>
      <p id="hostSubscriptionInstructions" class="muted">Loading payment instructions…</p>
      <div class="field"><label for="hostSubscriptionReceipt">M-Pesa receipt code</label><input id="hostSubscriptionReceipt" maxlength="40" placeholder="e.g. QAB12XYZ"></div>
-     <div class="field"><label for="hostSubscriptionPhone">Phone number used to pay</label><input id="hostSubscriptionPhone" type="tel" placeholder="+254 7XX XXX XXX"></div>
+     <div class="field"><label for="hostSubscriptionPhone">Phone number used to pay</label><input id="hostSubscriptionPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX"></div>
      <button class="btn full" id="hostSubscriptionSubmitBtn" type="button" onclick="submitHostSubscriptionPayment()">Submit subscription payment</button>
      <p id="hostSubscriptionPaymentStatus" class="muted" aria-live="polite"></p>
     </div>
@@ -1997,8 +2000,8 @@ html,body{min-height:100%;overflow-x:hidden!important}
      <div class="host-profile-photo-row"><span class="host-avatar host-avatar-profile"><img id="hostProfileAvatarPreview" alt="Profile preview" style="display:none"><span id="hostProfileAvatarFallback">S</span></span><div><b>Profile photo</b><p class="muted">Optional. A square JPG or PNG image works best.</p></div></div>
      <div class="field"><label for="hostProfileAvatarFile">Upload profile photo</label><input id="hostProfileAvatarFile" type="file" accept="image/jpeg,image/png" onchange="previewHostAvatar()"></div>
      <div class="field"><label for="hostProfileName">Contact name</label><input id="hostProfileName" maxlength="120"></div>
-     <div class="field"><label for="hostProfilePhone">Event contact phone</label><input id="hostProfilePhone" type="tel"></div>
-     <div class="field"><label for="hostProfileMpesa">Ticket payment M-Pesa number</label><input id="hostProfileMpesa" type="tel"></div>
+     <div class="field"><label for="hostProfilePhone">Event contact phone</label><input id="hostProfilePhone" type="tel" inputmode="tel" autocomplete="tel"></div>
+     <div class="field"><label for="hostProfileMpesa">Ticket payment M-Pesa number</label><input id="hostProfileMpesa" type="tel" inputmode="tel" autocomplete="tel"></div>
      <button class="btn full" type="button" onclick="hostUpdateProfile()">Save profile</button>
      <p class="muted">Your event contact phone is shown to ticket buyers. Your M-Pesa number is the payment destination for ticket sales.</p>
     </div>
@@ -2135,6 +2138,28 @@ function eventExpiryMs(startsAt,endsAt){
  const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).format(start);
  return new Date(localDate+'T23:59:59+03:00').getTime();
 }
+function normalizeKenyanPhone(value){
+ const digits=String(value??'').replace(/\D/g,'');
+ if(/^254[17]\d{8}$/.test(digits))return '0'+digits.slice(3);
+ if(/^0[17]\d{8}$/.test(digits))return digits;
+ if(/^[17]\d{8}$/.test(digits))return '0'+digits;
+ return null;
+}
+function phoneTelHref(value){const phone=normalizeKenyanPhone(value);return phone?'+254'+phone.slice(1):''}
+let swanVisitorHashPromise=null;
+async function getSwanVisitorHash(){
+ if(swanVisitorHashPromise)return swanVisitorHashPromise;
+ swanVisitorHashPromise=(async()=>{
+  let visitor='';try{visitor=localStorage.getItem('swanUniqueVisitorId')||''}catch{}
+  if(!visitor){visitor=crypto.randomUUID();try{localStorage.setItem('swanUniqueVisitorId',visitor)}catch{}}
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(visitor));
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+ })().catch(error=>{swanVisitorHashPromise=null;throw error});
+ return swanVisitorHashPromise;
+}
+async function recordUniqueEventView(eventId){
+ try{const hash=await getSwanVisitorHash();const {error}=await supabaseClient.rpc('record_event_view',{p_event_id:eventId,p_visitor_hash:hash});if(error)console.warn('Event view not recorded:',error.message)}catch(error){console.warn('Event view tracking unavailable:',error.message)}
+}
 async function loadEvents(){
  try{
   const {data:rows,error}=await supabaseClient.from('events')
@@ -2145,19 +2170,27 @@ async function loadEvents(){
   s.events=(rows||[]).map(r=>{
    const d=new Date(r.starts_at),startsAt=d.getTime(),expiresAt=eventExpiryMs(r.starts_at,r.ends_at);
    const tickets=(r.ticket_types||[]).filter(t=>t.is_active).map(t=>({id:t.id,name:t.name,price:Number(t.price),qty:Math.max(0,Number(t.total_quantity)-Number(t.sold_quantity)-Number(t.reserved_quantity))}));
-   return{id:r.id,slug:r.slug||'',title:r.title,category:r.category||'Events',venue:r.venue||r.city||'',date:Number.isNaN(startsAt)?'':d.toISOString().slice(0,10),time:Number.isNaN(startsAt)?'':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}),startsAt,endsAt:r.ends_at||null,expiresAt,image:r.image_url||'',images:Array.isArray(r.gallery_images)&&r.gallery_images.length?r.gallery_images:(r.image_url?[r.image_url]:[]),description:r.description||'',contactPhone:r.host_contact_phone||'',hostBusiness:r.host_business_name||'',tickets};
+   return{id:r.id,slug:r.slug||'',title:r.title,category:r.category||'Events',venue:r.venue||r.city||'',date:Number.isNaN(startsAt)?'':d.toISOString().slice(0,10),time:Number.isNaN(startsAt)?'':d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}),startsAt,endsAt:r.ends_at||null,expiresAt,image:r.image_url||'',images:Array.isArray(r.gallery_images)&&r.gallery_images.length?r.gallery_images:(r.image_url?[r.image_url]:[]),description:r.description||'',contactPhone:normalizeKenyanPhone(r.host_contact_phone)||r.host_contact_phone||'',hostBusiness:r.host_business_name||'',tickets};
   }).filter(e=>Number.isFinite(e.expiresAt)&&e.expiresAt>now&&e.tickets.length);
   refreshFeaturedRandom();renderEvents();badge();
   const requestedSlug=new URLSearchParams(location.search).get('event');
   if(requestedSlug){const requestedEvent=s.events.find(e=>e.slug===requestedSlug||e.id===requestedSlug);if(requestedEvent)openEvent(requestedEvent.id)}
   return true;
  }catch(err){console.error(err);s.events=[];refreshFeaturedRandom();renderEvents();toast('Could not load published events: '+(err.message||'connection error'));return false}
-}function isEventSoldOut(e){return !e?.tickets?.length||e.tickets.every(t=>Number(t.qty)<=0)}function card(e){const soldOut=isEventSoldOut(e);return `<article class="card ${soldOut?'sold-out-card':''}" role="link" tabindex="0" aria-label="${soldOut?'Sold out: ':'View event: '}${esc(e.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEvent('${e.id}')} " onclick="openEvent('${e.id}')"><div class="poster" style="background-image:url('${esc(e.image)}')"><span class="tag">${esc(e.category.toUpperCase())}</span>${soldOut?'<span class="sold-out-label">SOLD OUT</span>':''}</div><div class="info"><h3>${esc(e.title)}</h3><div class="meta">◷ ${date(e.date)} · ${esc(e.time||'Time TBA')}</div><div class="meta">⌖ ${esc(e.venue)}</div><div class="row" style="margin-top:10px"><span class="price">${soldOut?'Tickets unavailable':'From '+money(Math.min(...e.tickets.map(t=>t.price)))}</span><a class="round" href="/event.html?slug=${encodeURIComponent(e.slug||e.id)}" aria-label="Open ${esc(e.title)} event page" onclick="event.stopPropagation()">↗</a></div></div></article>`}const cats=['All','Music','Food','Sports','Nightlife','Culture'];function makeChips(){['homechips','eventchips'].forEach(id=>document.getElementById(id).innerHTML=cats.map(c=>`<button class="chip ${s.filter===c?'active':''}" onclick="filter('${c}')">${c==='All'?'All events':c}</button>`).join(''))}function filter(c){s.filter=c;makeChips();renderEvents();renderHome()}let featuredIndex=0,featuredOrder=[],featuredTimer=null;const FEATURED_INTERVAL=3500;function shuffleEvents(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function stopFeaturedTimer(){if(featuredTimer){clearInterval(featuredTimer);featuredTimer=null}}function startFeaturedTimer(){stopFeaturedTimer();if(document.hidden||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||featuredOrder.length<2)return;featuredTimer=setInterval(()=>moveFeatured(1,true),FEATURED_INTERVAL)}function renderHome(){const homeItems=s.events.filter(e=>s.filter==='All'||e.category===s.filter);const homeGrid=document.getElementById('homeEventGrid'),trendGrid=document.getElementById('trendingEventGrid');if(homeGrid)homeGrid.innerHTML=homeItems.length?homeItems.slice(0,4).map(card).join(''):'<div class="glass empty" style="grid-column:1/-1"><p class="muted">No upcoming events in this category.</p></div>';renderTrendingWheel(homeItems);const host=document.getElementById('featuredCarousel'),dots=document.getElementById('featuredDots');if(!host||!dots)return;const events=featuredOrder.filter(e=>s.events.some(x=>x.id===e.id));if(!events.length){featuredOrder=[];stopFeaturedTimer();host.classList.add('is-empty');host.innerHTML='<div class="featured-empty"><div class="eyebrow">Featured events</div><h3 style="margin:8px 0">Your next great moment starts here</h3><p class="muted">New events will appear here when the organiser publishes them.</p><button class="btn small" onclick="go(\'events\')">Explore events</button></div>';dots.innerHTML='';return}host.classList.remove('is-empty');featuredIndex=((featuredIndex%events.length)+events.length)%events.length;host.innerHTML=events.map((e,i)=>{const soldOut=isEventSoldOut(e);return `<article class="featured-slide ${i===featuredIndex?'active':''} ${soldOut?'sold-out-slide':''}" style="background-image:url('${esc(e.image)}')" onclick="openEvent('${e.id}')" role="button" tabindex="0" aria-label="${soldOut?'Sold out: ':'View '}${esc(e.title)}"><div class="featured-content">${soldOut?'<span class="sold-out-label">SOLD OUT</span>':''}<div class="eyebrow">Featured experience · ${esc(e.category)}</div><h3>${esc(e.title)}</h3><div class="featured-meta"><span>⌖ ${esc((e.venue||'').split(',')[0])}</span><span>▦ ${date(e.date)}</span></div><button class="btn small" ${soldOut?'disabled':''} onclick="event.stopPropagation();openEvent('${e.id}')">${soldOut?'Sold out':'View event ↗'}</button></div></article>`}).join('')+(events.length>1?`<button class="featured-ctrl prev" onclick="event.stopPropagation();moveFeatured(-1)" aria-label="Previous featured event">‹</button><button class="featured-ctrl next" onclick="event.stopPropagation();moveFeatured(1)" aria-label="Next featured event">›</button><div class="featured-counter">${events.map((e,i)=>`<span class="${i===featuredIndex?'active':''}"></span>`).join('')}</div>`:'');dots.innerHTML=events.length>1?events.map((e,i)=>`<button class="${i===featuredIndex?'active':''}" onclick="setFeatured(${i})" aria-label="Show featured event ${i+1}"></button>`).join(''):'';startFeaturedTimer()}function moveFeatured(delta,automatic=false){const n=featuredOrder.filter(e=>s.events.some(x=>x.id===e.id)).length;if(n<2)return;featuredIndex=(featuredIndex+delta+n)%n;renderHome();if(!automatic)startFeaturedTimer()}function setFeatured(i){featuredIndex=i;renderHome();startFeaturedTimer()}function refreshFeaturedRandom(){featuredOrder=shuffleEvents(s.events).slice(0,5);featuredIndex=0;renderHome()}function renderEvents(){let q=(document.getElementById('search')?.value||'').toLowerCase();let es=s.events.filter(e=>(s.filter==='All'||e.category===s.filter)&&(`${e.title} ${e.venue} ${e.category}`.toLowerCase().includes(q)));document.getElementById('eventgrid').innerHTML=es.length?es.map(card).join(''):'<div class="glass empty" style="grid-column:1/-1"><h3>No events available yet</h3><p class="muted">Check back when new events are published.</p></div>';document.getElementById('count').textContent=es.length+' events';makeChips()}function openEvent(id){
+}function isEventSoldOut(e){return !e?.tickets?.length||e.tickets.every(t=>Number(t.qty)<=0)}function card(e){
+ const soldOut=isEventSoldOut(e),live=e.startsAt<=Date.now()&&e.expiresAt>Date.now();
+ return `<article class="card ${soldOut?'sold-out-card':''}" role="link" tabindex="0" aria-label="${soldOut?'Sold out: ':'View event: '}${esc(e.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEvent('${e.id}')}" onclick="openEvent('${e.id}')">
+ <div class="poster" style="background-image:url('${esc(e.image)}')"><span class="tag">${esc(e.category.toUpperCase())}</span>${live?'<span class="event-live-label">LIVE NOW</span>':''}${soldOut?'<span class="sold-out-label">SOLD OUT</span>':''}</div>
+ <div class="info"><h3>${esc(e.title)}</h3><div class="meta">◷ ${date(e.date)} · ${esc(e.time||'Time TBA')}</div><div class="meta">⌖ ${esc(e.venue)}</div>${live?'<div class="event-live-note">In progress · Ticket sales close at the event end time</div>':''}
+ <div class="row" style="margin-top:10px"><span class="price">${soldOut?'Tickets unavailable':'From '+money(Math.min(...e.tickets.map(t=>t.price)))}</span><a class="round" href="/event.html?slug=${encodeURIComponent(e.slug||e.id)}" aria-label="Open ${esc(e.title)} event page" onclick="event.stopPropagation()">↗</a></div></div></article>`;
+}
+const soldOut=isEventSoldOut(e);return `<article class="card ${soldOut?'sold-out-card':''}" role="link" tabindex="0" aria-label="${soldOut?'Sold out: ':'View event: '}${esc(e.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEvent('${e.id}')} " onclick="openEvent('${e.id}')"><div class="poster" style="background-image:url('${esc(e.image)}')"><span class="tag">${esc(e.category.toUpperCase())}</span>${soldOut?'<span class="sold-out-label">SOLD OUT</span>':''}</div><div class="info"><h3>${esc(e.title)}</h3><div class="meta">◷ ${date(e.date)} · ${esc(e.time||'Time TBA')}</div><div class="meta">⌖ ${esc(e.venue)}</div><div class="row" style="margin-top:10px"><span class="price">${soldOut?'Tickets unavailable':'From '+money(Math.min(...e.tickets.map(t=>t.price)))}</span><a class="round" href="/event.html?slug=${encodeURIComponent(e.slug||e.id)}" aria-label="Open ${esc(e.title)} event page" onclick="event.stopPropagation()">↗</a></div></div></article>`}const cats=['All','Music','Food','Sports','Nightlife','Culture'];function makeChips(){['homechips','eventchips'].forEach(id=>document.getElementById(id).innerHTML=cats.map(c=>`<button class="chip ${s.filter===c?'active':''}" onclick="filter('${c}')">${c==='All'?'All events':c}</button>`).join(''))}function filter(c){s.filter=c;makeChips();renderEvents();renderHome()}let featuredIndex=0,featuredOrder=[],featuredTimer=null;const FEATURED_INTERVAL=3500;function shuffleEvents(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function stopFeaturedTimer(){if(featuredTimer){clearInterval(featuredTimer);featuredTimer=null}}function startFeaturedTimer(){stopFeaturedTimer();if(document.hidden||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||featuredOrder.length<2)return;featuredTimer=setInterval(()=>moveFeatured(1,true),FEATURED_INTERVAL)}function renderHome(){const homeItems=s.events.filter(e=>s.filter==='All'||e.category===s.filter);const homeGrid=document.getElementById('homeEventGrid'),trendGrid=document.getElementById('trendingEventGrid');if(homeGrid)homeGrid.innerHTML=homeItems.length?homeItems.slice(0,4).map(card).join(''):'<div class="glass empty" style="grid-column:1/-1"><p class="muted">No upcoming events in this category.</p></div>';renderTrendingWheel(homeItems);const host=document.getElementById('featuredCarousel'),dots=document.getElementById('featuredDots');if(!host||!dots)return;const events=featuredOrder.filter(e=>s.events.some(x=>x.id===e.id));if(!events.length){featuredOrder=[];stopFeaturedTimer();host.classList.add('is-empty');host.innerHTML='<div class="featured-empty"><div class="eyebrow">Featured events</div><h3 style="margin:8px 0">Your next great moment starts here</h3><p class="muted">New events will appear here when the organiser publishes them.</p><button class="btn small" onclick="go(\'events\')">Explore events</button></div>';dots.innerHTML='';return}host.classList.remove('is-empty');featuredIndex=((featuredIndex%events.length)+events.length)%events.length;host.innerHTML=events.map((e,i)=>{const soldOut=isEventSoldOut(e);return `<article class="featured-slide ${i===featuredIndex?'active':''} ${soldOut?'sold-out-slide':''}" style="background-image:url('${esc(e.image)}')" onclick="openEvent('${e.id}')" role="button" tabindex="0" aria-label="${soldOut?'Sold out: ':'View '}${esc(e.title)}"><div class="featured-content">${soldOut?'<span class="sold-out-label">SOLD OUT</span>':''}<div class="eyebrow">Featured experience · ${esc(e.category)}</div><h3>${esc(e.title)}</h3><div class="featured-meta"><span>⌖ ${esc((e.venue||'').split(',')[0])}</span><span>▦ ${date(e.date)}</span></div><button class="btn small" ${soldOut?'disabled':''} onclick="event.stopPropagation();openEvent('${e.id}')">${soldOut?'Sold out':'View event ↗'}</button></div></article>`}).join('')+(events.length>1?`<button class="featured-ctrl prev" onclick="event.stopPropagation();moveFeatured(-1)" aria-label="Previous featured event">‹</button><button class="featured-ctrl next" onclick="event.stopPropagation();moveFeatured(1)" aria-label="Next featured event">›</button><div class="featured-counter">${events.map((e,i)=>`<span class="${i===featuredIndex?'active':''}"></span>`).join('')}</div>`:'');dots.innerHTML=events.length>1?events.map((e,i)=>`<button class="${i===featuredIndex?'active':''}" onclick="setFeatured(${i})" aria-label="Show featured event ${i+1}"></button>`).join(''):'';startFeaturedTimer()}function moveFeatured(delta,automatic=false){const n=featuredOrder.filter(e=>s.events.some(x=>x.id===e.id)).length;if(n<2)return;featuredIndex=(featuredIndex+delta+n)%n;renderHome();if(!automatic)startFeaturedTimer()}function setFeatured(i){featuredIndex=i;renderHome();startFeaturedTimer()}function refreshFeaturedRandom(){featuredOrder=shuffleEvents(s.events).slice(0,5);featuredIndex=0;renderHome()}function renderEvents(){let q=(document.getElementById('search')?.value||'').toLowerCase();let es=s.events.filter(e=>(s.filter==='All'||e.category===s.filter)&&(`${e.title} ${e.venue} ${e.category}`.toLowerCase().includes(q)));document.getElementById('eventgrid').innerHTML=es.length?es.map(card).join(''):'<div class="glass empty" style="grid-column:1/-1"><h3>No events available yet</h3><p class="muted">Check back when new events are published.</p></div>';document.getElementById('count').textContent=es.length+' events';makeChips()}function openEvent(id){
  s.active=id;
  const e=s.events.find(x=>x.id===id);
  if(!e)return;
+ recordUniqueEventView(e.id);
  const soldOut=isEventSoldOut(e);
- document.getElementById('detailbody').innerHTML=`<div class="detailposter ${soldOut?'sold-out-detail':''}" style="background-image:url('${esc(e.image)}')"><div class="detailtitle"><div class="eyebrow">${esc(e.category)} · ${date(e.date)}</div><h1>${esc(e.title)}</h1><div class="meta">⌖ ${esc(e.venue)} · ◷ ${esc(e.time||'Time TBA')}</div>${soldOut?'<span class="sold-out-label detail-sold-out-label">SOLD OUT</span>':''}</div></div><p style="font-size:13px;color:#d4ded5">${esc(e.description)}</p>${e.contactPhone?'<div class="glass host-contact-card" style="padding:14px;margin:14px 0"><div class="eyebrow">Event organiser</div><b>'+esc(e.hostBusiness||'Event organiser')+'</b><p class="muted">For event-specific questions, contact the organiser directly.</p><a class="btn ghost full" href="tel:'+esc(e.contactPhone.replace(/[^0-9+]/g,''))+'">Call organiser · '+esc(e.contactPhone)+'</a></div>':''}${e.images&&e.images.length>1?`<div class="gallery-strip">${e.images.slice(1).map(src=>`<img src="${src}" alt="Event gallery image">`).join('')}</div>`:''}<div class="section"><div><div class="eyebrow">Choose your access</div><h2>Tickets</h2></div></div>${e.tickets.map((t,i)=>{const typeSoldOut=Number(t.qty)<=0;return `<div class="glass ticketopt ${typeSoldOut?'sold-out-ticket':''}"><div class="desc"><h3>${esc(t.name)}</h3><p>${typeSoldOut?'SOLD OUT':Number(t.qty)+' remaining'}</p><b class="price">${money(t.price)}</b></div><div class="qty"><button ${typeSoldOut?'disabled':''} onclick="qty('${e.id}',${i},-1)">−</button><span id="q-${e.id}-${i}">${chosen[e.id+'-'+i]||0}</span><button ${typeSoldOut?'disabled':''} onclick="qty('${e.id}',${i},1)">+</button></div></div>`}).join('')}${soldOut?'<div class="sold-out-notice"><strong>SOLD OUT</strong><span>All tickets for this event have been taken. There is nothing to purchase.</span></div>':`<div class="glass" style="padding:13px;margin-top:13px"><div class="row" style="margin-bottom:10px"><span class="muted">Selected total</span><b id="detailtotal" class="price">${money(0)}</b></div><button class="btn full" onclick="addCart('${e.id}')">Add to cart →</button></div>`}`;
+ document.getElementById('detailbody').innerHTML=`<div class="detailposter ${soldOut?'sold-out-detail':''}" style="background-image:url('${esc(e.image)}')"><div class="detailtitle"><div class="eyebrow">${esc(e.category)} · ${date(e.date)}</div><h1>${esc(e.title)}</h1><div class="meta">⌖ ${esc(e.venue)} · ◷ ${esc(e.time||'Time TBA')}</div>${soldOut?'<span class="sold-out-label detail-sold-out-label">SOLD OUT</span>':''}</div></div><p style="font-size:13px;color:#d4ded5">${esc(e.description)}</p>${e.contactPhone?'<div class="glass host-contact-card" style="padding:14px;margin:14px 0"><div class="eyebrow">Event organiser</div><b>'+esc(e.hostBusiness||'Event organiser')+'</b><p class="muted">For event-specific questions, contact the organiser directly.</p><a class="btn ghost full host-contact-action" href="tel:'+esc(phoneTelHref(e.contactPhone))+'">Call organiser · '+esc(e.contactPhone)+'</a></div>':''}${e.images&&e.images.length>1?`<div class="gallery-strip">${e.images.slice(1).map(src=>`<img src="${src}" alt="Event gallery image">`).join('')}</div>`:''}<div class="section"><div><div class="eyebrow">Choose your access</div><h2>Tickets</h2></div></div>${e.tickets.map((t,i)=>{const typeSoldOut=Number(t.qty)<=0;return `<div class="glass ticketopt ${typeSoldOut?'sold-out-ticket':''}"><div class="desc"><h3>${esc(t.name)}</h3><p>${typeSoldOut?'SOLD OUT':Number(t.qty)+' remaining'}</p><b class="price">${money(t.price)}</b></div><div class="qty"><button ${typeSoldOut?'disabled':''} onclick="qty('${e.id}',${i},-1)">−</button><span id="q-${e.id}-${i}">${chosen[e.id+'-'+i]||0}</span><button ${typeSoldOut?'disabled':''} onclick="qty('${e.id}',${i},1)">+</button></div></div>`}).join('')}${soldOut?'<div class="sold-out-notice"><strong>SOLD OUT</strong><span>All tickets for this event have been taken. There is nothing to purchase.</span></div>':`<div class="glass" style="padding:13px;margin-top:13px"><div class="row" style="margin-bottom:10px"><span class="muted">Selected total</span><b id="detailtotal" class="price">${money(0)}</b></div><button class="btn full" onclick="addCart('${e.id}')">Add to cart →</button></div>`}`;
  updateDetailTotal(e);
  go('detail');
 }
@@ -2242,15 +2275,15 @@ async function renderOrders(){const el=document.getElementById('ordersbody');el.
 function ticketCardMarkup(t){
  const type=String(t.ticket_types?.name||'Regular').trim(),event=t.events||{};
  const typeKey=type.toLowerCase();
- const ticketClass=typeKey.includes('vvip')?'swan-ticket-vvip':typeKey.includes('vip')?'swan-ticket-vip':typeKey.includes('early')?'swan-ticket-earlybird':'swan-ticket-regular';
+ const ticketClass=typeKey.includes('vvip')?'swan-ticket-vvip':typeKey.includes('vip')?'swan-ticket-vip':typeKey.includes('early')?'swan-ticket-earlybird':typeKey.includes('student')?'swan-ticket-student':typeKey.includes('group')?'swan-ticket-group':typeKey.includes('family')?'swan-ticket-family':typeKey.includes('general')?'swan-ticket-general':'swan-ticket-regular';
  const dateText=event.starts_at?new Date(event.starts_at).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric',timeZone:'Africa/Nairobi'}):'Date to be confirmed';
  const timeText=event.starts_at?new Date(event.starts_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+' EAT':'Time to be confirmed';
  const endText=event.ends_at?new Date(event.ends_at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'})+' EAT':'End of event day';
  const attendee=t.attendee_name||t.orderName||'Ticket holder',ticketNo=t.ticket_number||'Pending',booking=t.bookingReference||'—';
  const eventTitle=event.title||'Event admission',venue=event.venue||event.city||'Venue to be announced';
  const hostName=event.host_business_name||event.hostBusiness||'Event organiser';
- const hostPhone=event.host_contact_phone||event.contactPhone||'';
- const phoneDigits=hostPhone.replace(/[^0-9+]/g,'');
+ const hostPhone=normalizeKenyanPhone(event.host_contact_phone||event.contactPhone||'')||event.host_contact_phone||event.contactPhone||'';
+ const phoneDigits=phoneTelHref(hostPhone);
  const swan='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 48c12 7 27 7 37-1 5-4 7-9 7-15-6 6-13 7-19 4-6-3-9-8-8-14 1-7 7-12 7-17 0-4-3-7-7-7-5 0-8 4-8 8 0 3 2 6 5 8-3 8-8 14-17 20 8-2 15-7 20-13 1 8-1 15-6 20-3 4-7 6-11 7Z" fill="currentColor"/></svg>';
  return '<article class="swan-ticket swan-ticket-premium '+ticketClass+'" id="swan-ticket-'+esc(t.id)+'">'+
   '<div class="swx-ticket-topline"><span>OFFICIAL DIGITAL ADMISSION</span><span>KENYA · EAT</span></div>'+
@@ -2818,65 +2851,44 @@ async function hostUpdatePassword(){
 }
 async function hostRegister(){
  const button=document.getElementById('hostApplyBtn'),data=hostFormData(),password=document.getElementById('hostRegPassword').value;
- if(!data.business_name||!data.contact_name||!data.email||!password||!data.phone||!data.mpesa_phone||!data.business_type)return hostStatus('Please complete all required fields.');
+ data.phone=normalizeKenyanPhone(data.phone)||'';data.mpesa_phone=normalizeKenyanPhone(data.mpesa_phone)||'';
+ if(!data.business_name||!data.contact_name||!data.email||!password||!data.phone||!data.mpesa_phone)return hostStatus('Complete every field and enter valid Kenyan phone numbers, including the first 0.');
  if(password.length<8)return hostStatus('Use a password with at least 8 characters.');
- hostDraftSave(data);if(button)button.textContent='Creating account…';setHostAuthLoading(true,'Creating your secure host account…');
+ if(button)button.textContent='Creating account…';setHostAuthLoading(true,'Creating your secure organiser account…');hostDraftSave(data);
  try{
-  const {data:authData,error}=await supabaseClient.auth.signUp({email:data.email,password,options:{emailRedirectTo:'https://www.swantickets.site/?host=1',data:{host_application:data}}});if(error)throw error;
-  if(!authData.user)throw new Error('Your account could not be confirmed by the registration service. Please try again.');
-  let notificationPending=false;
-  try{const {data:notice,error:noticeError}=await supabaseClient.functions.invoke('notify-host-application-signup',{body:{user_id:authData.user.id}});if(noticeError||notice?.error||notice?.email_accepted===false)notificationPending=true}catch(e){console.warn('Admin notification will need retry',e);notificationPending=true}
-  if(authData.session&&authData.user){await saveHostApplication(authData.user,data);await supabaseClient.auth.signOut();document.getElementById('hostRegPassword').value='';document.getElementById('hostLoginEmail').value=data.email;showHostAuth('login');hostStatus('Your application has been received. Our team will email you after reviewing it.'+(notificationPending?' Admin notification is queued for retry.':''));showHostApplicationNotice('submitted')}
-  else{document.getElementById('hostLoginEmail').value=data.email;document.getElementById('hostRegPassword').value='';showHostAuth('login');hostStatus('Your account has been created. Confirm your email address first; our team will review your application and send the decision to the address you entered.'+(notificationPending?' Admin notification is queued for retry.':''));showHostApplicationNotice('submitted')}
- }catch(e){hostStatus(e.message||'Could not create your account. If you already registered, use the log-in section.')}
+  const {data:authData,error}=await supabaseClient.auth.signUp({email:data.email,password,options:{emailRedirectTo:'https://www.swantickets.site/?host=1',data:{host_application:data,host_account:true}}});
+  if(error)throw error;if(!authData.user)throw new Error('The organiser account could not be created. Please try again.');
+  if(authData.session){
+   const {error:profileError}=await supabaseClient.rpc('create_host_profile_from_signup',{p_business_name:data.business_name,p_contact_name:data.contact_name,p_phone:data.phone,p_mpesa_phone:data.mpesa_phone});
+   if(profileError)throw profileError;await supabaseClient.auth.signOut();
+  }
+  document.getElementById('hostLoginEmail').value=data.email;document.getElementById('hostRegPassword').value='';showHostAuth('login');
+  hostStatus('Your organiser account has been created. Confirm your email address using the verification email, then log in. Email confirmation verifies your address only; it is not an application review. Your organiser tools unlock after your SWAN TICKETS subscription payment is confirmed.');
+  if(!authData.session)showAppDialog('Check your email','Supabase has sent a confirmation email to '+esc(data.email)+'. Open it and select “Confirm your email address”, then return here and log in. This confirms your email only — there is no application review.','After you log in, you will see your subscription payment instructions. Event tools unlock when SWAN TICKETS confirms your subscription payment.','success','Understood');
+  else showAppDialog('Account created','Your organiser profile is ready. Log in with your email and password to continue to subscription payment.','Your organiser account does not need a separate application approval.','success','Understood');
+ }catch(error){hostStatus(error?.message||'Could not create your organiser account. If the email is already registered, use Log in.')}
  finally{setHostAuthLoading(false);if(button)button.textContent='Create host account'}
-}
-function showHostApplicationNotice(state){
- if(typeof showAppDialog!=='function')return;
- if(state==='pending'){
-  showAppDialog('Your application is under review','Your SWAN TICKETS organiser application has been received. Our team will review it and send the decision to the email address you entered. Please check your inbox and Spam/Junk folder over the coming days.','Do not create another account or submit a duplicate application.','info','Understood');
- }else{
-  showAppDialog('Host application received','Your organiser application has been submitted successfully. Our team will review it and email the decision and next steps to the address you entered. Please check your inbox and Spam/Junk folder over the coming days.','You can safely close this page while the review is in progress.','success','Understood');
- }
 }
 async function hostSignIn(){
  const button=document.getElementById('hostLoginBtn'),email=document.getElementById('hostLoginEmail').value.trim().toLowerCase(),password=document.getElementById('hostLoginPassword').value;
  if(!email||!password)return hostStatus('Enter your registered email and password.');
- if(button)button.textContent='Signing in…';setHostAuthLoading(true,'Verifying your host account…');
+ if(button)button.textContent='Signing in…';setHostAuthLoading(true,'Signing in to your organiser account…');
  try{
   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
-  const draft=hostDraftRead();if(draft&&draft.email===email)await saveHostApplication(data.user,draft);
-  const {data:app,error:appError}=await supabaseClient.from('host_applications').select('id,status').eq('user_id',data.user.id).maybeSingle();if(appError)throw appError;
-  if(!app){
-   showHostAuth('signup');
-   document.getElementById('hostRegEmail').value=data.user.email||email;
-   document.getElementById('hostRegEmail').readOnly=true;
-   const passwordField=document.getElementById('hostRegPassword')?.closest('.field');if(passwordField)passwordField.style.display='none';
-   const registerBtn=document.getElementById('hostApplyBtn');if(registerBtn)registerBtn.style.display='none';
-   const existingBtn=document.getElementById('hostExistingApplicationBtn');if(existingBtn)existingBtn.style.display='block';
-   hostStatus('Your account already exists, but its application was not saved. Complete the details below and submit them to SWAN TICKETS without creating another account.');
-   return;
+  const metadata=data.user.user_metadata?.host_application||{};let draft=null;try{draft=hostDraftRead()}catch{}
+  const saved=draft&&draft.email===email?draft:{};
+  const payload={p_business_name:String(metadata.business_name||saved.business_name||'').trim(),p_contact_name:String(metadata.contact_name||saved.contact_name||'').trim(),p_phone:normalizeKenyanPhone(metadata.phone||saved.phone)||'',p_mpesa_phone:normalizeKenyanPhone(metadata.mpesa_phone||saved.mpesa_phone)||''};
+  const {data:host,error:hostError}=await supabaseClient.from('hosts').select('id,status').eq('owner_user_id',data.user.id).maybeSingle();if(hostError)throw hostError;
+  if(!host){
+   const provision=payload.p_business_name&&payload.p_contact_name&&payload.p_phone&&payload.p_mpesa_phone
+    ?await supabaseClient.rpc('create_host_profile_from_signup',payload)
+    :await supabaseClient.rpc('activate_legacy_host_profile');
+   if(provision.error)throw provision.error;
   }
-  if(app.status==='pending'){hostStatus('Your application is under review. Check the email address you entered, including Spam/Junk, for our decision.');showHostApplicationNotice('pending');await supabaseClient.auth.signOut();return}
-  if(app.status==='rejected'){hostStatus('Your application was not approved. Please contact SWAN TICKETS support.');await supabaseClient.auth.signOut();return}
+  try{localStorage.removeItem('swanHostApplicationDraft')}catch{}
   await loadHostDashboard();
- }catch(e){hostStatus(e.message||'Host sign-in failed.')}
+ }catch(error){hostStatus(error?.message||'Organiser sign-in failed. Check your details and try again.')}
  finally{setHostAuthLoading(false);if(button)button.textContent='Log in securely'}
-}
-async function submitExistingHostApplication(){
- const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError||!user)return hostStatus('Please log in to the existing account first.');
- const data=hostFormData();
- if(!data.business_name||!data.contact_name||!data.phone||!data.mpesa_phone||!data.business_type)return hostStatus('Please complete all required application details.');
- if(data.email.toLowerCase()!==(user.email||'').toLowerCase())return hostStatus('The application email must match the account you are signed in with.');
- const button=document.getElementById('hostExistingApplicationBtn');if(button){button.disabled=true;button.textContent='Submitting application…'}
- try{
-  await saveHostApplication(user,data);
-  await supabaseClient.auth.signOut();
-  showHostAuth('login');
-  document.getElementById('hostLoginEmail').value=user.email||data.email;
-  hostStatus('Your application has been submitted under your existing account. SWAN TICKETS will review it.');
- }catch(e){hostStatus('Could not submit your application: '+(e.message||'Please try again.'))}
- finally{if(button){button.disabled=false;button.textContent='Submit application for this account'}}
 }
 function hostSubscriptionIsActive(host){
  if(!host||host.subscription_status!=='active'||!host.subscription_due_at)return false;
@@ -2903,8 +2915,18 @@ async function loadHostDashboard(){
  lock.style.display='block';lock.textContent='Checking your host access…';content.style.display='none';
  try{
   const {data:userData,error:userError}=await supabaseClient.auth.getUser();if(userError||!userData.user)throw new Error('Sign in with your host account to continue.');
-  const {data:host,error}=await supabaseClient.from('hosts').select('*').eq('owner_user_id',userData.user.id).maybeSingle();if(error)throw error;
-  if(!host)throw new Error('Your host application is not approved yet.');if(host.status!=='approved')throw new Error('Your host access is '+host.status+'.');hostProfile=host;
+  let {data:host,error:hostLookupError}=await supabaseClient.from('hosts').select('*').eq('owner_user_id',userData.user.id).maybeSingle();if(hostLookupError)throw hostLookupError;
+  if(!host){
+   const metadata=userData.user.user_metadata?.host_application||{},phone=normalizeKenyanPhone(metadata.phone),mpesa=normalizeKenyanPhone(metadata.mpesa_phone);
+   const provision=metadata.business_name&&metadata.contact_name&&phone&&mpesa
+    ?await supabaseClient.rpc('create_host_profile_from_signup',{p_business_name:metadata.business_name,p_contact_name:metadata.contact_name,p_phone:phone,p_mpesa_phone:mpesa})
+    :await supabaseClient.rpc('activate_legacy_host_profile');
+   if(provision.error)throw provision.error;
+   const refreshed=await supabaseClient.from('hosts').select('*').eq('owner_user_id',userData.user.id).maybeSingle();if(refreshed.error)throw refreshed.error;host=refreshed.data;
+  }
+  if(!host)throw new Error('No organiser profile exists for this account. Please create an organiser account first.');
+  if(host.status!=='approved')throw new Error('Your organiser access is '+host.status+'. Please contact SWAN TICKETS support.');
+  hostProfile=host;
   if(!window.swanSubscriptionExpiryTimer){window.swanSubscriptionExpiryTimer=window.setInterval(()=>{if(hostProfile)renderHostSubscriptionNotice(hostProfile)},60000)}
   document.getElementById('hostWelcomeTitle').textContent=host.business_name;
   document.getElementById('hostProfileName').value=host.contact_name||'';
@@ -2915,7 +2937,7 @@ async function loadHostDashboard(){
   showAvatar('hostProfileAvatarPreview','hostProfileAvatarFallback',host.avatar_url);
   const avatarInput=document.getElementById('hostProfileAvatarFile');if(avatarInput)avatarInput.value='';
   if(!document.getElementById('hostEventPhone').value)document.getElementById('hostEventPhone').value=host.contact_phone||'';
-  const {data:settings,error:settingsError}=await supabaseClient.from('platform_settings').select('mpesa_number').eq('id',1).maybeSingle();if(settingsError)throw settingsError;
+  const {data:settings,error:settingsError}=await supabaseClient.from('platform_settings').select('mpesa_number,default_host_subscription_fee,default_host_subscription_period_days').eq('id',1).maybeSingle();if(settingsError)throw settingsError;
   const {data:payments,error:paymentsError}=await supabaseClient.from('host_subscription_payments').select('id,status,amount,receipt_code,admin_note,created_at').eq('host_id',host.id).order('created_at',{ascending:false}).limit(5);if(paymentsError)throw paymentsError;
   const pendingPayment=(payments||[]).find(p=>p.status==='pending');
   const instructions=document.getElementById('hostSubscriptionInstructions'),panel=document.getElementById('hostSubscriptionPanel'),status=document.getElementById('hostSubscriptionPaymentStatus');
@@ -2926,16 +2948,55 @@ async function loadHostDashboard(){
   renderHostSubscriptionNotice(host);
   if(subscriptionActive){instructions.textContent='Your '+periodLabel+' subscription is active until '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'further notice')+'.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
   else if(pendingPayment){instructions.textContent='Your payment receipt '+pendingPayment.receipt_code+' is awaiting SWAN TICKETS verification. Your '+periodLabel+' plan will start after the payment is approved.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(status)status.textContent='Submitted '+new Date(pendingPayment.created_at).toLocaleString('en-KE')+'.'}
-  else{instructions.textContent=(subscriptionExpired?'Your subscription has expired. Renew your ':'Pay for your ')+periodLabel+' plan by sending '+money(host.subscription_fee)+' to Swan Tickets M-Pesa number '+(settings?.mpesa_number||'not configured yet')+'. Then enter the M-Pesa receipt code and payer phone below. Do not send ticket-sale payments to this number.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=!settings?.mpesa_number||Number(host.subscription_fee)<=0)}
-  const {data:events,error:eventError}=await supabaseClient.from('events').select('id,title,category,venue,starts_at,ends_at,status,host_contact_phone,ticket_types(id,name,price,total_quantity,sold_quantity,reserved_quantity,is_active)').eq('host_id',host.id).order('created_at',{ascending:false});if(eventError)throw eventError;hostEvents=events||[];
+  else if(Number(host.subscription_fee)<=0){instructions.textContent='Your organiser account is ready, but the subscription fee has not been configured yet. You can sign in now; event tools will unlock as soon as SWAN TICKETS publishes the subscription fee and confirms your payment.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
+  else{instructions.textContent=(subscriptionExpired?'Your subscription has expired. Renew your ':'Pay for your ')+periodLabel+' plan by sending '+money(host.subscription_fee)+' to SWAN TICKETS M-Pesa number '+(settings?.mpesa_number||'not configured yet')+'. Then enter the M-Pesa receipt code and payer phone below. Do not send ticket-sale payments to this number.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=!settings?.mpesa_number)}
+  const subscriptionActiveNow=hostSubscriptionIsActive(host);
+  content.classList.toggle('subscription-locked',!subscriptionActiveNow);
+  if(!subscriptionActiveNow){
+   hostEvents=[];hostOrders=[];
+   ['hostStatEvents','hostStatTickets','hostStatRemaining','hostStatViews','hostStatOrders'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='0'});
+   document.getElementById('hostStatSales').textContent='KES 0';
+   lock.style.display='none';content.style.display='block';go('hostWorkspace');showHostView('subscription');return;
+  }
+  content.classList.remove('subscription-locked');
+  const {data:events,error:eventError}=await supabaseClient.from('events').select('id,title,slug,category,description,venue,city,image_url,starts_at,ends_at,status,host_contact_phone,ticket_types(id,name,price,total_quantity,sold_quantity,reserved_quantity,is_active)').eq('host_id',host.id).order('created_at',{ascending:false});if(eventError)throw eventError;hostEvents=events||[];
+  try{const {data:viewRows,error:viewError}=await supabaseClient.rpc('get_host_event_view_counts');if(viewError)throw viewError;const viewMap=new Map((viewRows||[]).map(row=>[row.event_id,Number(row.unique_views||0)]));hostEvents=hostEvents.map(event=>({...event,unique_views:viewMap.get(event.id)||0}))}
+  catch(viewError){console.warn('Unique event views could not be loaded:',viewError.message);hostEvents=hostEvents.map(event=>({...event,unique_views:0}))}
   const {data:orders,error:ordersError}=await supabaseClient.from('orders').select('id,booking_reference,customer_name,customer_phone,total_amount,status,paid_at,created_at,manual_payment_status,mpesa_receipt_number,payment_phone,manual_payment_amount,manual_payment_submitted_at,host_business_name,host_contact_phone,order_items(quantity,unit_price,ticket_types(name,event_id))').order('created_at',{ascending:false}).limit(300);if(ordersError)throw ordersError;
   const eventIds=new Set(hostEvents.map(e=>e.id));
   hostOrders=(orders||[]).map(o=>{const ownItems=(o.order_items||[]).filter(i=>eventIds.has(i.ticket_types?.event_id));const ownAmount=ownItems.reduce((n,i)=>n+Number(i.unit_price||0)*Number(i.quantity||0),0);return{...o,order_items:ownItems,host_amount:ownAmount}}).filter(o=>o.order_items.length);
-  const paid=hostOrders.filter(o=>o.status==='paid'),sold=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.sold_quantity||0),0),0),gross=paid.reduce((n,o)=>n+Number(o.host_amount||0),0);
-  document.getElementById('hostStatEvents').textContent=hostEvents.length;document.getElementById('hostStatTickets').textContent=sold;document.getElementById('hostStatOrders').textContent=paid.length;document.getElementById('hostStatSales').textContent=money(gross);
+  const paid=hostOrders.filter(o=>o.status==='paid'),sold=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Number(t.sold_quantity||0),0),0),remaining=hostEvents.reduce((n,e)=>n+(e.ticket_types||[]).reduce((x,t)=>x+Math.max(0,Number(t.total_quantity||0)-Number(t.sold_quantity||0)-Number(t.reserved_quantity||0)),0),0),views=hostEvents.reduce((n,e)=>n+Number(e.unique_views||0),0),gross=paid.reduce((n,o)=>n+Number(o.host_amount||0),0);
+  document.getElementById('hostStatEvents').textContent=hostEvents.length;document.getElementById('hostStatTickets').textContent=sold;document.getElementById('hostStatRemaining').textContent=remaining;document.getElementById('hostStatViews').textContent=views;document.getElementById('hostStatOrders').textContent=paid.length;document.getElementById('hostStatSales').textContent=money(gross);
   renderHostEvents();renderHostOrders();renderHostAnalytics();const scan=document.getElementById('hostScanEvent');if(scan)scan.innerHTML=hostEvents.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('')||'<option>No events yet</option>';
   lock.style.display='none';content.style.display='block';go('hostWorkspace');showHostView('overview');
  }catch(e){console.error('Host dashboard load failed:',e);lock.style.display='block';lock.textContent='We could not finish loading your host workspace. '+(e.message||'Please try again.');content.style.display='none';go('hostWorkspace')}
+}
+async function shareHostEvent(eventId){
+ const event=hostEvents.find(item=>item.id===eventId);if(!event)return toast('Event could not be found.');
+ const url='https://www.swantickets.site/event.html?slug='+encodeURIComponent(event.slug||event.id);
+ const dateLabel=new Date(event.starts_at).toLocaleString('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'full',timeStyle:'short'});
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');if(!ctx)return toast('Poster creation is not available on this device.');
+ const gradient=ctx.createLinearGradient(0,0,1080,1350);gradient.addColorStop(0,'#254b35');gradient.addColorStop(.52,'#10271b');gradient.addColorStop(1,'#080f0b');ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle='#e7ca82';ctx.font='800 32px Arial';ctx.fillText('SWAN TICKETS',76,88);
+ const poster=new Image();poster.crossOrigin='anonymous';if(event.image_url){try{await new Promise((resolve,reject)=>{poster.onload=resolve;poster.onerror=reject;poster.src=event.image_url})}catch{}}
+ if(poster.complete&&poster.naturalWidth){const scale=Math.max(960/poster.naturalWidth,600/poster.naturalHeight),w=poster.naturalWidth*scale,hh=poster.naturalHeight*scale;ctx.save();ctx.beginPath();ctx.roundRect(60,130,960,600,30);ctx.clip();ctx.drawImage(poster,60+(960-w)/2,130+(600-hh)/2,w,hh);ctx.restore()}
+ else{ctx.fillStyle='#e6cf97';ctx.globalAlpha=.18;ctx.beginPath();ctx.arc(850,360,270,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#e6cf97';ctx.font='700 27px Arial';ctx.fillText('EVENT POSTER',90,420)}
+ ctx.fillStyle='#e7ca82';ctx.font='800 25px Arial';ctx.fillText(String(event.category||'EVENT').toUpperCase(),78,800);
+ ctx.fillStyle='#fff8e8';ctx.font='700 62px Georgia';const words=String(event.title||'Event').split(/\s+/);let line='',lines=[];
+ for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>920&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);
+ lines.slice(0,2).forEach((value,index)=>ctx.fillText(value,76,880+index*72));
+ const metaY=880+Math.min(lines.length,2)*72+16;ctx.fillStyle='#deded2';ctx.font='30px Arial';ctx.fillText(dateLabel,78,metaY);ctx.fillText(String(event.venue||event.city||'Kenya'),78,metaY+54);
+ ctx.fillStyle='#e8c879';ctx.font='800 29px Arial';ctx.fillText('BOOK YOUR TICKET',78,metaY+140);
+ ctx.fillStyle='#fff7e6';ctx.font='26px Arial';ctx.fillText(url,78,metaY+198);
+ ctx.fillStyle='#b8c7b9';ctx.font='20px Arial';ctx.fillText('Open the link to view tickets and book securely.',78,metaY+245);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)return toast('The event poster could not be prepared.');
+ const file=new File([blob],(String(event.title||'event').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,45)||'event')+'-swan-tickets.png',{type:'image/png'});
+ const textMessage=event.title+' · '+dateLabel+' · '+(event.venue||event.city||'Kenya')+'\nTickets: '+url;
+ try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:event.title,text:textMessage,url});return}
+  const downloadUrl=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=downloadUrl;anchor.download=file.name;anchor.click();setTimeout(()=>URL.revokeObjectURL(downloadUrl),1500);
+  try{await navigator.clipboard.writeText(textMessage)}catch{}
+  toast('Poster downloaded and event link copied where permitted. Add the PNG to WhatsApp Status, Instagram or TikTok.');
+ }catch(error){if(error.name!=='AbortError')toast('Could not open sharing: '+(error.message||'Please download and share the poster manually.'))}
 }
 function renderHostEvents(){
  const html=hostEvents.length?hostEvents.map(e=>{
@@ -3054,29 +3115,62 @@ function showHostView(view){
  if(view==='analytics')renderHostAnalytics();
  if(view==='orders')renderHostOrders();
 }
+function addHostTicketTypeRow(name='Regular',price='',quantity=''){
+ const container=document.getElementById('hostTicketTypeRows');if(!container)return;
+ if(container.querySelectorAll('[data-host-ticket-row]').length>=8)return toast('An event can have up to eight ticket categories.');
+ const categories=['Regular','Early Bird','VIP','VVIP','Student','General Admission','Group Pass','Family Pass'];
+ const row=document.createElement('div');row.className='host-ticket-type-row';row.setAttribute('data-host-ticket-row','');
+ row.innerHTML='<div class="field"><label>Ticket category</label><select class="host-ticket-name" aria-label="Ticket category">'+categories.map(v=>'<option value="'+v+'" '+(String(v).toLowerCase()===String(name).toLowerCase()?'selected':'')+'>'+v+'</option>').join('')+'</select></div><div class="field"><label>Ticket price (KES)</label><input class="host-ticket-price" type="number" min="0" step="1" inputmode="numeric" placeholder="1500" value="'+String(price).replace(/[^0-9.]/g,'')+'"></div><div class="field"><label>Available quantity</label><input class="host-ticket-quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="100" value="'+String(quantity).replace(/[^0-9]/g,'')+'"></div><button type="button" class="btn ghost small host-remove-ticket-type" onclick="removeHostTicketTypeRow(this)">Remove category</button>';
+ container.appendChild(row);refreshHostTicketTypeRows();
+}
+function refreshHostTicketTypeRows(){
+ const rows=Array.from(document.querySelectorAll('#hostTicketTypeRows [data-host-ticket-row]'));
+ rows.forEach(row=>{const button=row.querySelector('.host-remove-ticket-type');if(button)button.style.display=rows.length>1?'inline-flex':'none'});
+}
+function removeHostTicketTypeRow(button){button?.closest('[data-host-ticket-row]')?.remove();refreshHostTicketTypeRows()}
+function resetHostTicketTypeRows(){const container=document.getElementById('hostTicketTypeRows');if(container){container.innerHTML='';addHostTicketTypeRow('Regular','','')}}
+let hostPosterPreviewUrl=null;
+function clearHostPosterPreview(){
+ const input=document.getElementById('hostEventPoster'),box=document.getElementById('hostEventPosterPreview');
+ if(input)input.value='';if(hostPosterPreviewUrl){URL.revokeObjectURL(hostPosterPreviewUrl);hostPosterPreviewUrl=null}
+ if(box)box.hidden=true;
+ const image=document.getElementById('hostEventPosterPreviewImage');if(image)image.removeAttribute('src');
+}
+function previewHostPoster(){
+ const input=document.getElementById('hostEventPoster'),file=input?.files?.[0],box=document.getElementById('hostEventPosterPreview'),image=document.getElementById('hostEventPosterPreviewImage'),name=document.getElementById('hostEventPosterPreviewName');
+ if(!file){clearHostPosterPreview();return}
+ if(!['image/jpeg','image/png'].includes(file.type)){clearHostPosterPreview();return toast('Choose a JPG or PNG poster image.')}
+ if(file.size>5*1024*1024){clearHostPosterPreview();return toast('Event posters must be 5 MB or smaller.')}
+ if(hostPosterPreviewUrl)URL.revokeObjectURL(hostPosterPreviewUrl);hostPosterPreviewUrl=URL.createObjectURL(file);
+ if(image)image.src=hostPosterPreviewUrl;if(name)name.textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';if(box)box.hidden=false;
+}
 async function hostCreateEvent(){
- if(!hostProfile)return toast('Host sign-in required');
+ if(!hostProfile)return toast('Host sign-in required.');
+ if(!hostSubscriptionIsActive(hostProfile))return toast('Confirm your organiser subscription payment before creating an event.');
  const title=document.getElementById('hostEventTitle').value.trim(),venue=document.getElementById('hostEventVenue').value.trim(),dateValue=document.getElementById('hostEventDate').value,timeValue=document.getElementById('hostEventTime').value||'19:00';
  const endDateValue=document.getElementById('hostEventEndDate').value||dateValue,endTimeValue=document.getElementById('hostEventEndTime').value||'23:59';
- const phone=document.getElementById('hostEventPhone').value.trim(),file=document.getElementById('hostEventPoster').files?.[0],ticketName=document.getElementById('hostTicketName').value,price=document.getElementById('hostTicketPrice').value,quantity=document.getElementById('hostTicketQty').value,button=document.getElementById('hostCreateEventBtn');
- if(!title||!venue||!dateValue||!phone||!file||!ticketName||price===''||quantity==='')return toast('Complete all required event fields.');
- if(!Number.isFinite(Number(price))||Number(price)<0||!Number.isInteger(Number(quantity))||Number(quantity)<1)return toast('Enter a valid ticket price and quantity.');
+ const phone=normalizeKenyanPhone(document.getElementById('hostEventPhone').value),file=document.getElementById('hostEventPoster').files?.[0],button=document.getElementById('hostCreateEventBtn');
+ const ticketRows=Array.from(document.querySelectorAll('#hostTicketTypeRows [data-host-ticket-row]')).map(row=>({name:row.querySelector('.host-ticket-name')?.value||'',price:row.querySelector('.host-ticket-price')?.value??'',quantity:row.querySelector('.host-ticket-quantity')?.value??''}));
+ if(!title||!venue||!dateValue||!phone||!file||!ticketRows.length)return toast('Complete event details, organiser phone, poster and at least one ticket category.');
+ if(!['image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024)return toast('Choose a JPG or PNG poster of 5 MB or less.');
+ const names=ticketRows.map(row=>row.name.trim().toLowerCase());if(names.some((value,index)=>!value||names.indexOf(value)!==index))return toast('Choose each ticket category only once. Remove duplicates.');
+ for(const row of ticketRows){if(row.price===''||!Number.isFinite(Number(row.price))||Number(row.price)<0||!Number.isInteger(Number(row.quantity))||Number(row.quantity)<1||Number(row.quantity)>100000)return toast('Enter a valid price and whole-number quantity for every ticket category.')}
  const startsAt=new Date(dateValue+'T'+timeValue+':00+03:00'),endsAt=new Date(endDateValue+'T'+endTimeValue+':00+03:00');
- if(!Number.isFinite(startsAt.getTime())||!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)return toast('The event end must be after its start. Choose the next date for overnight events.');
- if(button){button.disabled=true;button.textContent='Saving event…'}
- let path=null,eventId=null;
+ if(!Number.isFinite(startsAt.getTime())||startsAt.getTime()<=Date.now())return toast('The event start date and time must be in the future.');
+ if(!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)return toast('The event end must be after its start. For overnight events, choose the final date.');
+ if(button){button.disabled=true;button.textContent='Saving event…'}let path=null,eventId=null;
  try{
-  const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)+'-'+crypto.randomUUID().slice(0,8);
-  path='hosts/'+hostProfile.id+'/'+slug+'.jpg';
-  const {error:uploadError}=await supabaseClient.storage.from('event-posters').upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});if(uploadError)throw uploadError;
+  const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)+'-'+crypto.randomUUID().slice(0,8),extension=file.type==='image/png'?'png':'jpg';
+  path='hosts/'+hostProfile.id+'/'+slug+'.'+extension;
+  const {error:uploadError}=await supabaseClient.storage.from('event-posters').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
   const imageUrl=supabaseClient.storage.from('event-posters').getPublicUrl(path).data.publicUrl;
-  const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:hostSubscriptionIsActive(hostProfile)?'published':'draft'};
+  const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:'published'};
   const {data:event,error:eventError}=await supabaseClient.from('events').insert(row).select('id').single();if(eventError)throw eventError;eventId=event.id;
-  const {error:ticketError}=await supabaseClient.from('ticket_types').insert({event_id:eventId,name:ticketName,price:Number(price),currency:'KES',total_quantity:Number(quantity),reserved_quantity:0,sold_quantity:0,is_active:true});if(ticketError)throw ticketError;
-  ['hostEventTitle','hostEventVenue','hostEventDate','hostEventEndDate','hostEventPhone','hostTicketPrice','hostTicketQty','hostEventDescription'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('hostEventTime').value='19:00';document.getElementById('hostEventEndTime').value='23:59';document.getElementById('hostTicketName').value='Regular';document.getElementById('hostEventPoster').value='';
-  await loadHostDashboard();showHostView('events');toast(hostSubscriptionIsActive(hostProfile)?'Event published. Ticket sales close at its end time.':'Event saved as a draft. Complete subscription payment to publish.');
- }catch(e){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(path)await supabaseClient.storage.from('event-posters').remove([path]);toast('Could not save event: '+(e.message||'Unknown error'))}
+  const {error:ticketError}=await supabaseClient.from('ticket_types').insert(ticketRows.map(ticket=>({event_id:eventId,name:ticket.name,price:Number(ticket.price),currency:'KES',total_quantity:Number(ticket.quantity),reserved_quantity:0,sold_quantity:0,is_active:true})));if(ticketError)throw ticketError;
+  ['hostEventTitle','hostEventVenue','hostEventDate','hostEventEndDate','hostEventPhone','hostEventDescription'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  document.getElementById('hostEventTime').value='19:00';document.getElementById('hostEventEndTime').value='23:59';resetHostTicketTypeRows();clearHostPosterPreview();
+  await loadHostDashboard();showHostView('events');toast('Event published with '+ticketRows.length+' ticket '+(ticketRows.length===1?'category':'categories')+'.');
+ }catch(error){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(path)await supabaseClient.storage.from('event-posters').remove([path]);toast('Could not save event: '+(error.message||'Unknown error'))}
  finally{if(button){button.disabled=false;button.textContent='Save event'}}
 }
 let hostQrScanner=null,hostScanBusy=false;
