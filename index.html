@@ -3191,6 +3191,7 @@ async function publishHostEvent(id){
  try{
   const {data,error}=await supabaseClient.from('events').update({status:'published',updated_at:new Date().toISOString()}).eq('id',id).eq('host_id',hostProfile.id).eq('status','draft').select('id').maybeSingle();
   if(error)throw error;if(!data)throw new Error('The draft was not updated. Refresh and try again.');
+  stage='Refreshing organiser dashboard';if(button)button.textContent='Refreshing dashboard…';
   await loadHostDashboard();showHostView('events');toast('Event published and available to ticket buyers.');
  }catch(error){console.error('Host draft publish failed:',error);toast('Could not publish event: '+(error.message||'Unknown error'))}
 }
@@ -3318,13 +3319,13 @@ async function hostCreateEvent(){
  const startsAt=new Date(dateValue+'T'+timeValue+':00+03:00'),endsAt=new Date(endDateValue+'T'+endTimeValue+':00+03:00');
  if(!Number.isFinite(startsAt.getTime())||startsAt.getTime()<=Date.now())return toast('The event start date and time must be in the future.');
  if(!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)return toast('The event end must be after its start. For overnight events, choose the final date.');
- if(button){button.disabled=true;button.textContent='Saving event…'}let path=null,eventId=null;
+ if(button){button.disabled=true;button.textContent='Preparing poster…'}let path=null,eventId=null,uploaded=false,stage='Preparing poster';
  try{
-  let stage='Preparing poster';const poster=await prepareHostEventPoster(file);
+  const poster=await prepareHostEventPoster(file);
   const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)+'-'+crypto.randomUUID().slice(0,8),extension=poster.type==='image/png'?'png':'jpg';
   path='hosts/'+hostProfile.id+'/'+slug+'.'+extension;
-  let uploaded=false,uploadError=null;
-  stage='Uploading poster';
+  let uploadError=null;
+  stage='Uploading poster';if(button)button.textContent='Uploading poster…';
   for(let attempt=1;attempt<=3;attempt++){
    try{
     const result=await supabaseClient.storage.from('event-posters').upload(path,poster,{contentType:poster.type||file.type,cacheControl:'3600',upsert:false});
@@ -3337,15 +3338,15 @@ async function hostCreateEvent(){
   }
   if(!uploaded)throw new Error('Poster upload failed after 3 attempts. '+(uploadError?.message||'Check your connection and try again.'));
   const imageUrl=supabaseClient.storage.from('event-posters').getPublicUrl(path).data.publicUrl;
-  stage='Saving event details';
+  stage='Saving event details';if(button)button.textContent='Saving event details…';
   const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:hostSubscriptionIsActive(hostProfile)?'published':'draft'};
   const {data:event,error:eventError}=await supabaseClient.from('events').insert(row).select('id').single();if(eventError)throw eventError;eventId=event.id;
-  stage='Saving ticket categories';
+  stage='Saving ticket categories';if(button)button.textContent='Saving ticket categories…';
   const {error:ticketError}=await supabaseClient.from('ticket_types').insert(ticketRows.map(ticket=>({event_id:eventId,name:ticket.name,price:Number(ticket.price),currency:'KES',total_quantity:Number(ticket.quantity),reserved_quantity:0,sold_quantity:0,is_active:true})));if(ticketError)throw ticketError;
   ['hostEventTitle','hostEventVenue','hostEventDate','hostEventEndDate','hostEventPhone','hostEventDescription'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
   document.getElementById('hostEventTime').value='19:00';document.getElementById('hostEventEndTime').value='23:59';resetHostTicketTypeRows();clearHostPosterPreview();
   await loadHostDashboard();showHostView('events');toast(hostSubscriptionIsActive(hostProfile)?'Event published with '+ticketRows.length+' ticket '+(ticketRows.length===1?'category':'categories')+'.':'Event saved as a private draft. It will be publishable after your subscription is configured and payment is confirmed.');
- }catch(error){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(path&&uploaded)await supabaseClient.storage.from('event-posters').remove([path]);console.error('Host event save failed at '+stage+':',error);toast('Could not save event — '+stage+': '+(error.message||'Unknown error'))}
+ }catch(error){console.error('Host event save failed at '+stage+':',error);if(eventId){try{await supabaseClient.from('events').delete().eq('id',eventId)}catch(cleanupError){console.warn('Event cleanup failed',cleanupError)}}if(path&&uploaded){try{await supabaseClient.storage.from('event-posters').remove([path])}catch(cleanupError){console.warn('Poster cleanup failed',cleanupError)}}toast('Could not save event — '+stage+': '+(error?.message||'Unknown error'))}
  finally{if(button){button.disabled=false;button.textContent='Save event'}}
 }
 if(document.getElementById('hostTicketTypeRows')&&!document.querySelector('#hostTicketTypeRows [data-host-ticket-row]'))addHostTicketTypeRow();
