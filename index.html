@@ -2053,7 +2053,7 @@ html,body{min-height:100%;overflow-x:hidden!important}
      <div class="field"><label for="hostEventVenue">Venue and town</label><input id="hostEventVenue" required></div>
      <div class="host-form-grid"><div class="field"><label for="hostEventDate">Event date</label><input id="hostEventDate" type="date" required></div><div class="field"><label for="hostEventTime">Start time</label><input id="hostEventTime" type="time" value="19:00" required></div><div class="field"><label for="hostEventEndDate">Ends on <span class="muted">(optional)</span></label><input id="hostEventEndDate" type="date"><small class="muted">For multi-day events, choose the final date.</small></div><div class="field"><label for="hostEventEndTime">End time</label><input id="hostEventEndTime" type="time" value="23:59" required></div></div>
      <div class="field"><label for="hostEventPhone">Organiser phone shown to ticket buyers</label><input id="hostEventPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></div>
-     <div class="field"><label for="hostEventPoster">Event poster</label><input id="hostEventPoster" type="file" accept="image/jpeg,image/png" onchange="previewHostPoster()"><small class="muted">Choose a JPG or PNG. A preview will appear here before you save.</small></div>
+     <div class="field"><label for="hostEventPoster">Event poster</label><input id="hostEventPoster" type="file" accept="image/*" onchange="previewHostPoster()"><small class="muted">Choose a picture from your phone. It will be checked and prepared before upload.</small></div>
      <div id="hostEventPosterPreview" class="host-poster-preview" hidden><img id="hostEventPosterPreviewImage" alt="Selected event poster preview"><div><b>Poster selected</b><span id="hostEventPosterPreviewName"></span></div><button type="button" class="btn ghost small" onclick="clearHostPosterPreview()">Remove</button></div>
      <div class="host-ticket-types-heading"><div><div class="eyebrow">TICKET OPTIONS</div><h3>Ticket categories</h3><p class="muted">Add more than one type without creating a second event.</p></div><button type="button" class="btn ghost small" onclick="addHostTicketTypeRow()">＋ Add type</button></div>
      <div id="hostTicketTypeRows"></div>
@@ -3277,34 +3277,116 @@ function refreshHostTicketTypeRows(){
 }
 function removeHostTicketTypeRow(button){button?.closest('[data-host-ticket-row]')?.remove();refreshHostTicketTypeRows()}
 function resetHostTicketTypeRows(){const container=document.getElementById('hostTicketTypeRows');if(container){container.innerHTML='';addHostTicketTypeRow('Regular','','')}}
-let hostPosterPreviewUrl=null;
+let hostPosterPreviewToken=0,hostPosterReadyFile=null,hostPosterSourceFile=null,hostPosterPreparation=null;
 function clearHostPosterPreview(){
- const input=document.getElementById('hostEventPoster'),box=document.getElementById('hostEventPosterPreview');
- if(input)input.value='';if(hostPosterPreviewUrl){URL.revokeObjectURL(hostPosterPreviewUrl);hostPosterPreviewUrl=null}
+ hostPosterPreviewToken++;
+ const input=document.getElementById('hostEventPoster'),box=document.getElementById('hostEventPosterPreview'),image=document.getElementById('hostEventPosterPreviewImage'),name=document.getElementById('hostEventPosterPreviewName');
+ if(input)input.value='';
  if(box)box.hidden=true;
- const image=document.getElementById('hostEventPosterPreviewImage');if(image)image.removeAttribute('src');
+ if(image){image.removeAttribute('src');image.style.display='none';image.onload=null;image.onerror=null}
+ if(name)name.textContent='';
+ hostPosterReadyFile=null;hostPosterSourceFile=null;hostPosterPreparation=null;
 }
-function previewHostPoster(){
- const input=document.getElementById('hostEventPoster'),file=input?.files?.[0],box=document.getElementById('hostEventPosterPreview'),image=document.getElementById('hostEventPosterPreviewImage'),name=document.getElementById('hostEventPosterPreviewName');
- if(!file){clearHostPosterPreview();return}
- if(!['image/jpeg','image/png'].includes(file.type)){clearHostPosterPreview();return toast('Choose a JPG or PNG poster image.')}
- if(file.size>5*1024*1024){clearHostPosterPreview();return toast('Event posters must be 5 MB or smaller.')}
- if(hostPosterPreviewUrl)URL.revokeObjectURL(hostPosterPreviewUrl);hostPosterPreviewUrl=URL.createObjectURL(file);
- if(image)image.src=hostPosterPreviewUrl;if(name)name.textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';if(box)box.hidden=false;
+async function detectHostPosterMime(file){
+ const head=new Uint8Array(await file.slice(0,16).arrayBuffer()),b=head;
+ if(b[0]===0xff&&b[1]===0xd8&&b[2]===0xff)return 'image/jpeg';
+ if(b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47)return 'image/png';
+ if(b[0]===0x52&&b[1]===0x49&&b[2]===0x46&&b[3]===0x46&&b[8]===0x57&&b[9]===0x45&&b[10]===0x42&&b[11]===0x50)return 'image/webp';
+ const declared=String(file.type||'').toLowerCase().split(';')[0];
+ if(declared.startsWith('image/'))return declared;
+ const ext=String(file.name||'').split('.').pop().toLowerCase();
+ if(ext==='jpg'||ext==='jpeg')return 'image/jpeg';
+ if(ext==='png')return 'image/png';
+ if(ext==='webp')return 'image/webp';
+ throw new Error('The selected file is not recognised as an image. Choose a JPG, PNG or WebP picture from your phone.');
 }
 async function prepareHostEventPoster(file){
- if(!file)return file;
+ if(!file||!file.size)throw new Error('The selected poster file is empty. Choose the image again.');
+ if(file.size>15*1024*1024)throw new Error('This image is larger than 15 MB. Choose a smaller image from your phone.');
+ const mime=await detectHostPosterMime(file);
+ const base=(file.name||'event-poster').replace(/\.[^.]+$/,'')||'event-poster';
+ if((mime==='image/jpeg'||mime==='image/png')&&file.size<=5*1024*1024){
+  const ext=mime==='image/png'?'png':'jpg';
+  return file.type===mime?file:new File([file],base+'.'+ext,{type:mime,lastModified:file.lastModified||Date.now()});
+ }
+ let source=null,bitmap=null;
+ if(typeof createImageBitmap==='function'){
+  try{bitmap=await createImageBitmap(file);source=bitmap}catch(error){console.warn('Fast image decoder unavailable; trying browser image decoder:',error)}
+ }
+ if(!source){
+  let tempUrl=null;
+  try{
+   tempUrl=URL.createObjectURL(file);
+   source=await new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error('Your browser cannot decode this phone image format. Open it in Gallery and save a copy as JPG or PNG.'));
+    img.src=tempUrl;
+   });
+  }finally{if(tempUrl)URL.revokeObjectURL(tempUrl)}
+ }
  try{
-  let bitmap=null;
-  if(typeof createImageBitmap==='function')bitmap=await createImageBitmap(file);
-  if(!bitmap)return file;
-  const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height)),width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));
+  const maxSide=1600,scale=Math.min(1,maxSide/Math.max(source.width,source.height)),width=Math.max(1,Math.round(source.width*scale)),height=Math.max(1,Math.round(source.height*scale));
   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-  const ctx=canvas.getContext('2d');if(!ctx){bitmap.close?.();return file}
-  ctx.drawImage(bitmap,0,0,width,height);bitmap.close?.();
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82));
-  return blob&&blob.size>0?new File([blob],(file.name||'event-poster').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg',lastModified:Date.now()}):file;
- }catch(error){console.warn('Poster optimisation skipped:',error);return file}
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image processing is unavailable in this browser. Choose a JPG or PNG under 5 MB.');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(source,0,0,width,height);
+  let blob=null;
+  for(const quality of [.84,.72,.60]){
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+   if(blob&&blob.size>0&&blob.size<=5*1024*1024)break;
+  }
+  if(!blob||!blob.size)throw new Error('Your phone could not prepare this image. Choose another JPG or PNG.');
+  if(blob.size>5*1024*1024)throw new Error('This image remains larger than 5 MB after compression. Choose a smaller poster.');
+  return new File([blob],base+'.jpg',{type:'image/jpeg',lastModified:Date.now()});
+ }finally{if(bitmap)bitmap.close?.()}
+}
+async function previewHostPoster(){
+ const input=document.getElementById('hostEventPoster'),file=input?.files?.[0],box=document.getElementById('hostEventPosterPreview'),image=document.getElementById('hostEventPosterPreviewImage'),name=document.getElementById('hostEventPosterPreviewName');
+ if(!file){clearHostPosterPreview();return}
+ const token=++hostPosterPreviewToken;
+ hostPosterReadyFile=null;hostPosterSourceFile=file;
+ if(box)box.hidden=false;
+ if(image){image.removeAttribute('src');image.style.display='none';image.onload=null;image.onerror=null}
+ if(name)name.textContent='Preparing image preview…';
+ const preparation=(async()=>{
+  const prepared=await prepareHostEventPoster(file);
+  const dataUrl=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=()=>reject(new Error('Your phone could not read this image. Choose it again from Gallery or Files.'));
+   reader.readAsDataURL(prepared);
+  });
+  await new Promise((resolve,reject)=>{
+   let settled=false;
+   const finish=(error)=>{
+    if(settled)return;settled=true;
+    if(token===hostPosterPreviewToken){
+     if(error){if(image)image.style.display='none';if(name)name.textContent=error.message}
+     else if(image)image.style.display='block';
+    }
+    error?reject(error):resolve();
+   };
+   image.onload=()=>finish();
+   image.onerror=()=>finish(new Error('The poster preview could not be decoded. Save the picture as JPG or PNG and select it again.'));
+   image.src=dataUrl;
+   if(image.complete&&image.naturalWidth>0)finish();
+  });
+  return prepared;
+ })();
+ hostPosterPreparation=preparation;
+ try{
+  const prepared=await preparation;
+  if(token!==hostPosterPreviewToken||input?.files?.[0]!==file)return;
+  hostPosterReadyFile=prepared;
+  if(name)name.textContent=file.name+' · '+(prepared.size/1024/1024).toFixed(2)+' MB · ready to upload';
+ }catch(error){
+  if(token===hostPosterPreviewToken){
+   hostPosterReadyFile=null;
+   if(image){image.removeAttribute('src');image.style.display='none'}
+   if(name)name.textContent=error.message||'Poster preview failed.';
+   toast('Poster preview failed: '+(error.message||'Choose another image.'));
+  }
+ }
 }
 async function hostCreateEvent(){
  if(!hostProfile)return toast('Host sign-in required.');
@@ -3313,7 +3395,7 @@ async function hostCreateEvent(){
  const phone=normalizeKenyanPhone(document.getElementById('hostEventPhone').value),file=document.getElementById('hostEventPoster').files?.[0],button=document.getElementById('hostCreateEventBtn');
  const ticketRows=Array.from(document.querySelectorAll('#hostTicketTypeRows [data-host-ticket-row]')).map(row=>({name:row.querySelector('.host-ticket-name')?.value||'',price:row.querySelector('.host-ticket-price')?.value??'',quantity:row.querySelector('.host-ticket-quantity')?.value??''}));
  if(!title||!venue||!dateValue||!phone||!file||!ticketRows.length)return toast('Complete event details, organiser phone, poster and at least one ticket category.');
- if(!['image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024)return toast('Choose a JPG or PNG poster of 5 MB or less.');
+ if(file.size>15*1024*1024)return toast('Choose an image smaller than 15 MB.');
  const names=ticketRows.map(row=>row.name.trim().toLowerCase());if(names.some((value,index)=>!value||names.indexOf(value)!==index))return toast('Choose each ticket category only once. Remove duplicates.');
  for(const row of ticketRows){if(row.price===''||!Number.isFinite(Number(row.price))||Number(row.price)<0||!Number.isInteger(Number(row.quantity))||Number(row.quantity)<1||Number(row.quantity)>100000)return toast('Enter a valid price and whole-number quantity for every ticket category.')}
  const startsAt=new Date(dateValue+'T'+timeValue+':00+03:00'),endsAt=new Date(endDateValue+'T'+endTimeValue+':00+03:00');
@@ -3321,7 +3403,7 @@ async function hostCreateEvent(){
  if(!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)return toast('The event end must be after its start. For overnight events, choose the final date.');
  if(button){button.disabled=true;button.textContent='Preparing poster…'}let path=null,eventId=null,uploaded=false,stage='Preparing poster';
  try{
-  const poster=await prepareHostEventPoster(file);
+  const poster=hostPosterSourceFile===file&&hostPosterReadyFile?hostPosterReadyFile:hostPosterSourceFile===file&&hostPosterPreparation?await hostPosterPreparation:await prepareHostEventPoster(file);
   const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)+'-'+crypto.randomUUID().slice(0,8),extension=poster.type==='image/png'?'png':'jpg';
   path='hosts/'+hostProfile.id+'/'+slug+'.'+extension;
   let uploadError=null;
@@ -3336,7 +3418,7 @@ async function hostCreateEvent(){
     if(attempt<3)await new Promise(resolve=>setTimeout(resolve,700*attempt));
    }
   }
-  if(!uploaded)throw new Error('Poster upload failed after 3 attempts. '+(uploadError?.message||'Check your connection and try again.'));
+  if(!uploaded){const details=[uploadError?.name,uploadError?.message,uploadError?.statusCode?'HTTP '+uploadError.statusCode:'',uploadError?.error].filter(Boolean).join(' · ');throw new Error('Poster upload failed after 3 attempts. '+(details||'Check your connection and try again.')+(uploadError?.message==='Failed to fetch'?' The phone browser did not receive a response from Storage.':''));}
   const imageUrl=supabaseClient.storage.from('event-posters').getPublicUrl(path).data.publicUrl;
   stage='Saving event details';if(button)button.textContent='Saving event details…';
   const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:hostSubscriptionIsActive(hostProfile)?'published':'draft'};
