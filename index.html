@@ -1949,14 +1949,14 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <div class="field"><label for="hostMpesaPhone">M-Pesa number for ticket payments</label><input id="hostMpesaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
     <input id="hostBusinessType" type="hidden" value="Events"><input id="hostSocial" type="hidden" value=""><input id="hostAbout" type="hidden" value="">
     <button class="btn full auth-submit" id="hostApplyBtn" type="button" onclick="hostRegister()">Create host account</button>
-    <p class="auth-footnote">Create your account once, then enter the 6-digit email code to verify your address. You will not need a code for future password logins. Organiser tools unlock after your subscription payment is confirmed.</p>
+    <p class="auth-footnote">Create your account once, then enter the 8-digit email code to verify your address. You will not need a code for future password logins. Organiser tools unlock after your subscription payment is confirmed.</p>
    </div>
    <div id="hostSignupOtpPanel" class="auth-form host-otp-panel" style="display:none">
     <div class="auth-kicker">EMAIL VERIFICATION</div>
     <h2 class="host-otp-heading">Enter your verification code.</h2>
-    <p class="auth-intro">We sent a 6-digit code to <strong id="hostOtpEmailLabel"></strong>. Enter it below to verify your email once and finish creating your organiser account.</p>
+    <p class="auth-intro">We sent a 8-digit code to <strong id="hostOtpEmailLabel"></strong>. Enter it below to verify your email once and finish creating your organiser account.</p>
     <input id="hostOtpEmail" type="hidden" value="">
-    <div class="field"><label for="hostSignupOtp">6-digit verification code</label><input id="hostSignupOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"></div>
+    <div class="field"><label for="hostSignupOtp">8-digit verification code</label><input id="hostSignupOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="000000" oninput="this.value=this.value.replace(/\D/g,'').slice(0,8)"></div>
     <button class="btn full auth-submit" id="hostVerifyOtpBtn" type="button" onclick="hostVerifySignupOtp()">Verify email</button>
     <button class="auth-switch" id="hostResendOtpBtn" type="button" onclick="hostResendSignupOtp()">Resend verification code</button>
     <button class="auth-switch" type="button" onclick="showHostAuth('signup')">Use a different email address</button>
@@ -2924,7 +2924,7 @@ async function hostResendSignupCodeFromLogin(){
 async function hostVerifySignupOtp(){
  const email=document.getElementById('hostOtpEmail')?.value.trim().toLowerCase(),token=document.getElementById('hostSignupOtp')?.value.trim(),button=document.getElementById('hostVerifyOtpBtn');
  if(!email)return hostStatus('The email address is missing. Return to sign-up and try again.');
- if(!/^\d{6}$/.test(token||''))return hostStatus('Enter the 6-digit code from your email.');
+ if(!/^\d{8}$/.test(token||''))return hostStatus('Enter the 6-digit code from your email.');
  if(button){button.disabled=true;button.textContent='Verifying…'}
  setHostAuthLoading(true,'Verifying your email address…');
  try{
