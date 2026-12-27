@@ -3281,7 +3281,7 @@ async function saveDefaultHostSubscriptionSettings(){
   toast('New organiser subscription defaults saved.');
  }catch(error){toast('Could not save subscription defaults: '+(error.message||'Unknown error'))}
 }
-async function retryHostApplicationNotificationasync function retryHostApplicationNotification(userId){
+async function retryHostApplicationNotification(userId){
  try{
   const {data,error}=await supabaseClient.functions.invoke('notify-host-application-signup',{body:{user_id:userId}});
   if(error||data?.error)throw error||new Error(data.error);
