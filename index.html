@@ -3291,6 +3291,7 @@ function hostPosterMime(file){
  if(type==='image/jpeg'||type==='image/pjpeg'||type==='image/jpg')return 'image/jpeg';
  if(type==='image/png')return 'image/png';
  if(type==='image/webp')return 'image/webp';
+ if(type.startsWith('image/'))return '';
  const ext=String(file?.name||'').split('.').pop().toLowerCase();
  if(ext==='jpg'||ext==='jpeg')return 'image/jpeg';
  if(ext==='png')return 'image/png';
