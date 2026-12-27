@@ -3291,6 +3291,20 @@ function previewHostPoster(){
  if(hostPosterPreviewUrl)URL.revokeObjectURL(hostPosterPreviewUrl);hostPosterPreviewUrl=URL.createObjectURL(file);
  if(image)image.src=hostPosterPreviewUrl;if(name)name.textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';if(box)box.hidden=false;
 }
+async function prepareHostEventPoster(file){
+ if(!file)return file;
+ try{
+  let bitmap=null;
+  if(typeof createImageBitmap==='function')bitmap=await createImageBitmap(file);
+  if(!bitmap)return file;
+  const maxSide=1600,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height)),width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d');if(!ctx){bitmap.close?.();return file}
+  ctx.drawImage(bitmap,0,0,width,height);bitmap.close?.();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82));
+  return blob&&blob.size>0?new File([blob],(file.name||'event-poster').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg',lastModified:Date.now()}):file;
+ }catch(error){console.warn('Poster optimisation skipped:',error);return file}
+}
 async function hostCreateEvent(){
  if(!hostProfile)return toast('Host sign-in required.');
  const title=document.getElementById('hostEventTitle').value.trim(),venue=document.getElementById('hostEventVenue').value.trim(),dateValue=document.getElementById('hostEventDate').value,timeValue=document.getElementById('hostEventTime').value||'19:00';
@@ -3306,17 +3320,32 @@ async function hostCreateEvent(){
  if(!Number.isFinite(endsAt.getTime())||endsAt<=startsAt)return toast('The event end must be after its start. For overnight events, choose the final date.');
  if(button){button.disabled=true;button.textContent='Saving event…'}let path=null,eventId=null;
  try{
-  const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)+'-'+crypto.randomUUID().slice(0,8),extension=file.type==='image/png'?'png':'jpg';
+  let stage='Preparing poster';const poster=await prepareHostEventPoster(file);
+  const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)+'-'+crypto.randomUUID().slice(0,8),extension=poster.type==='image/png'?'png':'jpg';
   path='hosts/'+hostProfile.id+'/'+slug+'.'+extension;
-  const {error:uploadError}=await supabaseClient.storage.from('event-posters').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
+  let uploaded=false,uploadError=null;
+  stage='Uploading poster';
+  for(let attempt=1;attempt<=3;attempt++){
+   try{
+    const result=await supabaseClient.storage.from('event-posters').upload(path,poster,{contentType:poster.type||file.type,cacheControl:'3600',upsert:false});
+    if(result.error)throw result.error;
+    uploaded=true;uploadError=null;break;
+   }catch(error){
+    uploadError=error;
+    if(attempt<3)await new Promise(resolve=>setTimeout(resolve,700*attempt));
+   }
+  }
+  if(!uploaded)throw new Error('Poster upload failed after 3 attempts. '+(uploadError?.message||'Check your connection and try again.'));
   const imageUrl=supabaseClient.storage.from('event-posters').getPublicUrl(path).data.publicUrl;
+  stage='Saving event details';
   const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:hostSubscriptionIsActive(hostProfile)?'published':'draft'};
   const {data:event,error:eventError}=await supabaseClient.from('events').insert(row).select('id').single();if(eventError)throw eventError;eventId=event.id;
+  stage='Saving ticket categories';
   const {error:ticketError}=await supabaseClient.from('ticket_types').insert(ticketRows.map(ticket=>({event_id:eventId,name:ticket.name,price:Number(ticket.price),currency:'KES',total_quantity:Number(ticket.quantity),reserved_quantity:0,sold_quantity:0,is_active:true})));if(ticketError)throw ticketError;
   ['hostEventTitle','hostEventVenue','hostEventDate','hostEventEndDate','hostEventPhone','hostEventDescription'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
   document.getElementById('hostEventTime').value='19:00';document.getElementById('hostEventEndTime').value='23:59';resetHostTicketTypeRows();clearHostPosterPreview();
   await loadHostDashboard();showHostView('events');toast(hostSubscriptionIsActive(hostProfile)?'Event published with '+ticketRows.length+' ticket '+(ticketRows.length===1?'category':'categories')+'.':'Event saved as a private draft. It will be publishable after your subscription is configured and payment is confirmed.');
- }catch(error){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(path)await supabaseClient.storage.from('event-posters').remove([path]);toast('Could not save event: '+(error.message||'Unknown error'))}
+ }catch(error){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(path&&uploaded)await supabaseClient.storage.from('event-posters').remove([path]);console.error('Host event save failed at '+stage+':',error);toast('Could not save event — '+stage+': '+(error.message||'Unknown error'))}
  finally{if(button){button.disabled=false;button.textContent='Save event'}}
 }
 if(document.getElementById('hostTicketTypeRows')&&!document.querySelector('#hostTicketTypeRows [data-host-ticket-row]'))addHostTicketTypeRow();
