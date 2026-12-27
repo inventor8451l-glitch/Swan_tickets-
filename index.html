@@ -2223,7 +2223,7 @@ let eventExpiryRefreshTimer=null;
 function scheduleEventExpiryRefresh(){
  if(eventExpiryRefreshTimer)clearTimeout(eventExpiryRefreshTimer);
  const next=Math.min(...s.events.map(event=>Number(event.expiresAt)).filter(value=>Number.isFinite(value)&&value>Date.now()));
- if(Number.isFinite(next))eventExpiryRefreshTimer=setTimeout(()=>loadEvents(),Math.max(1000,next-Date.now()+1000));
+ if(Number.isFinite(next))eventExpiryRefreshTimer=setTimeout(()=>loadEvents(),Math.min(2147483647,Math.max(1000,next-Date.now()+1000)));
 }
 async function loadEvents(){
  try{
@@ -3271,10 +3271,12 @@ async function loadHostManagement(){
   const nextStatus=host.status==='approved'?'suspended':'approved',statusLabel=host.status==='approved'?'Suspend':'Reinstate';
   const terminate=host.status==='terminated'?'':'<button class="btn ghost small" data-host-action="host-status" data-id="'+esc(host.id)+'" data-status="terminated">Terminate</button>';
   const due=host.subscription_due_at?' · Expires '+new Date(host.subscription_due_at).toLocaleDateString('en-KE',{timeZone:'Africa/Nairobi'}):'';
-  return '<article class="glass host-directory-card"><div class="row"><div class="host-directory-identity">'+(host.avatar_url?'<img class="host-directory-avatar" src="'+esc(host.avatar_url)+'" alt="">':'<span class="host-directory-avatar-fallback">'+esc((host.business_name||'H').slice(0,1).toUpperCase())+'</span>')+'<b>'+esc(host.business_name)+'</b></div><span class="host-status">'+esc(host.status)+'</span></div><p class="muted">'+esc(host.contact_email)+' · '+esc(normalizeKenyanPhone(host.contact_phone)||host.contact_phone||'')+'</p><p class="muted">Subscription: '+esc(host.subscription_status)+' · '+money(host.subscription_fee)+' · '+Number(host.subscription_period_days||30)+' days'+due+'</p><div class="host-action-row"><button class="btn ghost small" data-host-action="host-status" data-id="'+esc(host.id)+'" data-status="'+nextStatus+'">'+statusLabel+'</button>'+terminate+'</div></article>';
+  return '<article class="glass host-directory-card"><div class="row"><div class="host-directory-identity">'+(host.avatar_url?'<img class="host-directory-avatar" src="'+esc(host.avatar_url)+'" alt="">':'<span class="host-directory-avatar-fallback">'+esc((host.business_name||'H').slice(0,1).toUpperCase())+'</span>')+'<b>'+esc(host.business_name)+'</b></div><span class="host-status">'+esc(host.status)+'</span></div><p class="muted">'+esc(host.contact_email)+' · '+esc(normalizeKenyanPhone(host.contact_phone)||host.contact_phone||'')+'</p><p class="muted">Subscription: '+esc(host.subscription_status)+' · '+money(host.subscription_fee)+' · '+Number(host.subscription_period_days||30)+' days'+due+'</p><div class="host-action-row"><button class="btn ghost small" data-host-action="host-fee" data-id="'+esc(host.id)+'">Change fee</button><button class="btn ghost small" data-host-action="host-period" data-id="'+esc(host.id)+'" data-period="'+Number(host.subscription_period_days||30)+'">Change duration</button><button class="btn ghost small" data-host-action="host-status" data-id="'+esc(host.id)+'" data-status="'+nextStatus+'">'+statusLabel+'</button>'+terminate+'</div></article>';
  }).join(''):'<div class="glass host-panel"><p class="muted">No organiser accounts yet.</p></div>';
  directory.onclick=async event=>{
   const button=event.target.closest('button[data-host-action]');if(!button)return;
+  if(button.dataset.hostAction==='host-fee')return setHostFee(button.dataset.id);
+  if(button.dataset.hostAction==='host-period')return setHostPeriod(button.dataset.id,button.dataset.period);
   if(button.dataset.hostAction==='host-status')return setHostStatus(button.dataset.id,button.dataset.status);
  };
  renderAdminAnalytics();
