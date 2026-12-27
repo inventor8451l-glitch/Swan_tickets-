@@ -1954,7 +1954,7 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <button class="btn full auth-submit" type="button" onclick="hostUpdatePassword()">Save new password</button>
     <button class="auth-switch" type="button" onclick="showHostAuth('login')">Back to log in</button>
    </div>
-   <div id="hostApplicationStatus" class="auth-status" style="display:none" aria-live="polite"></div>
+   <div id="hostAuthStatus" class="auth-status" style="display:none" aria-live="polite"></div>
   </div>
   <p class="auth-legal">By continuing, you agree to the SWAN TICKETS organiser terms and payment rules.</p>
  </div>
@@ -2863,28 +2863,12 @@ function showHostAuth(mode){
  if(recoveryPanel)recoveryPanel.style.display='none';
  document.getElementById('hostSignupTab')?.classList.toggle('active',signup);
  document.getElementById('hostLoginTab')?.classList.toggle('active',!signup);
- const status=document.getElementById('hostApplicationStatus');if(status){status.style.display='none';status.textContent=''}
+ const status=document.getElementById('hostAuthStatus');if(status){status.style.display='none';status.textContent=''}
 }
-function hostStatus(message){const el=document.getElementById('hostApplicationStatus');if(el){el.style.display='block';el.textContent=message}}
+function hostStatus(message){const el=document.getElementById('hostAuthStatus');if(el){el.style.display='block';el.textContent=message}}
 function hostFormData(){return{business_name:document.getElementById('hostBusinessName').value.trim(),contact_name:document.getElementById('hostContactName').value.trim(),email:document.getElementById('hostRegEmail').value.trim().toLowerCase(),phone:document.getElementById('hostPhone').value.trim(),mpesa_phone:document.getElementById('hostMpesaPhone').value.trim(),business_type:document.getElementById('hostBusinessType').value,website_or_social:document.getElementById('hostSocial').value.trim(),about_business:document.getElementById('hostAbout').value.trim()}}
 function hostDraftSave(data){try{localStorage.setItem('swanHostApplicationDraft',JSON.stringify(data))}catch{}}
 function hostDraftRead(){try{return JSON.parse(localStorage.getItem('swanHostApplicationDraft')||'null')}catch{return null}}
-async function saveHostApplication(user,data){
- if(data){const {error:metadataError}=await supabaseClient.auth.updateUser({data:{host_application:data}});if(metadataError)console.warn('Could not refresh saved application metadata',metadataError)}
- const {data:existing,error:lookupError}=await supabaseClient.from('host_applications').select('id,status,notification_status').eq('user_id',user.id).maybeSingle();if(lookupError)throw lookupError;
- if(existing){
-  localStorage.removeItem('swanHostApplicationDraft');
-  if(existing.status==='pending')try{await supabaseClient.functions.invoke('notify-host-application-signup',{body:{user_id:user.id}})}catch(e){console.warn('Admin application notification is pending retry',e)}
-  hostStatus(existing.status==='pending'?'Your application is safely recorded and is being reviewed.':existing.status==='approved'?'Your application is approved. Sign in to open your host dashboard.':'Your previous application was not approved. Please contact SWAN TICKETS support.');
-  return existing;
- }
- const row={user_id:user.id,business_name:data.business_name,contact_name:data.contact_name,email:user.email||data.email,phone:data.phone,mpesa_phone:data.mpesa_phone,business_type:data.business_type,website_or_social:data.website_or_social||null,about_business:data.about_business||null,status:'pending'};
- const {data:created,error}=await supabaseClient.from('host_applications').insert(row).select('id,status').single();if(error)throw error;
- localStorage.removeItem('swanHostApplicationDraft');
- let emailNotice='';try{const {data:mailData,error:mailError}=await supabaseClient.functions.invoke('notify-host-application-signup',{body:{user_id:user.id}});if(mailError||mailData?.error)throw mailError||new Error(mailData.error)}catch(e){console.error('Host application email notification failed',e);emailNotice=' The admin email is awaiting retry.'}
- hostStatus('Application submitted and safely recorded. SWAN TICKETS will review it.'+emailNotice);return created;
-}
-
 function setHostAuthLoading(active,message){
  const overlay=document.getElementById('hostAuthLoading'),title=document.getElementById('hostAuthLoadingTitle');
  if(title&&message)title.textContent=message;
