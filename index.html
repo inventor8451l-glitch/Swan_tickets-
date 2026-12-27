@@ -3395,7 +3395,8 @@ async function previewHostPoster(){
  hostPosterPreparation=task;
  try{await task}catch(error){
   if(token===hostPosterPreviewToken){
-   hostPosterReadyFile=null;
+   hostPosterReadyFile=null;hostPosterSourceFile=null;hostPosterPreparation=null;
+   if(input)input.value='';
    if(hostPosterPreviewUrl){URL.revokeObjectURL(hostPosterPreviewUrl);hostPosterPreviewUrl=null}
    if(image){image.removeAttribute('src');image.style.display='none'}
    if(name)name.textContent=error.message||'Poster preview failed.';
