@@ -1956,7 +1956,7 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <h2 class="host-otp-heading">Enter your verification code.</h2>
     <p class="auth-intro">We sent a 6-digit code to <strong id="hostOtpEmailLabel"></strong>. Enter it below to verify your email once and finish creating your organiser account.</p>
     <input id="hostOtpEmail" type="hidden" value="">
-    <div class="field"><label for="hostSignupOtp">6-digit verification code</label><input id="hostSignupOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6)"></div>
+    <div class="field"><label for="hostSignupOtp">6-digit verification code</label><input id="hostSignupOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"></div>
     <button class="btn full auth-submit" id="hostVerifyOtpBtn" type="button" onclick="hostVerifySignupOtp()">Verify email</button>
     <button class="auth-switch" id="hostResendOtpBtn" type="button" onclick="hostResendSignupOtp()">Resend verification code</button>
     <button class="auth-switch" type="button" onclick="showHostAuth('signup')">Use a different email address</button>
@@ -2924,7 +2924,7 @@ async function hostResendSignupCodeFromLogin(){
 async function hostVerifySignupOtp(){
  const email=document.getElementById('hostOtpEmail')?.value.trim().toLowerCase(),token=document.getElementById('hostSignupOtp')?.value.trim(),button=document.getElementById('hostVerifyOtpBtn');
  if(!email)return hostStatus('The email address is missing. Return to sign-up and try again.');
- if(!/^\\d{6}$/.test(token||''))return hostStatus('Enter the 6-digit code from your email.');
+ if(!/^\d{6}$/.test(token||''))return hostStatus('Enter the 6-digit code from your email.');
  if(button){button.disabled=true;button.textContent='Verifying…'}
  setHostAuthLoading(true,'Verifying your email address…');
  try{
