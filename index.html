@@ -3091,7 +3091,11 @@ async function loadHostDashboard(){
   showAvatar('hostWelcomeAvatar','hostWelcomeAvatarFallback',host.avatar_url);
   showAvatar('hostProfileAvatarPreview','hostProfileAvatarFallback',host.avatar_url);
   const avatarInput=document.getElementById('hostProfileAvatarFile');if(avatarInput)avatarInput.value='';
-  if(!document.getElementById('hostEventPhone').value)document.getElementById('hostEventPhone').value=host.contact_phone||'';
+  const eventPhoneInput=document.getElementById('hostEventPhone');
+  if(eventPhoneInput&&!normalizeKenyanPhone(eventPhoneInput.value)){
+   const savedEventPhone=normalizeKenyanPhone(host.contact_phone);
+   if(savedEventPhone)eventPhoneInput.value=savedEventPhone;
+  }
   const {data:settings,error:settingsError}=await supabaseClient.from('platform_settings').select('mpesa_number,default_host_subscription_fee,default_host_subscription_period_days').eq('id',1).maybeSingle();if(settingsError)throw settingsError;
   const {data:payments,error:paymentsError}=await supabaseClient.from('host_subscription_payments').select('id,status,amount,receipt_code,admin_note,created_at').eq('host_id',host.id).order('created_at',{ascending:false}).limit(5);if(paymentsError)throw paymentsError;
   const pendingPayment=(payments||[]).find(p=>p.status==='pending');
