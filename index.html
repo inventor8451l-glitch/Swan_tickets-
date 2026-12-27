@@ -3363,9 +3363,6 @@ async function hostUpdateProfile(){
 supabaseClient.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY')showHostPasswordRecovery();
  if(event==='SIGNED_OUT')clearPublicSearchInputs();
- if(event==='SIGNED_IN'&&session?.user&&new URLSearchParams(location.search).get('host')==='1'){
-  setTimeout(()=>loadHostDashboard().catch(error=>{go('hostApply');showHostAuth('login');hostStatus(error.message||'Email confirmed. Log in to continue to organiser subscription.')}),0);
- }
 });
 (function restoreHostConfirmationRoute(){
  const params=new URLSearchParams(location.search);if(params.get('host')!=='1')return;
