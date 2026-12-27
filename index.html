@@ -3517,8 +3517,9 @@ async function hostCreateEvent(){
      if(!published)throw new Error('The event and ticket categories were saved, but the publish status was not changed.');
     }
    }catch(error){
-    const check=await supabaseClient.from('events').select('status').eq('id',eventId).maybeSingle().catch(()=>({data:null,error:null}));
-    published=check.data?.status==='published';
+    let checkData=null;
+    try{const check=await supabaseClient.from('events').select('status').eq('id',eventId).maybeSingle();checkData=check.data}catch(verifyError){console.warn('Could not verify the publish status:',verifyError)}
+    published=checkData?.status==='published';
     if(!published)publishWarning=error?.message||'The event was saved as a draft. Use Publish from your event list to retry.';
    }
   }
