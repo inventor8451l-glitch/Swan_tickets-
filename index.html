@@ -1864,6 +1864,16 @@ html,body{min-height:100%;overflow-x:hidden!important}
  #hostApply .auth-tab,#hostApply .auth-form .auth-submit{transition:none!important}
 }
 </style>
+<style>
+/* Final mobile organiser layout: menu owns a row below the organiser heading */
+@media(max-width:899px){
+ #hostWorkspace #hostWorkspaceContent[style*="display: block"]{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ #hostWorkspace #hostMenuToggle{display:grid!important;position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;float:none!important;clear:both!important;place-items:center!important;width:46px!important;height:46px!important;min-height:46px!important;margin:14px 0!important;z-index:2!important}
+ #hostWorkspace .host-view-switch{position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:0!important}
+ #hostWorkspace .host-main-content{display:block!important;width:100%!important;min-width:0!important}
+ #hostWorkspace .host-view{width:100%!important;min-width:0!important}
+}
+</style>
 </head><body><div class="app"><header class="top"><div class="brand" role="link" tabindex="0" aria-label="SWAN TICKETS home" onclick="go('home')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home')}"><img id="swanQuietAdminKey" class="mark swan-brand-logo" src="/870092544_1795728860364990.jpg" alt="Swan Tickets logo" width="44" height="44" decoding="async"><div><b>SWAN <span>TICKETS</span></b><small>GO WHERE YOU FEEL</small></div></div><div class="top-actions"><button class="become-host-top" type="button" onclick="go('hostApply')">Become a Host</button><button class="round search-trigger" aria-label="Search events" onclick="go('events');setTimeout(()=>document.getElementById('search')?.focus(),80)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="round top-cart-button" aria-label="Your cart" onclick="go('cart')"><span class="top-cart-badge" id="topCartBadge">0</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.1a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></button></div></header><main>
 <section class="screen active" id="home"><div class="home-search"><input id="homeSearch" name="public-event-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search events by title" placeholder="Search events by title..." oninput="syncHomeSearch()" onkeydown="if(event.key==='Enter')runHomeSearch()"><button onclick="runHomeSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="featured-widget" id="featuredCarousel" aria-label="Featured events carousel"></div><div class="featured-dots" id="featuredDots" aria-label="Choose featured event"></div><div class="chips category-strip" id="homechips"></div><div class="section"><div><h2>Upcoming & Live Events</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="grid home-event-grid" id="homeEventGrid"></div><div class="section"><div><h2>Trending Now</h2></div><button class="link" onclick="go('events')">View all →</button></div><div class="trending-wheel" id="trendingEventGrid" aria-label="Trending events carousel"><div class="wheel-track" id="trendingWheelTrack"></div><button class="wheel-control prev" onclick="moveTrending(-1)" aria-label="Previous trending event">‹</button><button class="wheel-control next" onclick="moveTrending(1)" aria-label="Next trending event">›</button><div class="wheel-dots" id="trendingWheelDots"></div></div><div class="glass" style="padding:19px;margin:22px 0 10px"><div class="eyebrow">For event organisers</div><h2 style="font:26px Georgia;margin:6px 0 8px">Have an event coming up?</h2><p class="muted" style="line-height:1.7">Bring your event to SWAN TICKETS. Apply to become an independent host, manage your own events and receive ticket payments directly through your M-Pesa number.</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="button" onclick="go('hostApply')" style="flex:1">Become a Host →</button><a class="btn ghost" href="tel:+254798805620" style="flex:1;text-align:center;text-decoration:none">Call Swan Tickets</a></div></div></section>
 <section class="screen" id="events"><div class="eyebrow">The good stuff</div><h1 style="font:34px Georgia;margin:5px 0">Explore events</h1><input class="search" id="search" name="public-event-search-results" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search events and venues" placeholder="Search events, venues..." oninput="renderEvents()"><div class="chips" id="eventchips"></div><div class="section"><div><div class="eyebrow">Discover what's on</div><h2>Coming up</h2></div><span class="muted" id="count"></span></div><div class="grid" id="eventgrid"></div></section>
@@ -3048,7 +3058,7 @@ function renderHostSubscriptionNotice(host){
  else if(active&&validDue){text.textContent='Your subscription expires on '+dateLabel+'. '+(daysLeft<=1?'Less than one day remains.':daysLeft+' days remaining.');}
  else if(host.subscription_status==='active'&&!validDue){text.textContent='Your subscription is marked active, but its expiry date is missing. Please contact SWAN TICKETS support before publishing.';}
  else if(active){text.textContent='Your subscription is active until '+dateLabel+'.';}
- else{text.textContent='Your organiser access is approved. Your subscription period starts when your payment is verified.';}
+ else{text.textContent='Your organiser workspace is ready. You can create private event drafts while SWAN TICKETS prepares your subscription plan. Publishing unlocks after your plan is configured and payment is confirmed.';}
 }
 async function loadHostDashboard(){
  const lock=document.getElementById('hostWorkspaceLock'),content=document.getElementById('hostWorkspaceContent');if(!lock||!content)return;
@@ -3088,16 +3098,8 @@ async function loadHostDashboard(){
   renderHostSubscriptionNotice(host);
   if(subscriptionActive){instructions.textContent='Your '+periodLabel+' subscription is active until '+(host.subscription_due_at?new Date(host.subscription_due_at).toLocaleDateString('en-KE'):'further notice')+'.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
   else if(pendingPayment){instructions.textContent='Your payment receipt '+pendingPayment.receipt_code+' is awaiting SWAN TICKETS verification. Your '+periodLabel+' plan will start after the payment is approved.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true);if(status)status.textContent='Submitted '+new Date(pendingPayment.created_at).toLocaleString('en-KE')+'.'}
-  else if(Number(host.subscription_fee)<=0){instructions.textContent='Your organiser account is ready, but the subscription fee has not been configured yet. You can sign in now; event tools will unlock as soon as SWAN TICKETS publishes the subscription fee and confirms your payment.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
+  else if(Number(host.subscription_fee)<=0){instructions.textContent='Your organiser workspace is ready. SWAN TICKETS is preparing your subscription plan. You can create events and save them as private drafts while you wait. Your fee and payment instructions will appear here once your plan is configured.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=true)}
   else{instructions.textContent=(subscriptionExpired?'Your subscription has expired. Renew your ':'Pay for your ')+periodLabel+' plan by sending '+money(host.subscription_fee)+' to SWAN TICKETS M-Pesa number '+(settings?.mpesa_number||'not configured yet')+'. Then enter the M-Pesa receipt code and payer phone below. Do not send ticket-sale payments to this number.';panel.querySelectorAll('input,button').forEach(el=>el.disabled=!settings?.mpesa_number)}
-  const subscriptionActiveNow=hostSubscriptionIsActive(host);
-  content.classList.toggle('subscription-locked',!subscriptionActiveNow);
-  if(!subscriptionActiveNow){
-   hostEvents=[];hostOrders=[];
-   ['hostStatEvents','hostStatTickets','hostStatRemaining','hostStatViews','hostStatOrders'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='0'});
-   document.getElementById('hostStatSales').textContent='KES 0';
-   lock.style.display='none';content.style.display='block';go('hostWorkspace');showHostView('subscription');return;
-  }
   content.classList.remove('subscription-locked');
   const {data:events,error:eventError}=await supabaseClient.from('events').select('id,title,slug,category,description,venue,city,image_url,starts_at,ends_at,status,host_contact_phone,ticket_types(id,name,price,total_quantity,sold_quantity,reserved_quantity,is_active)').eq('host_id',host.id).order('created_at',{ascending:false});if(eventError)throw eventError;hostEvents=events||[];
   try{const {data:viewRows,error:viewError}=await supabaseClient.rpc('get_host_event_view_counts');if(viewError)throw viewError;const viewMap=new Map((viewRows||[]).map(row=>[row.event_id,Number(row.unique_views||0)]));hostEvents=hostEvents.map(event=>({...event,unique_views:viewMap.get(event.id)||0}))}
@@ -3112,7 +3114,7 @@ async function loadHostDashboard(){
  }catch(e){console.error('Host dashboard load failed:',e);lock.style.display='block';lock.textContent='We could not finish loading your host workspace. '+(e.message||'Please try again.');content.style.display='none';go('hostWorkspace')}
 }
 async function shareHostEvent(eventId){
- const event=hostEvents.find(item=>item.id===eventId);if(!event)return toast('Event could not be found.');
+ const event=hostEvents.find(item=>item.id===eventId);if(!event)return toast('Event could not be found.');if(event.status!=='published')return toast('This event is still a private draft. Publish it before sharing.');
  const url='https://www.swantickets.site/event.html?slug='+encodeURIComponent(event.slug||event.id);
  const dateLabel=new Date(event.starts_at).toLocaleString('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'full',timeStyle:'short'});
  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');if(!ctx)return toast('Poster creation is not available on this device.');
@@ -3286,7 +3288,6 @@ function previewHostPoster(){
 }
 async function hostCreateEvent(){
  if(!hostProfile)return toast('Host sign-in required.');
- if(!hostSubscriptionIsActive(hostProfile))return toast('Confirm your organiser subscription payment before creating an event.');
  const title=document.getElementById('hostEventTitle').value.trim(),venue=document.getElementById('hostEventVenue').value.trim(),dateValue=document.getElementById('hostEventDate').value,timeValue=document.getElementById('hostEventTime').value||'19:00';
  const endDateValue=document.getElementById('hostEventEndDate').value||dateValue,endTimeValue=document.getElementById('hostEventEndTime').value||'23:59';
  const phone=normalizeKenyanPhone(document.getElementById('hostEventPhone').value),file=document.getElementById('hostEventPoster').files?.[0],button=document.getElementById('hostCreateEventBtn');
@@ -3304,12 +3305,12 @@ async function hostCreateEvent(){
   path='hosts/'+hostProfile.id+'/'+slug+'.'+extension;
   const {error:uploadError}=await supabaseClient.storage.from('event-posters').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
   const imageUrl=supabaseClient.storage.from('event-posters').getPublicUrl(path).data.publicUrl;
-  const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:'published'};
+  const row={host_id:hostProfile.id,title,slug,category:document.getElementById('hostEventCategory').value,description:document.getElementById('hostEventDescription').value.trim(),venue,city:venue.includes(',')?venue.split(',').pop().trim():'',starts_at:startsAt.toISOString(),ends_at:endsAt.toISOString(),image_url:imageUrl,gallery_images:[imageUrl],host_contact_phone:phone,host_business_name:hostProfile.business_name,status:hostSubscriptionIsActive(hostProfile)?'published':'draft'};
   const {data:event,error:eventError}=await supabaseClient.from('events').insert(row).select('id').single();if(eventError)throw eventError;eventId=event.id;
   const {error:ticketError}=await supabaseClient.from('ticket_types').insert(ticketRows.map(ticket=>({event_id:eventId,name:ticket.name,price:Number(ticket.price),currency:'KES',total_quantity:Number(ticket.quantity),reserved_quantity:0,sold_quantity:0,is_active:true})));if(ticketError)throw ticketError;
   ['hostEventTitle','hostEventVenue','hostEventDate','hostEventEndDate','hostEventPhone','hostEventDescription'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
   document.getElementById('hostEventTime').value='19:00';document.getElementById('hostEventEndTime').value='23:59';resetHostTicketTypeRows();clearHostPosterPreview();
-  await loadHostDashboard();showHostView('events');toast('Event published with '+ticketRows.length+' ticket '+(ticketRows.length===1?'category':'categories')+'.');
+  await loadHostDashboard();showHostView('events');toast(hostSubscriptionIsActive(hostProfile)?'Event published with '+ticketRows.length+' ticket '+(ticketRows.length===1?'category':'categories')+'.':'Event saved as a private draft. It will be publishable after your subscription is configured and payment is confirmed.');
  }catch(error){if(eventId)await supabaseClient.from('events').delete().eq('id',eventId);if(path)await supabaseClient.storage.from('event-posters').remove([path]);toast('Could not save event: '+(error.message||'Unknown error'))}
  finally{if(button){button.disabled=false;button.textContent='Save event'}}
 }
