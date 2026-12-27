@@ -3287,46 +3287,6 @@ async function saveDefaultHostSubscriptionSettings(){
   toast('New organiser subscription defaults saved.');
  }catch(error){toast('Could not save subscription defaults: '+(error.message||'Unknown error'))}
 }
-async function retryHostApplicationNotification(userId){
- try{
-  const {data,error}=await supabaseClient.functions.invoke('notify-host-application-signup',{body:{user_id:userId}});
-  if(error||data?.error)throw error||new Error(data.error);
-  await loadHostManagement();
-  toast(data?.email_accepted===false?'Application is saved; notification failed and remains retryable.':'Admin notification accepted by the email provider.');
- }catch(e){toast('Could not send admin notification: '+(e.message||'Please retry.'))}
-}
-async function retryHostApprovalNotification(applicationId){
- const button=document.querySelector('[data-approval-email="'+applicationId+'"]');
- if(button){if(button.disabled)return;button.disabled=true;button.textContent='Sending…'}
- try{
-  const {data,error}=await supabaseClient.functions.invoke('notify-host-application',{body:{action:'approved',application_id:applicationId}});
-  if(error||data?.error)throw error||new Error(data.error);
-  await loadHostManagement();
-  toast(data?.already_sent?'The email was already accepted by the email provider.':'Approval email accepted by the email provider.');
- }catch(e){
-  let message=e.message||'The approval email could not be sent.';
-  try{const response=e.context;if(response&&typeof response.clone==='function'){const body=await response.clone().json();if(body?.error)message=body.error}}catch{}
-  await loadHostManagement().catch(()=>{});
-  toast('Organiser remains approved. Email retry failed: '+message);
- }finally{if(button){button.disabled=false;button.textContent='Send / retry approval email'}}
-}
-async function approveHostApplication(id){
- const input=document.getElementById('hostFee_'+id),periodInput=document.getElementById('hostPeriod_'+id),fee=Number(input?.value),period=Number(periodInput?.value);
- if(!input||input.value===''||!Number.isFinite(fee)||fee<1)return toast('Set a subscription fee of at least KES 1.');
- if(!periodInput||!Number.isInteger(period)||period<1||period>3650)return toast('Choose a valid subscription duration.');
- if(!confirm('Approve this organiser for '+money(fee)+' every '+period+' day(s)?'))return;
- try{
-  const {data:settings,error:settingsError}=await supabaseClient.from('platform_settings').select('mpesa_number').eq('id',1).maybeSingle();
-  if(settingsError)throw settingsError;
-  if(!settings?.mpesa_number?.trim()){showAdminView('settings');toast('Save the SWAN TICKETS M-Pesa number in Platform settings before approving a host.');return}
-  const {error}=await supabaseClient.rpc('admin_approve_host_application',{p_application_id:id,p_subscription_fee:fee,p_subscription_period_days:period});if(error)throw error;
-  const {data:mailData,error:emailError}=await supabaseClient.functions.invoke('notify-host-application',{body:{action:'approved',application_id:id}});
-  await loadHostManagement();
-  if(emailError||mailData?.error){let detail=mailData?.error||emailError?.message||'Email provider did not accept the message.';try{const response=emailError?.context;if(response&&typeof response.clone==='function'){const body=await response.clone().json();if(body?.error)detail=body.error}}catch{}showAppDialog('Organiser approved · email needs attention','The organiser account is approved, but the approval email was not accepted. The host remains approved. Use the retry action in the organiser directory after checking the reason below.',detail,'warning','Understood')}
-  else toast(mailData?.already_sent?'The approval email was already accepted by the provider.':'Organiser approved and the approval email was accepted by the provider.');
- }catch(e){toast('Approval failed: '+(e.message||'Unknown error'))}
-}
-async function rejectHostApplication(id){if(!confirm('Reject this host application?'))return;try{const {data,error}=await supabaseClient.rpc('admin_reject_host_application',{p_application_id:id,p_admin_notes:'Application declined by SWAN TICKETS'});if(error)throw error;await loadHostManagement();toast(data?'Application rejected.':'Application already reviewed.')}catch(e){toast('Could not reject application: '+e.message)}}
 async function setHostStatus(id,status){const action=status==='suspended'?'Suspend':status==='terminated'?'Terminate':'Reinstate';if(!confirm(action+' this host?'))return;try{const {error}=await supabaseClient.from('hosts').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadHostManagement();toast('Host status updated.')}catch(e){toast('Could not update host: '+e.message)}}
 async function setHostFee(id){const value=prompt('Enter the new subscription amount in KES:');if(value===null)return;const fee=Number(value);if(!Number.isFinite(fee)||fee<0)return toast('Enter a valid amount');try{const {error}=await supabaseClient.from('hosts').update({subscription_fee:fee,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadHostManagement();toast('Host fee updated.')}catch(e){toast('Could not update fee: '+e.message)}}
 async function setHostPeriod(id,currentPeriod){const value=prompt('Set subscription duration in days (1 to 3650). For an active subscription, the expiry date is recalculated from today. For an unpaid or expired plan, the new duration applies when the next payment is verified.', String(currentPeriod||30));if(value===null)return;const days=Number(value);if(!Number.isInteger(days)||days<1||days>3650)return toast('Enter a whole number from 1 to 3650 days.');try{const {data:dueAt,error}=await supabaseClient.rpc('admin_set_host_subscription_period',{p_host_id:id,p_subscription_period_days:days});if(error)throw error;await loadHostManagement();toast(dueAt?'Subscription updated. New expiry date: '+new Date(dueAt).toLocaleDateString('en-KE',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Nairobi'})+'.':'Duration saved. It will start when the next payment is verified.')}catch(e){toast('Could not update duration: '+e.message)}}
