@@ -1153,6 +1153,16 @@ button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
 .swan-ticket-vvip .swx-ticket-artwork-tag{background:linear-gradient(115deg,#f2dfa0,#b48b42)!important;color:#1c2018!important}
 @media(prefers-reduced-motion:reduce){.event-live-label,.swx-ticket-topline,.host-ticket-type-row,.host-event-card{animation:none!important;transition:none!important}}
 
+/* One-time organiser signup email OTP */
+#hostApply .host-otp-panel{padding-top:12px;animation:hostOtpEnter .22s ease both}
+#hostApply .host-otp-heading{margin:8px 0 10px;color:#f7f4e9;font:clamp(27px,6vw,34px)/1.12 Georgia,serif}
+#hostApply #hostSignupOtp{width:100%;min-height:62px;text-align:center;font-size:27px;font-weight:850;letter-spacing:.38em;padding-left:.55em;background:#071810;border:1px solid #668a6d;color:#fff8e9;border-radius:14px}
+#hostApply #hostSignupOtp::placeholder{color:#718478;letter-spacing:.3em}
+#hostApply .host-otp-panel .auth-switch{display:block;width:100%;margin:10px 0;text-align:center;min-height:42px}
+#hostApply #hostResendOtpBtn:disabled,#hostApply #hostVerifyOtpBtn:disabled{opacity:.55;cursor:wait}
+@keyframes hostOtpEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#hostApply .host-otp-panel{animation:none!important}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -1939,13 +1949,24 @@ html,body{min-height:100%;overflow-x:hidden!important}
     <div class="field"><label for="hostMpesaPhone">M-Pesa number for ticket payments</label><input id="hostMpesaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX"></div>
     <input id="hostBusinessType" type="hidden" value="Events"><input id="hostSocial" type="hidden" value=""><input id="hostAbout" type="hidden" value="">
     <button class="btn full auth-submit" id="hostApplyBtn" type="button" onclick="hostRegister()">Create host account</button>
-    <p class="auth-footnote">Create your account once. The email confirmation verifies your email address only — it is not an application review. Your organiser tools unlock after your SWAN TICKETS subscription payment is confirmed.</p>
+    <p class="auth-footnote">Create your account once, then enter the 6-digit email code to verify your address. You will not need a code for future password logins. Organiser tools unlock after your subscription payment is confirmed.</p>
+   </div>
+   <div id="hostSignupOtpPanel" class="auth-form host-otp-panel" style="display:none">
+    <div class="auth-kicker">EMAIL VERIFICATION</div>
+    <h2 class="host-otp-heading">Enter your verification code.</h2>
+    <p class="auth-intro">We sent a 6-digit code to <strong id="hostOtpEmailLabel"></strong>. Enter it below to verify your email once and finish creating your organiser account.</p>
+    <input id="hostOtpEmail" type="hidden" value="">
+    <div class="field"><label for="hostSignupOtp">6-digit verification code</label><input id="hostSignupOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,6)"></div>
+    <button class="btn full auth-submit" id="hostVerifyOtpBtn" type="button" onclick="hostVerifySignupOtp()">Verify email</button>
+    <button class="auth-switch" id="hostResendOtpBtn" type="button" onclick="hostResendSignupOtp()">Resend verification code</button>
+    <button class="auth-switch" type="button" onclick="showHostAuth('signup')">Use a different email address</button>
    </div>
    <div id="hostLoginPanel" class="auth-form" style="display:none">
     <div class="field"><label for="hostLoginEmail">Email address</label><input id="hostLoginEmail" type="email" autocomplete="username" placeholder="you@example.com"></div>
     <div class="field"><label for="hostLoginPassword">Password</label><input id="hostLoginPassword" type="password" autocomplete="current-password" placeholder="Your password"></div>
     <button class="btn full auth-submit" id="hostLoginBtn" onclick="hostSignIn()">Log in securely</button>
     <button class="auth-forgot" type="button" onclick="hostSendPasswordReset()">Forgot password?</button>
+    <button class="auth-switch" type="button" onclick="hostResendSignupCodeFromLogin()">Need to verify your email? Send a code</button>
     <button class="auth-switch" type="button" onclick="showHostAuth('signup')">New to SWAN TICKETS? Create an account</button>
    </div>
 
@@ -2857,14 +2878,64 @@ function syncHomeSearch(){const q=document.getElementById('homeSearch')?.value||
 
 let hostProfile=null,hostEvents=[],hostOrders=[];
 function showHostAuth(mode){
- const signup=mode==='signup',signupPanel=document.getElementById('hostSignupPanel'),loginPanel=document.getElementById('hostLoginPanel'),recoveryPanel=document.getElementById('hostPasswordRecoveryPanel'),tabs=document.querySelector('#hostApply .auth-tabs');
+ const signup=mode==='signup',signupPanel=document.getElementById('hostSignupPanel'),loginPanel=document.getElementById('hostLoginPanel'),otpPanel=document.getElementById('hostSignupOtpPanel'),recoveryPanel=document.getElementById('hostPasswordRecoveryPanel'),tabs=document.querySelector('#hostApply .auth-tabs');
  if(tabs)tabs.style.display='grid';
  if(signupPanel)signupPanel.style.display=signup?'block':'none';
  if(loginPanel)loginPanel.style.display=signup?'none':'block';
+ if(otpPanel)otpPanel.style.display='none';
  if(recoveryPanel)recoveryPanel.style.display='none';
  document.getElementById('hostSignupTab')?.classList.toggle('active',signup);
  document.getElementById('hostLoginTab')?.classList.toggle('active',!signup);
  const status=document.getElementById('hostAuthStatus');if(status){status.style.display='none';status.textContent=''}
+}
+function hostShowSignupOtp(email,message=''){
+ const signup=document.getElementById('hostSignupPanel'),login=document.getElementById('hostLoginPanel'),otp=document.getElementById('hostSignupOtpPanel'),recovery=document.getElementById('hostPasswordRecoveryPanel'),tabs=document.querySelector('#hostApply .auth-tabs');
+ if(signup)signup.style.display='none';if(login)login.style.display='none';if(recovery)recovery.style.display='none';if(otp)otp.style.display='block';if(tabs)tabs.style.display='none';
+ const clean=String(email||'').trim().toLowerCase();
+ const input=document.getElementById('hostOtpEmail'),label=document.getElementById('hostOtpEmailLabel'),code=document.getElementById('hostSignupOtp');
+ if(input)input.value=clean;if(label)label.textContent=clean;if(code)code.value='';
+ const status=document.getElementById('hostAuthStatus');if(status){status.style.display=message?'block':'none';status.textContent=message}
+ setTimeout(()=>code?.focus(),80);
+}
+async function hostResendSignupOtp(){
+ const email=document.getElementById('hostOtpEmail')?.value.trim().toLowerCase();
+ const button=document.getElementById('hostResendOtpBtn');
+ if(!email)return hostStatus('Enter the email address you used to register.');
+ if(button){button.disabled=true;button.textContent='Sending code…'}
+ try{
+  const {error}=await supabaseClient.auth.resend({type:'signup',email});
+  if(error)throw error;
+  hostStatus('A new 6-digit verification code has been sent to '+email+'. Check your inbox and Spam/Junk folder.');
+ }catch(error){hostStatus(error?.message||'Could not resend the verification code. Please try again shortly.')}
+ finally{if(button){button.disabled=false;button.textContent='Resend verification code'}}
+}
+async function hostResendSignupCodeFromLogin(){
+ const email=document.getElementById('hostLoginEmail')?.value.trim().toLowerCase();
+ if(!email)return hostStatus('Enter your email address first, then request a verification code.');
+ hostShowSignupOtp(email,'Requesting a verification code…');
+ const button=document.getElementById('hostResendOtpBtn');if(button){button.disabled=true;button.textContent='Sending code…'}
+ try{
+  const {error}=await supabaseClient.auth.resend({type:'signup',email});
+  if(error)throw error;
+  hostStatus('A 6-digit verification code has been sent to '+email+'. Enter it above. You only need to do this once.');
+ }catch(error){hostStatus(error?.message||'Could not send a code. This account may already be verified; try logging in normally.')}
+ finally{if(button){button.disabled=false;button.textContent='Resend verification code'}}
+}
+async function hostVerifySignupOtp(){
+ const email=document.getElementById('hostOtpEmail')?.value.trim().toLowerCase(),token=document.getElementById('hostSignupOtp')?.value.trim(),button=document.getElementById('hostVerifyOtpBtn');
+ if(!email)return hostStatus('The email address is missing. Return to sign-up and try again.');
+ if(!/^\\d{6}$/.test(token||''))return hostStatus('Enter the 6-digit code from your email.');
+ if(button){button.disabled=true;button.textContent='Verifying…'}
+ setHostAuthLoading(true,'Verifying your email address…');
+ try{
+  const {data,error}=await supabaseClient.auth.verifyOtp({email,token,type:'email'});
+  if(error)throw error;
+  if(!data?.user)throw new Error('The code could not be verified. Request a new code and try again.');
+  try{localStorage.removeItem('swanHostApplicationDraft')}catch{}
+  hostStatus('Email verified successfully. Preparing your organiser workspace…');
+  await loadHostDashboard();
+ }catch(error){hostStatus(error?.message||'That code is incorrect or expired. Request a new code and try again.')}
+ finally{setHostAuthLoading(false);if(button){button.disabled=false;button.textContent='Verify email'}}
 }
 function hostStatus(message){const el=document.getElementById('hostAuthStatus');if(el){el.style.display='block';el.textContent=message}}
 function hostFormData(){return{business_name:document.getElementById('hostBusinessName').value.trim(),contact_name:document.getElementById('hostContactName').value.trim(),email:document.getElementById('hostRegEmail').value.trim().toLowerCase(),phone:document.getElementById('hostPhone').value.trim(),mpesa_phone:document.getElementById('hostMpesaPhone').value.trim(),business_type:document.getElementById('hostBusinessType').value,website_or_social:document.getElementById('hostSocial').value.trim(),about_business:document.getElementById('hostAbout').value.trim()}}
@@ -2904,20 +2975,33 @@ async function hostRegister(){
  data.phone=normalizeKenyanPhone(data.phone)||'';data.mpesa_phone=normalizeKenyanPhone(data.mpesa_phone)||'';
  if(!data.business_name||!data.contact_name||!data.email||!password||!data.phone||!data.mpesa_phone)return hostStatus('Complete every field and enter valid Kenyan phone numbers, including the first 0.');
  if(password.length<8)return hostStatus('Use a password with at least 8 characters.');
- if(button)button.textContent='Creating account…';setHostAuthLoading(true,'Creating your secure organiser account…');hostDraftSave(data);
+ if(button){button.disabled=true;button.textContent='Creating account…'}
+ setHostAuthLoading(true,'Creating your secure organiser account…');hostDraftSave(data);
  try{
-  const {data:authData,error}=await supabaseClient.auth.signUp({email:data.email,password,options:{emailRedirectTo:'https://www.swantickets.site/?host=1',data:{host_application:data,host_account:true}}});
-  if(error)throw error;if(!authData.user)throw new Error('The organiser account could not be created. Please try again.');
+  const {data:authData,error}=await supabaseClient.auth.signUp({
+   email:data.email,
+   password,
+   options:{data:{host_application:data,host_account:true}}
+  });
+  if(error)throw error;
+  if(!authData.user)throw new Error('The organiser account could not be created. Please try again.');
   if(authData.session){
-   const {error:profileError}=await supabaseClient.rpc('create_host_profile_from_signup',{p_business_name:data.business_name,p_contact_name:data.contact_name,p_phone:data.phone,p_mpesa_phone:data.mpesa_phone});
-   if(profileError)throw profileError;await supabaseClient.auth.signOut();
+   // This occurs only when Supabase email confirmation is disabled or the address is already trusted.
+   await loadHostDashboard();
+   return;
   }
-  document.getElementById('hostLoginEmail').value=data.email;document.getElementById('hostRegPassword').value='';showHostAuth('login');
-  hostStatus('Your organiser account has been created. Confirm your email address using the verification email, then log in. Email confirmation verifies your address only; it is not an application review. Your organiser tools unlock after your SWAN TICKETS subscription payment is confirmed.');
-  if(!authData.session)showAppDialog('Check your email','Supabase has sent a confirmation email to '+esc(data.email)+'. Open it and select “Confirm your email address” once, then return here and log in. You only verify during sign-up. Future logins use your email and password and will not ask you to verify again. This confirms your email only — there is no application review.','After you log in, you will see your subscription payment instructions. Event tools unlock when SWAN TICKETS confirms your subscription payment.','success','Understood');
-  else showAppDialog('Account created','Your organiser profile is ready. Log in with your email and password to continue to subscription payment.','Your organiser account does not need a separate application approval.','success','Understood');
- }catch(error){hostStatus(error?.message||'Could not create your organiser account. If the email is already registered, use Log in.')}
- finally{setHostAuthLoading(false);if(button)button.textContent='Create host account'}
+  hostShowSignupOtp(data.email,'Your account has been created. Enter the 6-digit code sent to your email to verify it once.');
+ }catch(error){
+  const message=String(error?.message||'Could not create your organiser account.');
+  if(/already registered|already been registered|user already exists/i.test(message)){
+   document.getElementById('hostLoginEmail').value=data.email;
+   showHostAuth('login');
+   hostStatus('An account already exists for this email. Log in. If it has not been verified yet, use “Need to verify your email? Send a code”.');
+  }else hostStatus(message);
+ }finally{
+  setHostAuthLoading(false);
+  if(button){button.disabled=false;button.textContent='Create host account'}
+ }
 }
 async function hostSignIn(){
  const button=document.getElementById('hostLoginBtn'),email=document.getElementById('hostLoginEmail').value.trim().toLowerCase(),password=document.getElementById('hostLoginPassword').value;
@@ -2937,7 +3021,13 @@ async function hostSignIn(){
   }
   try{localStorage.removeItem('swanHostApplicationDraft')}catch{}
   await loadHostDashboard();
- }catch(error){hostStatus(error?.message||'Organiser sign-in failed. Check your details and try again.')}
+ }catch(error){
+  const message=String(error?.message||'Organiser sign-in failed. Check your details and try again.');
+  if(/email not confirmed|email_not_confirmed|not confirmed/i.test(message)){
+   hostShowSignupOtp(email,'This email has not been verified yet. Send a one-time code below to finish verification.');
+   await hostResendSignupOtp();
+  }else hostStatus(message);
+ }
  finally{setHostAuthLoading(false);if(button)button.textContent='Log in securely'}
 }
 function hostSubscriptionIsActive(host){
